@@ -16,7 +16,7 @@ The paper is AI-assisted, not “100% human-generated.” The authors must check
 
 ## Contents
 
-- `manuscript/`: six-page LaTeX manuscript, 26-entry bibliography, supplied official AAAI 2027 style and bibliography files, three editable vector figure PDFs, and build script.
+- `manuscript/`: six-page LaTeX manuscript, 28-entry bibliography, supplied official AAAI 2027 style and bibliography files, three editable vector figure PDFs, and build script.
 - `output/pdf/`: professor-review paper.
 - `output/full_benchmark/`: existing frozen-feature cache, sample identifiers, acquisition-control results, predictions, fold summaries, and recorded environment/provenance; the exact-GPS input table is excluded. These predict supplied folders, not independently labelled crop state.
 - `output/raw_pilot/`: real-image sensitivity outputs and an UNLABELLED annotation manifest; the 48 prepared crops remain local and are excluded from Git.
@@ -82,3 +82,9 @@ See `docs/COUNTING_FEASIBILITY.md` for the current Quantum Harvest audit and ann
 Use [`releases/AgriAI2027_Overleaf_Source.zip`](releases/AgriAI2027_Overleaf_Source.zip), rather than the full research archive. It contains only the manuscript dependencies, with `main.tex` at the root. Select **pdfLaTeX** if asked. Dataset files, cached features and QA renders are excluded. Regenerate it with `python scripts/make_overleaf_zip.py`.
 
 Working-title alternatives are in [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md). The manuscript title has not been changed automatically.
+
+## Figure redesign, November 16
+
+The paired mean-dot plot replaces the bars and shows all four image conditions with changes in percentage points. The architecture now includes low-resolution derivatives of real pre- and post-labelled input examples, the preview-mask path, diagnostics, action-specific error prediction, and conditional refinement/review. Examples are unpaired and the mask is algorithm-generated, not ground truth. The controller and independent validation remain proposed. All figure elements are original; no SlideShare slide or published detector artwork was copied. See `docs/FIGURE_REDESIGN.md`.
+
+Paper figures have editable SVG, vector PDF and 300-dpi PNG versions in `manuscript/figures/`. The supplied reference papers have been added as relevant counting context (28 references total). The current PDF remains six pages.

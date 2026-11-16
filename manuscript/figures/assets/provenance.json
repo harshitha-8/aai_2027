@@ -1,0 +1,30 @@
+{
+  "examples": [
+    {
+      "asset": "pre_example.png",
+      "source_relative_path": "Part_one_pre_def_rgb/DJI_20250929095743_0311_D.JPG",
+      "parent_sha256": "753a7c608619211cb26b7004f1135061d749dfa035b504211c22a8a5fe7fcc8a",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "source_crop_sha256": "9038544007d09f53ffb507a64e22e69114d5ef6225088450359096cfe966d7bd",
+      "figure_thumbnail_pixels": [
+        128,
+        128
+      ],
+      "role": "unpaired illustrative input example; not a ground-truth mask"
+    },
+    {
+      "asset": "post_example.png",
+      "source_relative_path": "205_Post_Def_rgb/DJI_20250929124505_0127_D.JPG",
+      "parent_sha256": "d39e4eab134c9de7fff728ef027a3ff55fadd92144b5885bddacb465c09b4d6b",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "source_crop_sha256": "c29ff8393960c648746489540e20c28edb2380f1913d98cb1e621556f6d4eede",
+      "figure_thumbnail_pixels": [
+        128,
+        128
+      ],
+      "role": "unpaired illustrative input example; not a ground-truth mask"
+    }
+  ],
+  "mask": "Fixed image-only RGB threshold mask computed on the post example preview. Algorithm output, not manual ground truth.",
+  "pre_post": "Different original frames, not paired observations or a measured treatment effect."
+}

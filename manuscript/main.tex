@@ -41,7 +41,7 @@ This draft combines completed acquisition diagnostics with a proposed three-acti
 
 \section{Related Work}
 \paragraph{Cotton measurement and agricultural vision.}
-Cotton-specific work already estimates yield using a remotely sensed cotton boll index \citep{shi2022} and studies boll extraction before and after defoliation \citep{su2026}. Thus, detecting more exposed cotton after canopy removal is not our novelty claim. Our published AgriQFS study addresses cotton defoliation classification using quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present target is independently measured visible area and action selection; repeating classification with another backbone would not establish that distinction.
+Cotton-specific work already estimates yield using a remotely sensed cotton boll index \citep{shi2022} and studies boll extraction before and after defoliation \citep{su2026}. Thus, detecting more exposed cotton after canopy removal is not our novelty claim. Compact-attention detection \citep{bairi2024} and transformer-based video tracking \citep{tan2026} address annotated cotton instances and cross-frame counting. Our unpaired RGB study instead targets measurement verification. Our published AgriQFS study addresses cotton defoliation classification using quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present target is independently measured visible area and action selection; repeating classification with another backbone would not establish that distinction.
 
 Agri-FM+ learns agricultural visual representations \citep{nahian2025}, AgroGPT supports agricultural vision-language interaction \citep{awais2025}, and AgMMU benchmarks multimodal agricultural understanding \citep{gauba2025}. Their capabilities do not make model-generated descriptions ground truth for cotton pixels. Our ROS-AI and nursery-management studies concern agricultural analysis and language interfaces \citep{sundaravadivel2026rosai,manjunatha2027nursery}; voice-controlled drone work concerns vehicle interaction \citep{kode2026drone}. The present study uses recorded images and evaluates neither autonomous flight nor swarms. No language model is needed for the core verification decision.
 
@@ -90,7 +90,7 @@ A separate 48-image pilot applies a fixed white-region mask to resized images. T
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/measured_robustness.pdf}
-\caption{Completed exploratory augmentation ablation. Mean balanced accuracy over eight paired folder holdouts is measured against folder labels. Augmentation improves this grayscale stress result with a small original-image loss; neither score validates cotton-area measurement.}
+\caption{Completed exploratory ablation across four image conditions. Dots show mean folder-label balanced accuracy over eight dependent folder holdouts; $\Delta$ is augmentation minus original training, in percentage points. The point axis spans 50--100\%. These are not cotton-area accuracy scores.}
 \label{fig:measured}
 \end{figure}
 
@@ -109,7 +109,7 @@ The first refinement baseline $F_1$ applies the same rule at native resolution, 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Proposed verification pipeline. The controller selects an action using preview diagnostics only. Native-resolution processing is charged when selected. Independent cotton masks supervise development and evaluate held-out errors; they are unavailable at inference. Existing folder-label experiments motivate the design but do not validate this pipeline.}
+\caption{Proposed verification architecture with actual, unpaired pre- and post-labelled input examples. The preview mask is an algorithm output, not ground truth. Preview diagnostics drive error prediction and action selection; native processing runs only if selected. The lower band marks pending independent supervision and evaluation. No treatment effect is inferred from these examples.}
 \label{fig:pipeline}
 \end{figure*}
 

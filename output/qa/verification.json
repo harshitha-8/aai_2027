@@ -1,10 +1,11 @@
 {
   "pages": 6,
-  "bibliography_entries": 26,
-  "cited_keys": 26,
-  "rendered_references": 26,
+  "bibliography_entries": 28,
+  "cited_keys": 28,
+  "rendered_references": 28,
   "missing_or_unused_citations": [],
   "latex_warnings_or_overflows": [],
+  "latex_log_available": true,
   "style_files": {
     "aaai2027.sty": {
       "matches_user_author_kit": true,
@@ -15,11 +16,12 @@
       "sha256": "5db7765ba99de5c1e4686f9b3940a0add9c5e702f2164514462bec130ccb6e3c"
     }
   },
-  "prepared_crops": 48,
+  "prepared_crops_in_manifest": 48,
+  "crop_images_available_locally": 0,
   "completed_manual_masks": 0,
   "visual_inspection": "All six final page renders inspected; no clipping or overlap observed.",
-  "research_status": "Existing acquisition/folder-label experiments only. Proposed routing, mask accuracy, timing and specialist evaluation pending.",
-  "pdf_sha256": "1c828f458d96f78b64d01cecf96d023e3c91b79b90e6523c03daaeb1f7794af4",
-  "fonts": "All fonts embedded (pdffonts).",
-  "blank_annotation_guard": "Verified evaluator rejects the unlabelled manifest; no result directory was created."
+  "research_status": "Paper reports acquisition/folder-label experiments. Supplementary candidate-count sensitivity pilot is exploratory. Proposed routing, mask accuracy, timing and specialist evaluation pending.",
+  "pdf_sha256": "78428e45900d103e98eef433f92f9c35f5026053d7b990b673b6416fdca9ccc3",
+  "fonts": "All fonts embedded; checked using pdffonts.",
+  "visual_revision": "Redesigned figures and two supplied cotton references; 28 total cited sources."
 }

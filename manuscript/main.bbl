@@ -1,4 +1,4 @@
-\begin{thebibliography}{26}
+\begin{thebibliography}{28}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Akyon, Altinuc, and Temizel(2022)}]{akyon2022}
@@ -15,6 +15,11 @@ Al~Nahian, M.~J.; Ghosh, T.; Sheikhi, F.; and Maleki, F. 2025.
 Awais, M.; Alharthi, A. H. S.~A.; Kumar, A.; Cholakkal, H.; and Anwer, R.~M. 2025.
 \newblock {AgroGPT}: Efficient Agricultural Vision-Language Model with Expert Tuning.
 \newblock In \emph{Proceedings of the Winter Conference on Applications of Computer Vision}, 5687--5696.
+
+\bibitem[{Bairi and Dulhare(2024)}]{bairi2024}
+Bairi, A.; and Dulhare, U.~N. 2024.
+\newblock Advanced Cotton Boll Segmentation, Detection, and Counting Using Multi-Level Thresholding Optimized with an Anchor-Free Compact Central Attention Network Model.
+\newblock \emph{Eng}, 5(4): 2839--2861.
 
 \bibitem[{Fan et~al.(2022)Fan, Bai, Li, Ortiz-Bobea, and Gomes}]{fan2022}
 Fan, J.; Bai, J.; Li, Z.; Ortiz-Bobea, A.; and Gomes, C.~P. 2022.
@@ -127,6 +132,11 @@ Su, N.; Chen, M.; Yin, C.; Wang, K.; Chen, S.; Wang, Z.; Liu, L.; Zhao, Y.; and 
 Sundaravadivel, P.; Manjunatha, H.; Narasimhamurthy, K.; Borah, S.~S.; Anand, A.; Torbert, H.~A.; Knight, P.; Tamil, L.; and Kumpatla, S.~P. 2026.
 \newblock Ros-AI: An LLM-Enhanced Scalable Multimodal Framework for UAV-Based Rose Bloom Analysis in Precision Agriculture.
 \newblock \emph{Smart Agricultural Technology}, 14: 102267.
+
+\bibitem[{Tan, Li, and Sun(2026)}]{tan2026}
+Tan, C.; Li, C.; and Sun, J. 2026.
+\newblock Dense Cotton Boll Counting with Transformer-Based Video Tracking and a Customized Phenotyping Robot for Data Collection.
+\newblock \emph{Computers and Electronics in Agriculture}, 240: 111214.
 
 \bibitem[{van Bree, Marcos, and Athanasiadis(2026)}]{vanbree2026}
 van Bree, R.; Marcos, D.; and Athanasiadis, I.~N. 2026.

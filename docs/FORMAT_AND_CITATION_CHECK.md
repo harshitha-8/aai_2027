@@ -4,7 +4,7 @@
 - Official supplied `aaai2027.sty` and `aaai2027.bst` are byte-identical to AuthorKit27.zip.
 - Normal 10-point body and reference text; no margin, spacing, page-break or font-size overrides.
 - Single-blind author block includes name, affiliation and contact address. Other authors are blank source comments pending confirmation.
-- 26 cited keys, 26 BibTeX entries, 26 rendered bibliography entries; no missing or unused entries.
+- 28 cited keys, 28 BibTeX entries, 28 rendered bibliography entries; no missing or unused entries.
 - Official author–year citations and alphabetical bibliography. Sources need not be cited in chronological order in the text.
 - No undefined citations/references, LaTeX warnings or overfull boxes in the final build. All PDF fonts embedded.
 - All six final page renders visually inspected for clipping, overlap, legibility and placeholder visibility.
@@ -16,3 +16,5 @@
 Existing 24-source publication-context bibliography retained; selective prediction and slicing-aided inference added from primary sources. Bibliographic fields without verified pages/DOIs are not invented. Source URLs/DOIs are in the BibTeX even where the official bibliography style omits them. Main call allows judicious AI assistance while authors retain full responsibility. The paper is AI-assisted and is not certified human-generated.
 
 These checks establish document structure and consistency, not empirical completion, global novelty, publication eligibility, acceptance or oral selection. The decisive mask/controller/specialist validation remains required.
+
+Latest visual revision adds the two supplied cotton-counting references and regenerates the figures. Original vector diagram with image thumbnails; no borrowed detector architecture. Final verification and page renders are refreshed with the current PDF.
