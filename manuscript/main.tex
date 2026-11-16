@@ -133,9 +133,12 @@ An accepted record contains the source hash, region coordinates, measurement ver
 
 \section{Evaluation Plan and Result Placeholders}
 \subsection{Independent Annotation and Splitting}
-The initial annotation set contains 48 prepared native-resolution $512\times512$ centre crops, with 12 proposed for independent double annotation. These are a feasibility set, not a power-justified final benchmark. No completed manual masks are currently available. Annotators should mark exposed cotton, record ambiguous boundaries, and adjudicate uncertainty before the binary-mask evaluator is used. White plastic, soil, and glare are negative examples; obscured cotton is outside the target.
+The initial annotation set contains 48 prepared native-resolution $512\times512$ centre crops, with 12 proposed for independent double annotation. These are a feasibility set, not a power-justified final benchmark. No completed local exposed-lint masks are currently available. Annotators should mark exposed cotton, record ambiguous boundaries, and adjudicate uncertainty before the binary-mask evaluator is used. White plastic, soil, and glare are negative examples; obscured cotton is outside the target.
 
 Every crop, transformed view, and duplicate of a parent image must remain in one split. Physical plot and flight groups should be recovered before claiming spatial generalization. Without them, parent-image grouping is a minimum leakage control and claims remain limited to the available collection. Model and routing choices require inner development splits; the final test set must remain untouched. Existing full-collection stress results cannot be reclassified as a fresh confirmatory test.
+
+\subsection{Public Data and Transfer Evaluation}
+Public data must preserve the measurement definition. The cotton dataset of \citet{adke2022} provides manual boll polygons; its 50-image mask-validation subset is a lightweight external resource. Those polygons outline whole bolls, including shells, and are not exposed-lint masks. We therefore reserve this source for a broader-target stress diagnostic, not direct validation of lint accuracy. A primary transfer test requires matched lint labels, frozen estimators and routing, independent parent groups, and source/target error, coverage, review load, and runtime. Separately tuning each dataset or reporting correlation alone would not establish transfer. Public-data results also cannot substitute for specialist task outcomes.
 
 \subsection{Comparisons, Costs, and Decision Criteria}
 Compare fast-only, refine-all, matched-budget random routing, a fixed diagnostic threshold, disagreement-only routing, and the learned controller. An oracle using test-mask errors may bound achievable action value, but must be labelled unattainable and charged the same action costs. Random and threshold policies receive the same refinement and review allowances. Report both risk--coverage curves and policies matched on coverage and resource use; dropping difficult images alone is not an improvement in measurement accuracy.
@@ -194,5 +197,5 @@ The present evidence establishes acquisition-label predictability and sensitivit
 
 The proposed study is valuable only if diagnostics predict independently measured failures and the resulting actions improve an explicit error--cost--workload tradeoff. A negative result would identify when refinement or robustness scores do not support operational decisions. This formulation gives the existing cotton imagery a testable endpoint: determine which visible-area measurements can be retained, which benefit from additional processing, and which require human inspection. Yield estimation, harvest timing, and autonomous intervention remain separate research problems.
 
-\bibliography{references}
+{\small\bibliography{references}}
 \end{document}

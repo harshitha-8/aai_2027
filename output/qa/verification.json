@@ -1,8 +1,8 @@
 {
   "pages": 6,
-  "bibliography_entries": 28,
-  "cited_keys": 28,
-  "rendered_references": 28,
+  "bibliography_entries": 29,
+  "cited_keys": 29,
+  "rendered_references": 29,
   "missing_or_unused_citations": [],
   "latex_warnings_or_overflows": [],
   "latex_log_available": true,
@@ -18,10 +18,10 @@
   },
   "prepared_crops_in_manifest": 48,
   "crop_images_available_locally": 0,
-  "completed_manual_masks": 0,
+  "completed_local_lint_masks": 0,
   "visual_inspection": "All six final page renders inspected; no clipping or overlap observed.",
-  "research_status": "Paper reports acquisition/folder-label experiments. Supplementary candidate-count sensitivity pilot is exploratory. Proposed routing, mask accuracy, timing and specialist evaluation pending.",
-  "pdf_sha256": "78428e45900d103e98eef433f92f9c35f5026053d7b990b673b6416fdca9ccc3",
-  "fonts": "All fonts embedded; checked using pdffonts.",
-  "visual_revision": "Redesigned figures and two supplied cotton references; 28 total cited sources."
+  "research_status": "Paper reports acquisition/folder-label experiments. Supplementary candidate-count and public whole-boll stress diagnostics are exploratory; the public polygons do not match exposed-lint labels. Proposed routing, mask accuracy, timing and specialist evaluation pending.",
+  "pdf_sha256": "611340e106b593d15ef444befbee6e0281c9956ac3546c8ace41eb6b706625e2",
+  "fonts": "All fonts embedded; body 10pt, references 9pt as explicitly allowed by author kit.",
+  "update": "Public-data transfer evaluation plan and Adke et al. reference; 29 sources, six pages."
 }

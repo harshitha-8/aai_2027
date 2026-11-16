@@ -16,7 +16,7 @@ The paper is AI-assisted, not “100% human-generated.” The authors must check
 
 ## Contents
 
-- `manuscript/`: six-page LaTeX manuscript, 28-entry bibliography, supplied official AAAI 2027 style and bibliography files, three editable vector figure PDFs, and build script.
+- `manuscript/`: six-page LaTeX manuscript, 29-entry bibliography, supplied official AAAI 2027 style and bibliography files, three editable vector figure PDFs, and build script.
 - `output/pdf/`: professor-review paper.
 - `output/full_benchmark/`: existing frozen-feature cache, sample identifiers, acquisition-control results, predictions, fold summaries, and recorded environment/provenance; the exact-GPS input table is excluded. These predict supplied folders, not independently labelled crop state.
 - `output/raw_pilot/`: real-image sensitivity outputs and an UNLABELLED annotation manifest; the 48 prepared crops remain local and are excluded from Git.
@@ -87,6 +87,10 @@ Working-title alternatives are in [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.m
 
 The paired mean-dot plot replaces the bars and shows all four image conditions with changes in percentage points. The architecture now includes low-resolution derivatives of real pre- and post-labelled input examples, the preview-mask path, diagnostics, action-specific error prediction, and conditional refinement/review. Examples are unpaired and the mask is algorithm-generated, not ground truth. The controller and independent validation remain proposed. All figure elements are original; no SlideShare slide or published detector artwork was copied. See `docs/FIGURE_REDESIGN.md`.
 
-Paper figures have editable SVG, vector PDF and 300-dpi PNG versions in `manuscript/figures/`. The supplied reference papers have been added as relevant counting context (28 references total). The current PDF remains six pages.
+Paper figures have editable SVG, vector PDF and 300-dpi PNG versions in `manuscript/figures/`. The supplied reference papers have been added as relevant counting context (29 references total). The current PDF remains six pages.
 
 Download all editable figure formats and regeneration code from [`releases/AgriAI2027_Redesigned_Figures.zip`](releases/AgriAI2027_Redesigned_Figures.zip). The separate Overleaf archive remains approximately 262 KB and has been verified from a fresh extraction.
+
+## Public-data evaluation decision
+
+Read [`docs/EXTERNAL_EVALUATION_DECISION.md`](docs/EXTERNAL_EVALUATION_DECISION.md). A 50-image public cotton polygon subset was retrieved using about 5.18 MB and the frozen baseline was screened. The labels outline whole bolls rather than exposed lint, so the results are a broader-target stress diagnostic, not primary lint validation or evidence of cross-UAV generalization. Scripts and results are included; third-party images and masks stay local. Specialist usefulness and justified operating thresholds remain unmeasured.

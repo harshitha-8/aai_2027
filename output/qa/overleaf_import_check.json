@@ -1,10 +1,10 @@
 {
-  "fresh_overleaf_zip_compile": "passed after automatic reference convergence",
+  "fresh_zip_compile": "passed",
   "pages": 6,
-  "references": 28,
+  "references": 29,
   "undefined_references": false,
   "overfull_boxes": false,
   "latex_warnings": false,
-  "zip_bytes": 262094,
-  "note": "A clean project needs an additional LaTeX pass for cross-references; Overleaf normally handles this automatically."
+  "zip_bytes": 262499,
+  "note": "Initial BibTeX build followed by LaTeX passes until labels converge."
 }

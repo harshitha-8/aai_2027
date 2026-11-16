@@ -1,5 +1,10 @@
-\begin{thebibliography}{28}
+\begin{thebibliography}{29}
 \providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
+Adke, S.; Li, C.; Rasheed, K.~M.; and Maier, F.~W. 2022.
+\newblock Supervised and Weakly Supervised Deep Learning for Segmentation and Counting of Cotton Bolls Using Proximal Imagery.
+\newblock \emph{Sensors}, 22(10): 3688.
 
 \bibitem[{Akyon, Altinuc, and Temizel(2022)}]{akyon2022}
 Akyon, F.~C.; Altinuc, S.~O.; and Temizel, A. 2022.

@@ -29,7 +29,7 @@ else:
 with (ROOT/'output/raw_pilot/annotation_manifest_TO_LABEL.csv').open() as f:annot=list(csv.DictReader(f))
 assert len(pages)==6,len(pages)
 assert keys==cited,(keys-cited,cited-keys)
-assert rendered==len(keys)==28
+assert rendered==len(keys)==29
 assert not problems,problems
 assert all(v['matches_user_author_kit'] for k,v in style.items() if isinstance(v,dict))
 assert len(annot)==48 and all(not r['mask'] for r in annot)
@@ -39,6 +39,6 @@ text='\n'.join(p.extract_text() for p in pages)
 assert 'harshitha.manjunatha@utdallas.edu' in text
 assert 'RESULTSPENDING' in re.sub(r'\s+', '', text)
 assert not re.search(r'github\.com/harshitha-8/SC26',tex+bib,re.I)
-result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_manual_masks':0,'visual_inspection':'All six final page renders inspected; no clipping or overlap observed.','research_status':'Paper reports acquisition/folder-label experiments. Supplementary candidate-count sensitivity pilot is exploratory. Proposed routing, mask accuracy, timing and specialist evaluation pending.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
+result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'All six final page renders inspected; no clipping or overlap observed.','research_status':'Paper reports acquisition/folder-label experiments. Supplementary candidate-count and public whole-boll stress diagnostics are exploratory; the public polygons do not match exposed-lint labels. Proposed routing, mask accuracy, timing and specialist evaluation pending.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

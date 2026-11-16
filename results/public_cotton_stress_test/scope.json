@@ -1,0 +1,29 @@
+{
+  "images": 50,
+  "parent_filename_groups": 44,
+  "manual_reference": "union of released boll-instance polygons, rasterized using Pillow; not generated pseudo-labels",
+  "dataset": "Figshare 19665096.v1 official 50-image mask validation set",
+  "thresholds": "unchanged fixed RGB rule from manuscript; min intensity160, saturation0.15, excess green5, R140, B140",
+  "training_or_tuning": false,
+  "controller_evaluated": false,
+  "actual_cross_dataset_transfer_evaluated": false,
+  "local_UAV_accuracy_evaluated": false,
+  "specialist_utility_evaluated": false,
+  "refinement_lower_error_images": 32,
+  "refinement_higher_error_images": 16,
+  "refinement_tied_images": 2,
+  "mean_refinement_gain_pp": 0.032629117187500147,
+  "manifest_sha256": "726988bc5561f49671825bfe685da3e57725ac9032cea8a2ce3645c1c1157f08",
+  "limits": [
+    "Released polygons outline whole bolls, including shells, rather than exposed white lint. The reported errors concern the released broader target and are not exposed-lint validation.",
+    "External proximal-image benchmark, not a new UAV site/flight.",
+    "Filename parents control crop dependence; physical plant/site identities are not verified.",
+    "The public validation data have now been inspected. Future model/threshold choices require a new untouched test.",
+    "0.5pp is the previously proposed discussion tolerance, not an agronomic safety standard.",
+    "Bootstrap intervals summarize this sample under parent-group resampling, not guaranteed cross-farm generalization.",
+    "No learned model results or deployed-user benefits are inferred."
+  ],
+  "exposed_lint_accuracy_evaluated": false,
+  "annotation_target_matches_current_paper": false,
+  "semantic_warning": "Released polygons outline whole bolls, including shells, rather than exposed white lint. The reported errors concern the released broader target and are not exposed-lint validation."
+}

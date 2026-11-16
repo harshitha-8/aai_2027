@@ -1,0 +1,14 @@
+{
+  "source_doi": "10.6084/m9.figshare.19665096.v1",
+  "file_id": 34923654,
+  "license": "CC BY 4.0",
+  "full_archive_bytes": 590883517,
+  "downloaded_bytes": 5180102,
+  "images": 50,
+  "parent_filename_groups": 44,
+  "annotation_sha256": "2d302e1c28b08f7b53758f7c2237b5514da556123ac9039db9c630219654af36",
+  "selection": "All 50 official mask-validation entries; no filtering by prediction or outcome.",
+  "mask_conversion": "Pillow integer-coordinate polygon fill, union of all boll-instance polygons.",
+  "scope": "Proximal imagery, not an independent UAV flight. Original annotation conventions are retained. Parent filename grouping is not verified plant/site grouping.",
+  "training": "None; validation annotations must not tune frozen thresholds."
+}
