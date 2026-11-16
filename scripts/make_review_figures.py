@@ -9,24 +9,24 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 OUT=ROOT/'manuscript/figures';DATA=Path('/Volumes/T9/AgriAI2027_external_data/public_routing_v1')
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42,'svg.fonttype':'none','axes.linewidth':.7})
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9.2,'pdf.fonttype':42,'svg.fonttype':'none','axes.linewidth':.7})
 def save(fig,name):
  for ext in ['pdf','png','svg']:
-  fig.savefig(OUT/f'{name}.{ext}',dpi=220,facecolor='white',bbox_inches='tight')
+  fig.savefig(OUT/f'{name}.{ext}',dpi=220,facecolor='white',bbox_inches=None)
   if ext=='svg':
    p=OUT/f'{name}.{ext}';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
  plt.close(fig)
 g=pd.read_csv(ROOT/'results/reviewer_revision/development_refinement_gain.csv');r=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')
-fig,axes=plt.subplots(1,2,figsize=(7,2.0));ax=axes[0]
+fig,axes=plt.subplots(1,2,figsize=(7,2.3));ax=axes[0]
 d=np.sort(g.delta_pp);ax.step(d,np.arange(1,len(d)+1)/len(d)*100,where='post',color='#177D79',lw=1.4);ax.axvline(0,color='#B46732',ls='--',lw=.8)
-ax.set(xlabel='Refinement benefit Δ (pp)',ylabel='Cumulative images (%)',title='(a) Development: 56 images',ylim=(0,102));ax.text(.36,.55,'44 harmed · 3 tied\n9 improved',transform=ax.transAxes,fontsize=7.5)
+ax.set(xlabel='Refinement benefit Δ (pp)',ylabel='Cumulative images (%)',title='(a) Development (n=56)',ylim=(0,102));ax.text(.36,.55,'44 harmed · 3 tied\n9 improved',transform=ax.transAxes,fontsize=9.2)
 ax=axes[1]
 for pol,label,col,marker,ls in [('random_routing','Random','#345A80','o','--'),('clipping_rule','Clipping','#B46732','D',':'),('disagreement_only','Disagreement','#79618E','^','-.'),('error_router','Error router','#177D79','s','-')]:
  t=r[r.policy==pol].sort_values('auto_coverage');ax.plot(100*t.auto_coverage,t.area_mae_pp,label=label,color=col,marker=marker,ms=3,lw=.9,ls=ls)
  if pol=='error_router':ax.errorbar(100*t.auto_coverage,t.area_mae_pp,yerr=[t.area_mae_pp-t.mae_parent_bootstrap_lo,t.mae_parent_bootstrap_hi-t.area_mae_pp],fmt='none',ecolor=col,lw=.6,capsize=2)
-ax.set(xlabel='Automated coverage (%)',ylabel='Accepted-area MAE (pp)',title='(b) Test: 40 images / 22 parents',xticks=[25,50,75,100],ylim=(0,10));ax.legend(frameon=False,ncol=2,fontsize=6,loc='upper left')
-for ax in axes:ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',color='#EDF0F3',lw=.5);ax.tick_params(labelsize=7);ax.title.set_fontsize(8)
-fig.tight_layout(w_pad=2.5);save(fig,'public_refinement_analysis')
+ax.set(xlabel='Automated coverage (%)',ylabel='Accepted-area MAE (pp)',title='(b) Test (40 images; 22 parents)',xticks=[25,50,75,100],ylim=(0,10));handles,labels=ax.get_legend_handles_labels();fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.55,1.0),ncol=4,frameon=False,fontsize=9.2,handlelength=1.5,columnspacing=1.1)
+for ax in axes:ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',color='#EDF0F3',lw=.5);ax.tick_params(labelsize=9.2);ax.title.set_fontsize(9.2)
+fig.subplots_adjust(left=.095,right=.99,bottom=.26,top=.73,wspace=.39);save(fig,'public_refinement_analysis')
 # Every shown mask is a real model output; GT is released manual polygon union.
 manifest=pd.read_csv(ROOT/'results/public_routing_v1/manifest.csv').set_index('image');dev=pd.read_csv(ROOT/'results/public_routing_v1/dev_measurements.csv').set_index('image');info=json.loads((ROOT/'results/reviewer_revision/analysis.json').read_text());forest=joblib.load(ROOT/'results/public_routing_v1/public_models.joblib')['segmenter']
 fig,axes=plt.subplots(2,6,figsize=(7,2.7));provenance=[]

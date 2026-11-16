@@ -1,3 +1,5 @@
+> Current export uses the paper-size wrapper verification_architecture_paper.tex and verification_architecture_paper_picture.tex, with nominal 9 pt labels at final inclusion width. The standalone ZIP renames these to main.tex / architecture.tex. The older detailed wrapper remains historical source. Methods retain details condensed from the drawing.
+
 # Editable PlotNeuralNet-based architecture
 
 The current figure follows the requested five-stage layout: input, fast measurement, diagnostics, error models, allocation. The three action panels describe direct readout (ACCEPT), selective refinement (REFINE), and measurement abstention (DEFER). These are display labels for the same implemented actions, not new methods.
@@ -12,7 +14,7 @@ Import `AgriAI2027_Architecture_TikZ.zip` as a new project, select `main.tex` as
 - `assets/`: own pre/post-defoliation RGB crops, actual post-example preview/Fast/RF outputs, and source provenance.
 - `architecture.pdf` and `preview.png`: compiled exports.
 
-The main paper source ZIP instead stores the same wrapper as `figures_src/verification_architecture.tex` and the drawing as `figures_src/verification_architecture_picture.tex`. To edit there, temporarily select the wrapper as the Overleaf main document, compile, download its PDF, replace `figures/verification_pipeline.pdf`, and restore the paper's `main.tex` as the main document. This keeps TikZ/PGF out of the AAAI manuscript preamble; the paper includes the ready vector PDF with graphicx.
+The main paper source ZIP instead stores the same wrapper as `figures_src/verification_architecture_paper.tex` and the drawing as `figures_src/verification_architecture_paper_picture.tex`. To edit there, temporarily select the wrapper as the Overleaf main document, compile, download its PDF, replace `figures/verification_pipeline.pdf`, and restore the paper's `main.tex` as the main document. This keeps TikZ/PGF out of the AAAI manuscript preamble; the paper includes the ready vector PDF with graphicx.
 
 ## Consistent drawing conventions
 

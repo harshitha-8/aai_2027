@@ -1,0 +1,50 @@
+\begin{tikzpicture}[font=\sffamily\fontsize{9.5}{11}\selectfont,text=ink,>=Stealth,
+ panel/.style={draw=edge,fill=blue!2,rounded corners=3pt,line width=.7pt},
+ flow/.style={->,draw=ink!80,line width=.8pt},
+ head/.style={font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont,align=center},
+ txt/.style={align=center,font=\sffamily\fontsize{9.5}{11}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (17.5,7.7);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (.25,7.42) {CONSTRAINED MEASUREMENT VERIFICATION};
+\foreach \xx in {.25,3.7,7.15,10.6,14.05} {\draw[panel] (\xx,3.95) rectangle +(3.2,3.05);}
+\node[head] at (1.85,6.65) {01 Input};
+\node[head] at (5.3,6.65) {02 Fast measurement};
+\node[head] at (8.75,6.65) {03 Diagnostics};
+\node[head] at (12.2,6.65) {04 Error models};
+\node[head] at (15.65,6.65) {05 Allocation};
+\node at (1.13,5.7) {\includegraphics[width=1.05cm]{\assetdir/uav_pre_input.png}};
+\node at (2.57,5.7) {\includegraphics[width=1.05cm]{\assetdir/uav_post_input.png}};
+\node[txt] at (1.13,4.88) {Pre};\node[txt] at (2.57,4.88) {Post};
+\node[txt] at (1.85,4.32) {$512\times512$ UAV tiles};
+\node at (4.58,5.7) {\includegraphics[width=1.05cm]{\assetdir/uav_post_preview.png}};
+\node at (6.02,5.7) {\includegraphics[width=1.05cm]{\assetdir/uav_post_fast_mask.png}};
+\draw[flow] (5.14,5.7)--(5.44,5.7);
+\node[txt] at (4.58,4.88) {$128\times128$};\node[txt] at (6.02,4.88) {$a_0$};
+\node[txt] at (5.3,4.32) {RGB threshold};
+\pic[draw=teal,line width=.45pt] at (8.16,5.65,0) {Box={name=qc,width={.4,.4,.4,.4,.4,.4,.4,.4,.4},height=2.8,depth=2.8,scale=.25,fill=teal!55,opacity=.75,xlabel={{"","","","","","","","",""}},ylabel=,zlabel=,caption=}};
+\node[txt] at (8.75,4.94) {$q(I)$: nine features};
+\node[txt] at (8.75,4.35) {Colour, blur, clipping\\and sensitivity};
+\node[txt] at (12.2,5.75) {Scaled ridge};
+\node[txt] at (12.2,5.12) {$\widehat e_0(q),\ \widehat e_1(q)$};
+\node[txt] at (12.2,4.4) {Absolute area errors};
+\node[txt] at (15.65,5.75) {Batch assignment};
+\node[txt] at (15.65,5.12) {$\min\sum_i\ell_i(u_i)$};
+\node[txt] at (15.65,4.38) {$Q$ outputs\\$\leq K$ refinements};
+\foreach \ll/\rr in {3.45/3.7,6.9/7.15,10.35/10.6,13.8/14.05} {\draw[flow] (\ll,5.7)--(\rr,5.7);}
+\node[txt] at (8.75,3.59) {All routing features precede native refinement};
+\draw[draw=ink!80,line width=.8pt] (15.65,3.95)--(15.65,3.2)--(2.95,3.2);
+\foreach \xx/\col in {2.95/teal,8.8/amber,14.6/blue} {\fill[\col] (\xx,3.2) circle (1.3pt);\draw[->,draw=\col,line width=.8pt] (\xx,3.2)--(\xx,2.9);}
+\draw[panel,draw=teal,fill=teal!3] (.25,.9) rectangle (5.65,2.9);
+\draw[panel,draw=amber,fill=amber!3] (6.1,.9) rectangle (11.5,2.9);
+\draw[panel,draw=blue,fill=blue!3] (12,.9) rectangle (17.25,2.9);
+\node[head,text=teal] at (2.95,2.55) {Accept: direct readout};
+\node[head,text=amber] at (8.8,2.55) {Refine: native RF};
+\node[head,text=blue] at (14.6,2.55) {Defer: inspection};
+\node at (1.1,1.7) {\includegraphics[width=1cm]{\assetdir/uav_post_fast_mask.png}};
+\node[txt] at (3.65,1.95) {Return $a_0$};\node[txt] at (3.65,1.35) {Skip native RF};
+\node[txt] at (8.0,1.95) {32-tree RF};\node[txt] at (8.0,1.35) {Return $a_1$};
+\draw[->,draw=amber,line width=.8pt] (9.35,1.7)--(9.87,1.7);
+\node at (10.55,1.7) {\includegraphics[width=1cm]{\assetdir/uav_post_rf_mask.png}};
+\node[txt] at (14.6,1.95) {Withhold estimate};\node[txt] at (14.6,1.35) {Request specialist review};
+\draw[->,draw=blue,dash pattern=on 4pt off 2pt,line width=.8pt] (1.85,3.95)--(1.85,3.78)--(.05,3.78)--(.05,.46)--(8.8,.46)--(8.8,.9);
+\node[txt] at (8.75,.12) {Dashed: native RF runs only when refinement is selected};
+\end{tikzpicture}

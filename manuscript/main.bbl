@@ -1,4 +1,4 @@
-\begin{thebibliography}{29}
+\begin{thebibliography}{25}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -37,11 +37,6 @@ Breiman, L. 2001.
 \newblock Random Forests.
 \newblock \emph{Machine Learning}, 45: 5--32.
 
-\bibitem[{Fan et~al.(2022)Fan, Bai, Li, Ortiz-Bobea, and Gomes}]{fan2022}
-Fan, J.; Bai, J.; Li, Z.; Ortiz-Bobea, A.; and Gomes, C.~P. 2022.
-\newblock A {GNN-RNN} Approach for Harnessing Geospatial and Temporal Information: Application to Crop Yield Prediction.
-\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~36, 11873--11881.
-
 \bibitem[{Gauba et~al.(2025)Gauba, Pi, Man, Pang, Adve, and Wang}]{gauba2025}
 Gauba, A.; Pi, I.; Man, Y.; Pang, Z.; Adve, V.; and Wang, Y.-X. 2025.
 \newblock {AgMMU}: A Comprehensive Agricultural Multimodal Understanding Benchmark.
@@ -57,11 +52,6 @@ Geirhos, R.; Jacobsen, J.-H.; Michaelis, C.; Zemel, R.; Brendel, W.; Bethge, M.;
 \newblock Shortcut Learning in Deep Neural Networks.
 \newblock \emph{Nature Machine Intelligence}, 2: 665--673.
 
-\bibitem[{Hasan, Roozbehani, and Dahleh(2026)}]{hasan2026}
-Hasan, A.; Roozbehani, M.; and Dahleh, M.~A. 2026.
-\newblock {VITA}: Variational Pretraining of Transformers for Climate-Robust Crop Yield Forecasting.
-\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~40, 38551--38559.
-
 \bibitem[{Hendrycks and Dietterich(2019)}]{hendrycks2019}
 Hendrycks, D.; and Dietterich, T. 2019.
 \newblock Benchmarking Neural Network Robustness to Common Corruptions and Perturbations.
@@ -71,11 +61,6 @@ Hendrycks, D.; and Dietterich, T. 2019.
 Kapoor, S.; and Narayanan, A. 2023.
 \newblock Leakage and the Reproducibility Crisis in Machine-Learning-Based Science.
 \newblock \emph{Patterns}, 4(9): 100804.
-
-\bibitem[{Koh et~al.(2021)Koh, Sagawa, Marklund, Xie, Zhang, Balsubramani, Hu, Yasunaga, Phillips, Gao, Lee, David, Stavness, Guo, Earnshaw, Haque, Beery, Leskovec, Kundaje, Pierson, Levine, Finn, and Liang}]{koh2021}
-Koh, P.~W.; Sagawa, S.; Marklund, H.; Xie, S.~M.; Zhang, M.; Balsubramani, A.; Hu, W.; Yasunaga, M.; Phillips, R.~L.; Gao, I.; Lee, T.; David, E.; Stavness, I.; Guo, W.; Earnshaw, B.; Haque, I.; Beery, S.~M.; Leskovec, J.; Kundaje, A.; Pierson, E.; Levine, S.; Finn, C.; and Liang, P. 2021.
-\newblock {WILDS}: A Benchmark of in-the-Wild Distribution Shifts.
-\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning}, volume 139 of \emph{Proceedings of Machine Learning Research}, 5637--5664.
 
 \bibitem[{Laguarta~Soler, Friedel, and Wang(2024)}]{soler2024}
 Laguarta~Soler, J.; Friedel, T.; and Wang, S. 2024.
@@ -128,11 +113,6 @@ Roberts, D.~R.; Bahn, V.; Ciuti, S.; Boyce, M.~S.; Elith, J.; Guillera-Arroita, 
 Shi, G.; Du, X.; Du, M.; Li, Q.; Tian, X.; Ren, Y.; Zhang, Y.; and Wang, H. 2022.
 \newblock Cotton Yield Estimation Using the Remotely Sensed Cotton Boll Index from {UAV} Images.
 \newblock \emph{Drones}, 6(9): 254.
-
-\bibitem[{Sierra et~al.(2025)Sierra, Gillespie, Soltani, Exposito-Alonso, and Kattenborn}]{sierra2025}
-Sierra, E.; Gillespie, L.~E.; Soltani, S.; Exposito-Alonso, M.; and Kattenborn, T. 2025.
-\newblock {DivShift}: Exploring Domain-Specific Distribution Shifts in Large-Scale, Volunteer-Collected Biodiversity Datasets.
-\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~39, 28386--28396.
 
 \bibitem[{Su et~al.(2026)Su, Chen, Yin, Wang, Chen, Wang, Liu, Zhao, and Tang}]{su2026}
 Su, N.; Chen, M.; Yin, C.; Wang, K.; Chen, S.; Wang, Z.; Liu, L.; Zhao, Y.; and Tang, Q. 2026.

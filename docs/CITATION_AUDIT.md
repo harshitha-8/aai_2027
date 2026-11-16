@@ -2,7 +2,7 @@
 
 # Citation and availability audit — November 16, 2026
 
-The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. There are 29 cited records. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
+The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. The current paper has 25 cited records; older versions had 29. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
 
 ## Records specifically rechecked in this revision
 

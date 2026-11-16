@@ -1,10 +1,12 @@
 # Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
 
-Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 29 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
+Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 25 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
 
 **The pending routing table and risk–coverage panel are now replaced with executed public whole-boll experiments.** The local UAV exposed-lint target still has no independent masks, and specialist usefulness has not been tested. Do not relabel the public whole-boll annotations as lint ground truth.
 
 Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation audit](docs/CITATION_AUDIT.md), and [full reproducibility details](docs/REPRODUCIBILITY.md). Added development headroom/cost profiles and two frozen-model controls are post-hoc; the constant-R control gives a competitive lower-compute trade-off. Local lint validation and specialist outcomes remain open.
+
+See [final review](docs/FINAL_REVIEW.md) and the [response to newly supplied prior-paper reviews](docs/PRIOR_REVIEWS_RESPONSE.md). Current Figure 3 is the full RGB/membership/Fast/RF layout; its shared/teal/orange memberships are checked from exact pixels. All active figure labels meet nominal 9 pt at final width. This is an AI-assisted author-review artifact with explicit evidence limits.
 
 ## What is complete
 

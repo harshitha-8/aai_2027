@@ -20,7 +20,12 @@
       "intensity_disagreement_pp": 0.103759765625,
       "clipped_pixels_pct": 0.067138671875,
       "tile_sha256": "d784a05c05db88fcfaf5955ecf4620e80e12c1bc19cf841379e15c0e9448d43d",
-      "case": "Low disagreement"
+      "case": "Low disagreement",
+      "both_mask_pixels": 126,
+      "fast_only_pixels": 594,
+      "RF_only_pixels": 34,
+      "background_pixels": 261390,
+      "RF_only_image_pct": 0.012969970703125
     },
     {
       "manifest_index": 29,
@@ -35,7 +40,12 @@
       "intensity_disagreement_pp": 1.507568359375,
       "clipped_pixels_pct": 0.74462890625,
       "tile_sha256": "4091c46b457c3873bfc7a33fb16c101529c96bb6851a5d1b0941ab8e9fa2ebb4",
-      "case": "Largest RF area reduction"
+      "case": "Largest RF area reduction",
+      "both_mask_pixels": 706,
+      "fast_only_pixels": 8366,
+      "RF_only_pixels": 190,
+      "background_pixels": 252882,
+      "RF_only_image_pct": 0.072479248046875
     },
     {
       "manifest_index": 11,
@@ -50,7 +60,12 @@
       "intensity_disagreement_pp": 1.03759765625,
       "clipped_pixels_pct": 0.8056640625,
       "tile_sha256": "d91aa79091c8e3565acb9482a72e1f0db8c5ea1c65e7ac3096ad3c5137b171fe",
-      "case": "Highest clipping"
+      "case": "Highest clipping",
+      "both_mask_pixels": 2120,
+      "fast_only_pixels": 7256,
+      "RF_only_pixels": 600,
+      "background_pixels": 252168,
+      "RF_only_image_pct": 0.2288818359375
     },
     {
       "manifest_index": 32,
@@ -65,7 +80,12 @@
       "intensity_disagreement_pp": 2.276611328125,
       "clipped_pixels_pct": 1.385498046875,
       "tile_sha256": "65b1a4e871619609fbdba43d222323617ae887d9e83dab58ae91022812385876",
-      "case": "Low disagreement"
+      "case": "Low disagreement",
+      "both_mask_pixels": 2819,
+      "fast_only_pixels": 17293,
+      "RF_only_pixels": 591,
+      "background_pixels": 241441,
+      "RF_only_image_pct": 0.2254486083984375
     },
     {
       "manifest_index": 7,
@@ -80,7 +100,12 @@
       "intensity_disagreement_pp": 5.084228515625,
       "clipped_pixels_pct": 1.81884765625,
       "tile_sha256": "41c26121358c9dd3e65b0febd201e6bbbfe294e64eca441cf468fcace8c5363e",
-      "case": "Largest RF area reduction"
+      "case": "Largest RF area reduction",
+      "both_mask_pixels": 2477,
+      "fast_only_pixels": 31299,
+      "RF_only_pixels": 400,
+      "background_pixels": 227968,
+      "RF_only_image_pct": 0.152587890625
     },
     {
       "manifest_index": 3,
@@ -95,7 +120,12 @@
       "intensity_disagreement_pp": 3.21044921875,
       "clipped_pixels_pct": 2.5634765625,
       "tile_sha256": "27a00bcadc8ecff96da9f280fc80b0cc2659b9d02792b333a4551d403e0025fe",
-      "case": "Highest clipping"
+      "case": "Highest clipping",
+      "both_mask_pixels": 1879,
+      "fast_only_pixels": 25241,
+      "RF_only_pixels": 391,
+      "background_pixels": 234633,
+      "RF_only_image_pct": 0.1491546630859375
     }
   ],
   "candidate_counts": {
@@ -103,5 +133,13 @@
     "Pre-defoliation": 16
   },
   "mask_difference_legend": "Both / Fast only / RF only; not a ground-truth error map",
-  "no_model_refit": true
+  "no_model_refit": true,
+  "legend_pixel_totals": {
+    "both_mask_pixels": 10127,
+    "fast_only_pixels": 90049,
+    "RF_only_pixels": 2206,
+    "background_pixels": 1470482
+  },
+  "final_figure_font_pt": 9.2,
+  "final_figure_width_inches": 7
 }

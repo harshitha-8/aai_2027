@@ -1,0 +1,36 @@
+# Final author-review report — November 16, 2026
+
+## Deliverable scope
+
+Title: **Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements**.
+Suggested workshop theme: Applications and Real-World Deployment of AI, specifically reliability analysis and benchmarking. This is a theme fit, not a claim of actual deployment or an official separate track decision.
+
+The draft reports an exploratory public whole-boll verification experiment and a local acquisition audit. It does not claim validated UAV lint segmentation, accurate boll counts, cross-crop generalization, calibrated agricultural safety or demonstrated specialist utility. The prior ornamental-nursery reviews are mapped issue by issue in PRIOR_REVIEWS_RESPONSE.md. Every comment receives a response; missing evidence is identified, not fabricated.
+
+## Scientific checks
+
+- Public train/development/test are 131/56/40 images from 78/33/22 disjoint source-image groups; every previously inspected validation parent is excluded. Group identity does not establish independent plants/sites.
+- Segmentation fits training labels; errors fit development labels; test outcomes evaluate frozen predictions. Review-triggered controls and qualitative selection are post-hoc and labelled as such.
+- Realized call counts and coverage accompany MAE and timing. The zero defer loss excludes abstentions at fixed coverage; it does not assume perfect expert correction. Hard constraints concern counts, not latency or tolerated error.
+- Simple policies, Fast-only and refine-all remain visible. Mixed results, paired uncertainty including zero, constant-R's cheaper trade-off, nonuniform coverage ordering and IoU failures remain reported.
+- Local illustration labels come from pre/post-defoliation folders. The six cases are selected from 16/32 local centre crops. No local reference mask, local error, treatment effect or proven refinement harm is reported.
+- The full RGB/membership/Fast/RF gallery replaces the compact figure. RF-only pixels are genuinely present: 2,206 pixels, 0.1403% of the six image grids. Grey denotes shared foreground. Colours are shared with the architecture palette; binary-mask white means foreground for that estimator.
+- Recorded timing environment is macOS ARM64, one worker/thread; precise chip model is not recoverable from recorded metadata. No energy, UAV-transfer or human-time claims are made.
+
+## Format, citations and figures
+
+- Six US Letter pages including all figures, tables and references; author name, affiliation and email included for single-blind review.
+- Supplied aaai2027.sty and aaai2027.bst remain byte-identical. No prohibited layout packages or manual compression tricks.
+- Main text and captions retain 10 pt template formatting. Figure labels were rebuilt at final width and audited to meet nominal 9 pt (standard math subscripts excepted). References use the author kit's permitted 9 pt size because larger gallery/labels otherwise exceed six pages.
+- Twenty-five cited bibliography records; all keys resolve and every entry is used. Four broad contextual references were removed (GNN yield, climate-transformer forecasting, WILDS, biodiversity DivShift) in favour of directly relevant cotton, agricultural-vision, selective-prediction and adaptive-inference context. Bibliography is alphabetic author–year via the provided BST.
+- Figure captions use descriptive sentence-case names: Budgeted verification pipeline; Public refinement analysis; UAV mask comparisons. Colours, rates, pp units and masks are defined consistently.
+- Citation metadata caveats remain documented: Agri-FM+ cites the explicitly identified CVF PDF edition because records disagree; Beyond Green is a poster, not an asserted archival proceedings paper; AgriQFS has verified DOI/publisher record, with its separate CID not independently confirmed. No missing fields are guessed.
+- Empty result panels, P-only results and author-directed placeholder prose are absent. Crop-only artwork is not presented as an annotated benchmark.
+
+See output/qa/ for the final font, source consistency, fresh-project compilation and rendered-page checks. Packaging contains only active paper dependencies, editable architecture sources, provenance and review/reproducibility notes; raw photographs, exact GPS tables and feature/model caches are excluded.
+
+## Author decisions before submission
+
+Review the PDF and confirm every author/affiliation/contact, original-publication overlap and ability to share selected crop derivatives. Determine whether the bounded exploratory contribution meets the intended submission strategy despite missing local annotations and stakeholder evidence. Follow any subsequent organizer-specific instructions; the current workshop website has submission/camera-ready details still TBA and specifies six pages including references.
+
+The manuscript is AI-assisted. It cannot truthfully be certified as 100% human-generated. Formatting/compilation success does not certify acceptance, oral selection, novelty over all literature, agronomic correctness or deployment readiness. No conference submission has been made.
