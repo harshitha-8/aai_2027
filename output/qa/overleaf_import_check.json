@@ -2,16 +2,15 @@
   "status": "passed",
   "pages": 6,
   "references": 29,
-  "zip_bytes": 657363,
-  "zip_sha256": "3744ef7898d0459eb6e51afb8dfff6818f72b2be4d7edff95b9f3f5c9c3d21f7",
+  "zip_bytes": 1082668,
+  "zip_sha256": "bbc1f19b0b5322b3b509619998c3650f885f20bc35c18690c072d60e691741a4",
   "fresh_archive_pdf_text_matches_repository_pdf": true,
-  "fresh_archive_bibliography_matches": true,
   "official_style_files_match_supplied_kit": true,
   "all_fonts_embedded": true,
   "letter_pages": true,
   "annotation_objects": 0,
   "latex_undefined_or_overflow_warnings": [],
-  "independent_editable_architecture_compiles": true,
-  "visual_review": "All six final page renders inspected; no clipping, overlapping text or empty result panels.",
-  "final_packaging_change": "Whitespace normalization of MIT Box primitive; active paper sources/figure PDFs unchanged from fresh compile."
+  "independent_original_TikZ_architecture_compiles": true,
+  "visual_review": "All six current page renders inspected. Own UAV examples in Figures 1 and 3; no clipping/overlap/empty results.",
+  "scientific_scope": "Local masks are actual frozen-estimator transfer predictions, without independent local references; public benchmark numbers unchanged."
 }

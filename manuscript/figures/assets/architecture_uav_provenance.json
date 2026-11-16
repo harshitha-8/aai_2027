@@ -1,0 +1,27 @@
+{
+  "examples": [
+    {
+      "name": "uav_pre",
+      "source_relative_path": "Part_one_pre_def_rgb/DJI_20250929095743_0311_D.JPG",
+      "parent_sha256": "753a7c608619211cb26b7004f1135061d749dfa035b504211c22a8a5fe7fcc8a",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "tile_sha256": "9038544007d09f53ffb507a64e22e69114d5ef6225088450359096cfe966d7bd",
+      "fast_fraction": 0.01605224609375,
+      "RF_fraction": 0.00286865234375
+    },
+    {
+      "name": "uav_post",
+      "source_relative_path": "205_Post_Def_rgb/DJI_20250929124505_0127_D.JPG",
+      "parent_sha256": "d39e4eab134c9de7fff728ef027a3ff55fadd92144b5885bddacb465c09b4d6b",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "tile_sha256": "c29ff8393960c648746489540e20c28edb2380f1913d98cb1e621556f6d4eede",
+      "fast_fraction": 0.0650634765625,
+      "RF_fraction": 0.01203155517578125
+    }
+  ],
+  "unpaired": true,
+  "independent_masks": false,
+  "role": "Own UAV illustrations and unvalidated public-model transfer outputs; not local error evaluation",
+  "model_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "artwork": "Original TikZ nodes and feature-vector tiles; no imported network layer code"
+}

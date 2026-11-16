@@ -1,3 +1,7 @@
+# Own UAV images: current active figures
+
+Figures 1 and 3 now use own local pre/post-labelled UAV crop derivatives. The architecture is original TikZ without a PlotNeuralNet package. Figure 3 shows predictions and mask set differences, not ground-truth errors. All public quantitative results remain unchanged and separately cited. See current provenance JSON files and the latest sections of REVIEW_RESPONSE.md / REPRODUCIBILITY.md. Historical designs below are retained for context.
+
 # Current revision (November 16, 2026)
 
 The active manuscript uses the PlotNeuralNet/TikZ architecture, development-benefit/test-risk panels, and public development failure plate. See REVIEW_RESPONSE.md and REPRODUCIBILITY.md. Source: figures_src/verification_architecture.tex (Box.sty MIT license retained). Public image derivatives are CC BY 4.0, Adke et al. 2022. Historical notes below describe earlier designs.

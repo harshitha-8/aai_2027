@@ -39,7 +39,7 @@ text='\n'.join(p.extract_text() for p in pages)
 assert 'harshitha.manjunatha@utdallas.edu' in text
 assert 'RESULTSPENDING' not in re.sub(r'\s+', '', text)
 assert '3.74' in text and '135.01' in text
-assert 'public_refinement_analysis.pdf' in tex and 'public_failure_cases.pdf' in tex
+assert 'public_refinement_analysis.pdf' in tex and 'local_uav_predictions.pdf' in tex
 assert not re.search(r'github\.com/harshitha-8/SC26',tex+bib,re.I)
 # Verify active measured rows and the public partition before accepting the paper.
 import pandas as pd

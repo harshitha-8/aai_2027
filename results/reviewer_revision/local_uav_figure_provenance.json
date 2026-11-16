@@ -1,0 +1,43 @@
+{
+  "model_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "no_model_refit": true,
+  "selection": "Previously used illustrative crop indices 8 and 0, selected before running this transfer visualization. Not matched physical plots.",
+  "RF_training_target": "Public proximal whole-boll polygons, not local UAV exposed lint",
+  "difference_map": "Pixelwise set differences between predictions, not a ground-truth error map",
+  "examples": [
+    {
+      "stage_label": "Pre-labelled",
+      "source_relative_path": "Part_one_pre_def_rgb/DJI_20250929095743_0311_D.JPG",
+      "parent_sha256": "753a7c608619211cb26b7004f1135061d749dfa035b504211c22a8a5fe7fcc8a",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "tile_sha256": "9038544007d09f53ffb507a64e22e69114d5ef6225088450359096cfe966d7bd",
+      "image_pixels": [
+        512,
+        512
+      ],
+      "fast_fraction": 0.01605224609375,
+      "public_RF_fraction": 0.00286865234375,
+      "intensity_disagreement": 0.00677490234375,
+      "mask_pixel_disagreement_fraction": 0.014404296875,
+      "independent_reference": false,
+      "role": "Unpaired illustrative transfer case. Predicted fractions, not measurement errors or treatment effects."
+    },
+    {
+      "stage_label": "Post-labelled",
+      "source_relative_path": "205_Post_Def_rgb/DJI_20250929124505_0127_D.JPG",
+      "parent_sha256": "d39e4eab134c9de7fff728ef027a3ff55fadd92144b5885bddacb465c09b4d6b",
+      "crop_xyxy": "(2384, 1722, 2896, 2234)",
+      "tile_sha256": "c29ff8393960c648746489540e20c28edb2380f1913d98cb1e621556f6d4eede",
+      "image_pixels": [
+        512,
+        512
+      ],
+      "fast_fraction": 0.0650634765625,
+      "public_RF_fraction": 0.01203155517578125,
+      "intensity_disagreement": 0.0264892578125,
+      "mask_pixel_disagreement_fraction": 0.0565338134765625,
+      "independent_reference": false,
+      "role": "Unpaired illustrative transfer case. Predicted fractions, not measurement errors or treatment effects."
+    }
+  ]
+}

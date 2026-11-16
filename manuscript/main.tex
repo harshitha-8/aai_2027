@@ -91,7 +91,7 @@ The public refiner $F_1$ is a random-forest pixel classifier \citep{breiman2001}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Verification architecture. Real public development images \citep{adke2022} illustrate the processing stages; the drawing uses PlotNeuralNet feature blocks, not neural layers. Preview diagnostics drive error prediction and batch action allocation. Native random-forest processing runs only when selected. Public whole-boll supervision is available; local lint references and specialist utility remain outstanding.}
+\caption{Measurement-triage architecture illustrated with our unpaired pre/post-labelled UAV tiles. The post-labelled tile supplies the displayed preview and predicted masks. Diagnostics drive error prediction and batch allocation; native RF runs only if selected. Learned stages are evaluated on the separate public benchmark, not validated on these local tiles. No reference masks enter inference.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -158,12 +158,12 @@ At 75\% coverage, error routing attains 3.74 pp MAE versus 4.51 for fixed-seed r
 
 The post-hoc fast-error-priority control gives 4.99 pp. Its paired difference from joint routing is 1.25 pp, interval $[0.43,2.01]$; this exploratory comparison changes allocation as well as error inputs. Constant-R holds the solver fixed and gives 4.11 pp while refining only one image (2.5\%), taking 8.53 ms/input. The joint router's 3.74 pp therefore costs substantially more computation. This control limits the evidence for the practical value of case-specific refinement-error prediction; matching caps does not match realized runtime or refined sets.
 
-At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lower area error also need not improve localization: refine-all reduces MAE from 7.70 to 6.47 pp but mean IoU falls from 0.270 to 0.178. Accepted-case IoU is 0.228 for the router versus 0.256 for disagreement. Figure~\ref{fig:failures} shows real development cases selected by fixed diagnostic/error rules, not estimated failure frequencies. The displayed high-clipping case alone cannot establish which background material causes an error.
+At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lower area error also need not improve localization: refine-all reduces MAE from 7.70 to 6.47 pp but mean IoU falls from 0.270 to 0.178. Accepted-case IoU is 0.228 for the router versus 0.256 for disagreement. Figure~\ref{fig:failures} applies the frozen estimators to two local UAV tiles as a qualitative transfer illustration. Their different masks do not establish which estimate is correct. Public development failure examples and their selection rules remain in the repository.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/public_failure_cases.pdf}
-\caption{Actual public development images and released polygon-union references \citep{adke2022}, with fast and RF outputs. Cases select the largest fast error among low-disagreement images, greatest refinement harm, and largest fast overestimate among high-clipping images, respectively. Labels give absolute area errors; reference and output masks include whole bolls, not only lint. Images are reproduced under CC BY 4.0.}
+\includegraphics[width=\textwidth]{figures/local_uav_predictions.pdf}
+\caption{Our unpaired $512\times512$ UAV tiles: RGB, fast candidate masks, public-trained RF transfer predictions, and mask differences. Percentages denote predicted foreground, not errors or counts. Colours indicate prediction membership, not correctness. Neither local lint accuracy nor a treatment effect is established; no independent reference masks are available.}
 \label{fig:failures}
 \end{figure*}
 
@@ -175,7 +175,7 @@ Local UAV lint masks and physical plot groups remain missing. Forty-eight prepar
 The contribution is an executable test of action-specific measurement verification, supported by an acquisition audit and negative controls. Its strongest finding is that mean refinement benefit conceals frequent harm, while simple alternatives can be competitive. Independent lint references and actual user decisions are needed to determine operational value.
 
 \paragraph{Code and data availability.}
-Experiment code, split manifests, and numerical results are maintained at \url{https://github.com/harshitha-8/aai_2027}; public access is planned after acceptance. Public images and annotations are obtained from the original release of \citet{adke2022}. Local UAV imagery is not redistributed.
+Experiment code, split manifests, and numerical results are maintained at \url{https://github.com/harshitha-8/aai_2027}; public access is planned after acceptance. Public images and annotations are obtained from the original release of \citet{adke2022}. Full local UAV images are not redistributed; selected crop illustrations appear in Figures~\ref{fig:pipeline} and~\ref{fig:failures}.
 
 \bibliography{references}
 \end{document}

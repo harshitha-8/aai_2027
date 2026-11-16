@@ -11,7 +11,7 @@ Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation au
 - Table 1: completed 1,346-image acquisition-folder diagnostics; metadata-only controls also score 100%. Em dashes are inapplicable image-corruption inputs for metadata controls, not missing measurements.
 - Table 2: eight measured policies (two review-triggered post-hoc controls) on a held-out public polygon-labelled whole-boll test set.
 - Figure 2: development refinement benefits and actual test risk–coverage points at 25%, 50%, 75% and 100% coverage, with parent-bootstrap intervals for the error router.
-- Figure 3: actual development failure examples, with released references and fast/RF masks.
+- Figure 3: actual own-dataset pre/post UAV crops with predicted masks and prediction differences; no reference masks or local accuracy claim.
 - Trained random-forest pixel refiner and two development-fitted error regressors, saved in `results/public_routing_v1/public_models.joblib` (about 3.2 MB).
 - Complete source, data acquisition scripts, splits, manifests, hashes, measurements, timings, numerical curves and software checks.
 
@@ -39,8 +39,8 @@ Read [`docs/ROUTING_RESULTS_AND_LIMITS.md`](docs/ROUTING_RESULTS_AND_LIMITS.md) 
 ## Downloads and editing
 
 - [Overleaf source ZIP](releases/AgriAI2027_Overleaf_Source.zip): manuscript dependencies only, main.tex at the root, pdfLaTeX/BibTeX; far below 50 MB.
-- Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active architecture TikZ/PlotNeuralNet source and MIT license under `figures_src/`.
-- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The revised architecture uses actual public development-image derivatives, not test-policy selections. Figure 3 shows real development failure cases.
+- Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active original architecture TikZ source under `figures_src/`.
+- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The architecture and Figure 3 now use own local pre/post-labelled UAV crops. Public development failure examples remain in the repository; numerical benchmark results are unchanged.
 - [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): historical title alternatives; the revised title above is current.
 
 The older editable-figure ZIP and historical planning notes describe earlier versions. The active manuscript, scripts and CSVs are authoritative. Raw private/public dataset images and masks, exact GPS inputs, reviews and download caches stay outside Git and Overleaf. Small illustrative thumbnails are embedded in the architecture figure and have source provenance.
@@ -65,6 +65,8 @@ Build the paper with PDFLaTeX/BibTeX and the packages required by the author kit
 ```sh
 python scripts/update_routing_table.py
 python scripts/make_review_figures.py
+python scripts/make_local_uav_figure.py
+python scripts/prepare_architecture_assets.py
 sh scripts/build_architecture.sh
 sh manuscript/build.sh
 python scripts/verify_package.py
