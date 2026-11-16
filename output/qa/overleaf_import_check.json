@@ -1,0 +1,10 @@
+{
+  "fresh_overleaf_zip_compile": "passed after automatic reference convergence",
+  "pages": 6,
+  "references": 28,
+  "undefined_references": false,
+  "overfull_boxes": false,
+  "latex_warnings": false,
+  "zip_bytes": 262094,
+  "note": "A clean project needs an additional LaTeX pass for cross-references; Overleaf normally handles this automatically."
+}

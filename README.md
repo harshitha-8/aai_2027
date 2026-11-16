@@ -88,3 +88,5 @@ Working-title alternatives are in [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.m
 The paired mean-dot plot replaces the bars and shows all four image conditions with changes in percentage points. The architecture now includes low-resolution derivatives of real pre- and post-labelled input examples, the preview-mask path, diagnostics, action-specific error prediction, and conditional refinement/review. Examples are unpaired and the mask is algorithm-generated, not ground truth. The controller and independent validation remain proposed. All figure elements are original; no SlideShare slide or published detector artwork was copied. See `docs/FIGURE_REDESIGN.md`.
 
 Paper figures have editable SVG, vector PDF and 300-dpi PNG versions in `manuscript/figures/`. The supplied reference papers have been added as relevant counting context (28 references total). The current PDF remains six pages.
+
+Download all editable figure formats and regeneration code from [`releases/AgriAI2027_Redesigned_Figures.zip`](releases/AgriAI2027_Redesigned_Figures.zip). The separate Overleaf archive remains approximately 262 KB and has been verified from a fresh extraction.
