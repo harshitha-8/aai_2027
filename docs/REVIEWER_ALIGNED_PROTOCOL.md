@@ -1,3 +1,5 @@
+> Latest update: the public whole-boll routing experiment is now executed. See `ROUTING_RESULTS_AND_LIMITS.md`. This earlier plan/audit remains applicable to its stated scope; local lint and specialist requirements are not satisfied by the public results.
+
 # Reviewer-aligned research and submission protocol
 
 Prepared November 16, 2026. This protocol supplements the nine-paper research decision. It does not certify acceptance, establish new results, or replace the current manuscript. The review screenshot is feedback on an IAAI submission; its track-specific deployment standard is not automatically an Agri AI workshop requirement. The earlier review PDF is a separate source. Reviews are diagnostic evidence, not current workshop instructions or promises of future acceptance.

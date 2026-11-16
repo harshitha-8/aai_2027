@@ -1,3 +1,5 @@
+> Latest update: the public whole-boll routing experiment is now executed. See `ROUTING_RESULTS_AND_LIMITS.md`. This earlier plan/audit remains applicable to its stated scope; local lint and specialist requirements are not satisfied by the public results.
+
 # Complete the scientific evaluation
 
 The visible draft is for professor discussion today. The critical missing evidence is independent visible-cotton labels and an evaluation of the proposed actions. Retain the explicit pending labels until those experiments are actually complete.

@@ -17,6 +17,8 @@ INK='#243648';MUTED='#607080';TEAL='#177D79';BLUE='#345A80';AMBER='#B46732';EDGE
 def save(fig,name):
     for ext in ['pdf','svg','png']:
         fig.savefig(OUT/f'{name}.{ext}',dpi=300,facecolor='white')
+        if ext=='svg':
+            p=OUT/f'{name}.{ext}';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
     plt.close(fig)
 def prepare_assets():
     source=Path('/Volumes/T9/AgriAI2027_Trust_Refine_Defer/output/raw_pilot')
@@ -81,7 +83,7 @@ def image(name,x,y,w,h):
 for x,num,title in [(.12,'01','IMAGE REGION'),(2.72,'02','PREVIEW + QC'),(6.18,'03','ERROR + COST'),(10.12,'04','ACTION')]:
     text(x,5.99,num,7.3,'bold',TEAL);text(x+.43,5.99,title,7.1,'bold')
 for x in [2.46,5.94,9.82]:ax.plot([x,x],[1.5,5.67],color='#E6EBEF',lw=.6)
-text(.13,5.49,'Supplied folder labels',6.4,color=MUTED)
+text(.13,5.49,'UAV input illustrations',6.4,color=MUTED)
 image('pre_example.png',.40,3.73,1.35,1.35);text(.40,3.50,'Pre-labelled',7.1)
 image('post_example.png',.40,1.96,1.35,1.35);text(.40,1.73,'Post-labelled',7.1)
 text(.13,1.38,'Unpaired 512 × 512 source crops',5.5,color=MUTED)
@@ -110,13 +112,13 @@ box(6.27,2.09,3.23,2.98,face='#F7F8FC',edge=BLUE,dashed=True)
 text(6.45,4.81,'Error predictors',7.3,'bold')
 box(6.46,3.80,1.28,.63,face='white',edge='#C4CCDA');box(7.99,3.80,1.28,.63,face='white',edge='#C4CCDA')
 text(7.1,4.11,r'$\widehat{e}_0(q)$',9,ha='center');text(8.63,4.11,r'$\widehat{e}_1(q)$',9,ha='center')
-text(7.86,3.51,'predicted measurement errors',6.4,color=MUTED,ha='center')
+text(7.86,3.51,'Dev-fitted error estimates',6.4,color=MUTED,ha='center')
 ax.plot([6.47,9.27],[3.25,3.25],lw=.6,color=EDGE)
-text(7.86,2.97,r'$\min\{\widehat{e}_0,\ \widehat{e}_1+\lambda c_1,\ \mu\}$',8.5,ha='center')
-text(7.86,2.41,'Fit on development groups only',6.5,color=MUTED,ha='center')
-text(6.37,5.37,'PROPOSED · evaluation pending',5.9,'bold',AMBER)
+text(7.86,2.97,r'$\min\sum_i \ell_i(a_i)$',8.5,ha='center')
+text(7.86,2.41,'Auto Q · refine ≤ K',6.5,color=MUTED,ha='center')
+text(6.37,5.37,'PUBLIC PILOT EVALUATED',5.9,'bold',AMBER)
 # Three operational outcomes with a conditional native-resolution path.
-for y,col,label,sub in [(4.49,TEAL,'TRUST','Return fast estimate  a₀'),(3.12,AMBER,'REFINE','Native 512² mask → a₁'),(1.75,MUTED,'DEFER','Specialist image inspection')]:
+for y,col,label,sub in [(4.49,TEAL,'TRUST','Return fast estimate  a₀'),(3.12,AMBER,'REFINE','Native RF mask → a₁'),(1.75,MUTED,'DEFER','Specialist image inspection')]:
     box(10.13,y,3.56,1.03,face='#F2F8F6' if label=='TRUST' else ('#FBF5EE' if label=='REFINE' else '#F3F5F7'),edge=col)
     text(10.35,y+.73,label,7.4,'bold',col)
     text(10.35,y+.30,sub,6.8)
@@ -126,17 +128,26 @@ arrow((9.52,3.66),(10.10,2.27),color=MUTED)
 text(10.16,1.43,'Refinement runs only if selected.',6.2,color=AMBER)
 # Training/evaluation plane is separate from inference, not a flow of GT at test time.
 box(.13,.12,13.56,.96,face='#F8FAFB',edge=EDGE,dashed=True)
-text(.34,.81,'DEVELOPMENT / EVALUATION ONLY — PENDING',6.4,'bold',MUTED)
-text(.34,.42,'Independent cotton masks → actual errors → regressor fitting',6.7)
-text(7.64,.42,'Held-out: area error · coverage · runtime · specialist triage',6.5)
+text(.34,.81,'TASK-SPECIFIC SUPERVISION · PUBLIC PILOT COMPLETE',6.4,'bold',MUTED)
+text(.34,.42,'Public whole-boll polygons → actual errors → regressor fitting',6.7)
+text(7.64,.42,'Local lint accuracy and specialist utility remain unmeasured',6.5)
 arrow((7.85,1.1),(7.85,2.05),color=MUTED,dashed=True)
 save(fig,'verification_pipeline')
 
-# Empty outcome panel remains explicitly empty: no simulated validation curve.
-fig,ax=plt.subplots(figsize=(3.3,1.55));ax.set_xlim(0,100);ax.set_ylim(0,1)
-ax.set_xlabel('Automated coverage (%)',fontsize=8);ax.set_ylabel('Area MAE (pp)',fontsize=8)
-ax.set_xticks([0,25,50,75,100]);ax.set_yticks([]);ax.spines[['right','top']].set_visible(False)
-ax.text(.5,.65,'RESULTS PENDING',transform=ax.transAxes,ha='center',va='center',fontsize=10,fontweight='bold',color=MUTED)
-ax.text(.5,.33,'Independent masks and controller\npredictions required',transform=ax.transAxes,ha='center',va='center',fontsize=8,color=MUTED)
-ax.tick_params(labelsize=7);fig.subplots_adjust(left=.14,right=.98,bottom=.28,top=.94)
-save(fig,'pending_risk_coverage')
+# Measured whole-boll risk--coverage, fixed test parents and action caps.
+r=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')
+fig,ax=plt.subplots(figsize=(3.3,2.05))
+styles=[('random_routing','Random',BLUE,'o','--'),('clipping_rule','Clipping',AMBER,'D',':'),('disagreement_only','Disagreement','#79618E','^','-.'),('error_router','Error router',TEAL,'s','-')]
+for policy,label,col,marker,ls in styles:
+    d=r[r.policy==policy].sort_values('auto_coverage')
+    ax.plot(d.auto_coverage*100,d.area_mae_pp,color=col,marker=marker,markersize=3,linewidth=1.1 if policy=='error_router' else .8,linestyle=ls,label=label)
+    if policy=='error_router':
+        ax.errorbar(d.auto_coverage*100,d.area_mae_pp,yerr=[d.area_mae_pp-d.mae_parent_bootstrap_lo,d.mae_parent_bootstrap_hi-d.area_mae_pp],fmt='none',ecolor=col,elinewidth=.6,capsize=2,alpha=.6)
+ax.set_xlim(20,105);ax.set_ylim(0,10)
+ax.set_xticks([25,50,75,100]);ax.set_yticks([0,2,4,6,8,10]);ax.tick_params(labelsize=7)
+ax.set_xlabel('Automated coverage (%)',fontsize=7.5);ax.set_ylabel('Accepted-area MAE (pp)',fontsize=7.5)
+ax.spines[['top','right']].set_visible(False);ax.spines[['left','bottom']].set_color(EDGE)
+ax.grid(axis='y',color='#EEF1F3',linewidth=.6)
+ax.legend(loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2,frameon=False,fontsize=6.8,columnspacing=.8,handlelength=2)
+fig.subplots_adjust(left=.16,right=.98,bottom=.22,top=.76)
+save(fig,'public_risk_coverage')

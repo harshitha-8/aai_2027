@@ -1,96 +1,74 @@
 # When to Trust, Refine, or Defer: Budgeted Verification for UAV Cotton Monitoring
 
-Professor-review package, November 16, 2026. The six-page paper is `output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`; editable source is `manuscript/main.tex`.
+Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 30 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
 
-**Primary workshop theme:** Applications and Real-World Deployment of AI, specifically reliability analysis and performance benchmarking. **Secondary theme:** Decision Intelligence and Scalable AI Models. The workshop website lists research themes, not separate submission tracks; choose the corresponding topic if the submission portal requests one.
+**The pending routing table and risk–coverage panel are now replaced with executed public whole-boll experiments.** The local UAV exposed-lint target still has no independent masks, and specialist usefulness has not been tested. Do not relabel the public whole-boll annotations as lint ground truth.
 
-**In one sentence:** We test whether cheap image diagnostics can identify unreliable visible-cotton measurements and decide when extra image processing or specialist review is worth its cost.
+## What is complete
 
-## Read the evidence status first
+- Table 1: completed 1,346-image acquisition-folder diagnostics; metadata-only controls also score 100%. Em dashes are inapplicable image-corruption inputs for metadata controls, not missing measurements.
+- Table 2: six measured policies on a held-out public polygon-labelled whole-boll test set.
+- Figure 3: actual risk–coverage points at 25%, 50%, 75% and 100% coverage, with parent-bootstrap intervals for the error router.
+- Trained random-forest pixel refiner and two development-fitted error regressors, saved in `results/public_routing_v1/public_models.joblib` (about 3.2 MB).
+- Complete source, data acquisition scripts, splits, manifests, hashes, measurements, timings, numerical curves and software checks.
 
-The document is complete as a six-page internal research draft, including references. Its proposed method is not empirically complete. Table 1 and the augmentation chart report completed folder-label experiments. The routing-comparison table contains explicitly pending cells; the risk–coverage panel has no curves or simulated results. Independent cotton masks, trained routing models, end-to-end latency, and specialist outcomes are not available. The six-page paper preserves the existing benchmark and does not claim newly completed mask/controller experiments. A separate supplementary candidate-count sensitivity pilot was run on 48 crops after that draft; see `docs/COUNTING_FEASIBILITY.md`.
+## Executed public routing experiment
 
-The research contribution being tested is the link between diagnostics, actual cotton-area error, and the value of refinement or deferral. Neither an architecture name nor a literature survey establishes novelty. The result may support a simple threshold instead of a learned controller. Published AgriQFS and Beyond Green are cited and distinguished. This is not a claim of unpublished novelty for prior classification or robustness work. Oral selection and acceptance remain decisions of the workshop committee.
+Source: Adke et al., [Figshare 19665096.v1](https://doi.org/10.6084/m9.figshare.19665096.v1), CC BY 4.0. The protocol was recorded before extracting the new images or measuring their model outcomes. Every source-image parent present in the previously inspected 50-image validation subset was excluded. The remaining 227 images split by deterministic source-parent hashes into 131 training / 56 development / 40 test images (78 / 33 / 22 source-image groups). These groups do not certify independent plants/sites.
 
-The paper is AI-assisted, not “100% human-generated.” The authors must check the reasoning, evidence, citations, authorship, and final wording. The live AAAI-27 main call currently permits judicious generative-AI assistance and assigns full responsibility to authors; workshop-specific details should be checked before submission. This supersedes any blanket prohibition claimed in older planning notes. Do not disguise AI assistance or fabricate labels, experiments, expertise, or outcomes.
+| Policy | Accepted-case area MAE (pp) | Auto (%) | Refined (%) | CPU ms/input |
+|---|---:|---:|---:|---:|
+| Fast only | 7.70 | 100 | 0 | 2.36 |
+| RF refine all | 6.47 | 100 | 100 | 135.01 |
+| Random, fixed seed | 4.51 | 75 | 25 | 33.84 |
+| Clipping rule | 7.94 | 75 | 25 | 40.84 |
+| Disagreement | 5.43 | 75 | 25 | 42.89 |
+| Error router | 3.74 | 75 | 25 | 31.45 |
 
-## Contents
+The four budget policies have the same action allowances; their accepted/refined images may differ. Full-coverage references are not matched-coverage competitors. CPU time is measured on complete warmed inference passes, not cached predictions, and is the median of three pass means. It excludes specialist labour and file export. Budgets constrain processing calls, not an identical millisecond allowance.
 
-- `manuscript/`: six-page LaTeX manuscript, 29-entry bibliography, supplied official AAAI 2027 style and bibliography files, three editable vector figure PDFs, and build script.
-- `output/pdf/`: professor-review paper.
-- `output/full_benchmark/`: existing frozen-feature cache, sample identifiers, acquisition-control results, predictions, fold summaries, and recorded environment/provenance; the exact-GPS input table is excluded. These predict supplied folders, not independently labelled crop state.
-- `output/raw_pilot/`: real-image sensitivity outputs and an UNLABELLED annotation manifest; the 48 prepared crops remain local and are excluded from Git.
-- `experiments/`: existing benchmark, augmentation, mask baseline, pilot, independent-mask evaluation, and the new exploratory stage-blind candidate counter with software checks. The proposed routing controller is specified in the paper but has not been implemented or trained in this package.
-- `scripts/`: figure regeneration and package verification.
-- `results/`: compact copies of the measured summaries used by the paper.
-- `docs/`: annotation and experimental plan, reviewer mapping, blank specialist form, and provisional feasibility targets. Proposed targets are not passed results or workshop requirements.
-- `output/qa/`: rendered pages and verification report.
+The router's 17.0% point reduction versus the fixed-seed random policy is exploratory. The paired parent-bootstrap difference is 0.77 pp, 95% interval [−0.63, 1.81], including zero. The router is not best at every coverage. Native RF refinement improves area error but worsens mask IoU (0.270 fast versus 0.178 refine-all); accepted-case router IoU is 0.228. These results must not be presented as validated segmentation, boll counts, yield, harvest advice or field deployment.
 
-The original full-resolution collection remains at `/Volumes/T9/ICML`; it is not duplicated here. The prepared crops and acquisition metadata are included for the user's private research review. Check dataset ownership, location privacy, participant permissions, and coauthor agreement before making a public release. No repository was pushed or external submission made.
+Read [`docs/ROUTING_RESULTS_AND_LIMITS.md`](docs/ROUTING_RESULTS_AND_LIMITS.md) and the pre-execution [`docs/ROUTING_EXPERIMENT_PROTOCOL.md`](docs/ROUTING_EXPERIMENT_PROTOCOL.md).
 
-## Build and reproduce
+## Downloads and editing
 
-Install PDFLaTeX/BibTeX with the packages required by the official author kit. Then run from the package root:
+- [Overleaf source ZIP](releases/AgriAI2027_Overleaf_Source.zip): manuscript dependencies only, main.tex at the root, pdfLaTeX/BibTeX; far below 50 MB.
+- Editable paper figures: vector PDF, SVG and 300-dpi PNG under `manuscript/figures/`.
+- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The architecture's UAV thumbnails are unpaired illustrations, not public test predictions or reference masks.
+- [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): title alternatives; the current title is unchanged.
+
+The older editable-figure ZIP and historical planning notes describe earlier versions. The active manuscript, scripts and CSVs are authoritative. Raw private/public dataset images and masks, exact GPS inputs, reviews and download caches stay outside Git and Overleaf. Small illustrative thumbnails are embedded in the architecture figure and have source provenance.
+
+## Reproduce
+
+For routing only, install `experiments/routing_requirements.txt` (no Torch/transformer download is needed). The older image-probe dependencies remain in `experiments/requirements.txt` and `experiments/optional_ml_requirements.txt`; the completed run uses scikit-learn 1.9.1, one CPU worker/thread configuration and fixed seed 20261116.
 
 ```sh
-sh manuscript/build.sh
+# Original small public diagnostic subset, needed for its exclusion manifest.
+python scripts/fetch_figshare_cotton_validation.py --out /Volumes/T9/AgriAI2027_external_data/figshare_cotton_v1
+# New public images, excluding every previously inspected validation parent.
+python scripts/fetch_public_routing_data.py --out /Volumes/T9/AgriAI2027_external_data/public_routing_v1 --previous /Volumes/T9/AgriAI2027_external_data/figshare_cotton_v1/manifest.csv
+python experiments/test_public_routing.py
+python experiments/run_public_routing.py --manifest /Volumes/T9/AgriAI2027_external_data/public_routing_v1/manifest.csv --out results/public_routing_v1_recomputed
 ```
 
-The current machine's working binaries are in `/private/tmp/agriai-tex/TinyTeX/bin/universal-darwin`. Example:
+The original experiment results remain under `results/public_routing_v1/`; use a new output folder when reproducing, because latency varies by machine. The range downloader obtains about 29.7 MB rather than the entire 591 MB source ZIP. No public images or masks are redistributed in this repository. Cite the dataset and original Sensors paper when using it; rasterized masks are derivatives of the released manual polygons.
+
+Build the paper with PDFLaTeX/BibTeX and the packages required by the author kit:
 
 ```sh
-PATH=/private/tmp/agriai-tex/TinyTeX/bin/universal-darwin:$PATH sh manuscript/build.sh
-```
-
-For Python analysis, use the recorded dependency versions in `experiments/requirements.txt` and `experiments/optional_ml_requirements.txt`. They document the existing run environment, not a guarantee that a clean installation works on every platform. Recompute the full benchmark (requires original images and a download or cached copy of the pinned DINOv2 checkpoint):
-
-```sh
-python experiments/shortcut_benchmark.py --root /Volumes/T9/ICML --pilot output/raw_pilot/unique_images_for_benchmark.csv --out output/full_benchmark_recomputed
-python experiments/fit_robust_probe.py --benchmark-dir output/full_benchmark_recomputed
-```
-
-The benchmark script's historical docstring mentions 48 images; its actual sample count comes from the supplied CSV. The full-collection CSV in this command has 1,346 unique parent images. Running the augmentation code against the included cache reproduces the exploratory linear-probe ablation; it does not train the new verification method:
-
-```sh
-python experiments/fit_robust_probe.py --benchmark-dir output/full_benchmark
-```
-
-Regenerate manuscript graphics from the existing measured summaries:
-
-```sh
+python scripts/update_routing_table.py
 python scripts/make_figures.py
+sh manuscript/build.sh
+python scripts/verify_package.py
+python scripts/make_overleaf_zip.py
 ```
 
-Do not run the independent-mask evaluation until genuine masks and groups have been entered in a COPY of `output/raw_pilot/annotation_manifest_TO_LABEL.csv`. The evaluator intentionally rejects missing labels and split assignments. See `docs/ANNOTATION_AND_VALIDATION.md`.
+On the current machine, the working TeX binaries are under `/private/tmp/agriai-tex/TinyTeX/bin/universal-darwin`; prepend that directory to PATH if needed. The private raw UAV collection remains `/Volumes/T9/ICML`. Its benchmark can be reproduced with the preserved `shortcut_benchmark.py` and `fit_robust_probe.py`, using the included manifests/cache; those experiments predict folder labels, not mask accuracy.
 
-## Official sources checked November 16, 2026
+## Still required for the intended field application
 
-- Workshop: https://agriai-workshop.github.io/aaai2027/
-- Official author kit: https://aaai.org/authorkit27/
-- Main conference AI-use statement: https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
+Independent local exposed-lint masks, physical plot/flight grouping, matched-target external transfer, specialist-backed error tolerances, and actual specialist task outcomes. The planned 48-crop local annotation set and two-specialist triage study remain unrun. Public whole-boll measurements cannot fill those gaps. No deployment gate or conference acceptance criterion is declared passed.
 
-The workshop states six pages total, including references; single-blind review; author names, affiliations and contact information; November 20, 2026 AoE submission deadline; and in-person presentation by at least one accepted author. It lists presentation details and submission site as TBA. A theme match does not guarantee an oral invitation.
-
-## GitHub copy
-
-This repository preserves the current research progress and draft, not an external conference submission. The raw dataset, prepared image crops, exact GPS table, and large mixed-data ZIP are excluded from Git. Reconstruct the local crop paths from the annotation manifest and `/Volumes/T9/ICML`, or use the private local full package. Cached image features and non-GPS evaluation outputs are included. Local full package: `/Volumes/T9/AgriAI2027_Trust_Refine_Defer_Full_Package.zip`.
-
-See `docs/COUNTING_FEASIBILITY.md` for the current Quantum Harvest audit and annotation-free counting assessment.
-
-## Overleaf import
-
-Use [`releases/AgriAI2027_Overleaf_Source.zip`](releases/AgriAI2027_Overleaf_Source.zip), rather than the full research archive. It contains only the manuscript dependencies, with `main.tex` at the root. Select **pdfLaTeX** if asked. Dataset files, cached features and QA renders are excluded. Regenerate it with `python scripts/make_overleaf_zip.py`.
-
-Working-title alternatives are in [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md). The manuscript title has not been changed automatically.
-
-## Figure redesign, November 16
-
-The paired mean-dot plot replaces the bars and shows all four image conditions with changes in percentage points. The architecture now includes low-resolution derivatives of real pre- and post-labelled input examples, the preview-mask path, diagnostics, action-specific error prediction, and conditional refinement/review. Examples are unpaired and the mask is algorithm-generated, not ground truth. The controller and independent validation remain proposed. All figure elements are original; no SlideShare slide or published detector artwork was copied. See `docs/FIGURE_REDESIGN.md`.
-
-Paper figures have editable SVG, vector PDF and 300-dpi PNG versions in `manuscript/figures/`. The supplied reference papers have been added as relevant counting context (29 references total). The current PDF remains six pages.
-
-Download all editable figure formats and regeneration code from [`releases/AgriAI2027_Redesigned_Figures.zip`](releases/AgriAI2027_Redesigned_Figures.zip). The separate Overleaf archive remains approximately 262 KB and has been verified from a fresh extraction.
-
-## Public-data evaluation decision
-
-Read [`docs/EXTERNAL_EVALUATION_DECISION.md`](docs/EXTERNAL_EVALUATION_DECISION.md). A 50-image public cotton polygon subset was retrieved using about 5.18 MB and the frozen baseline was screened. The labels outline whole bolls rather than exposed lint, so the results are a broader-target stress diagnostic, not primary lint validation or evidence of cross-UAV generalization. Scripts and results are included; third-party images and masks stay local. Specialist usefulness and justified operating thresholds remain unmeasured.
+Primary workshop theme: Applications and Real-World Deployment of AI, specifically reliability/benchmarking. Secondary theme: Decision Intelligence and Scalable AI Models. The [workshop call](https://agriai-workshop.github.io/aaai2027/) requires six pages including references and single-blind authorship. A repository push is not a conference submission; no external submission has been made.

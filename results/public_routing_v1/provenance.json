@@ -1,0 +1,71 @@
+{
+  "source": "10.6084/m9.figshare.19665096.v1",
+  "license": "CC BY 4.0",
+  "available_training_annotations": 300,
+  "excluded_previous_parent_ids": [
+    "parent_003",
+    "parent_004",
+    "parent_014",
+    "parent_022",
+    "parent_023",
+    "parent_026",
+    "parent_027",
+    "parent_028",
+    "parent_029",
+    "parent_030",
+    "parent_032",
+    "parent_035",
+    "parent_040",
+    "parent_044",
+    "parent_046",
+    "parent_055",
+    "parent_057",
+    "parent_059",
+    "parent_060",
+    "parent_061",
+    "parent_063",
+    "parent_064",
+    "parent_066",
+    "parent_067",
+    "parent_070",
+    "parent_078",
+    "parent_081",
+    "parent_089",
+    "parent_090",
+    "parent_092",
+    "parent_104",
+    "parent_106",
+    "parent_116",
+    "parent_117",
+    "parent_129",
+    "parent_132",
+    "parent_141",
+    "parent_158",
+    "parent_190",
+    "parent_193",
+    "parent_222",
+    "parent_227",
+    "parent_234",
+    "parent_256"
+  ],
+  "selected_images": 227,
+  "splits": {
+    "train": {
+      "images": 131,
+      "groups": 78
+    },
+    "dev": {
+      "images": 56,
+      "groups": 33
+    },
+    "test": {
+      "images": 40,
+      "groups": 22
+    }
+  },
+  "downloaded_bytes": 29702857,
+  "annotation_sha256": "cca8b730a1a99974f5ee1a99855f747cea68ce0d314fbe821a84377c265f572d",
+  "split_rule": "SHA256 agriai-routing-v1:parentID modulo100; train<60 dev<80 else test",
+  "target": "whole-boll polygon union, not exposed lint",
+  "group_limit": "Source-image filename groups, not verified plants/sites."
+}

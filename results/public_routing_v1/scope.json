@@ -1,0 +1,162 @@
+{
+  "target": "public whole-boll polygon-union area, not exposed lint",
+  "splits": {
+    "train": {
+      "images": 131,
+      "groups": 78
+    },
+    "dev": {
+      "images": 56,
+      "groups": 33
+    },
+    "test": {
+      "images": 40,
+      "groups": 22
+    }
+  },
+  "rf_fit_seconds": 4.808186082998873,
+  "seed": 20261116,
+  "pixel_features": 10,
+  "sampled_pixels": 134144,
+  "preview_features": [
+    "area0",
+    "mean_R",
+    "mean_G",
+    "mean_B",
+    "std_ExG",
+    "laplacian_variance",
+    "clipped_fraction",
+    "threshold_range",
+    "intensity_disagreement"
+  ],
+  "timings": [
+    {
+      "policy": "fast_only",
+      "target_coverage": 1.0,
+      "auto_coverage": 1.0,
+      "refine_rate": 0.0,
+      "review_rate": 0.0,
+      "accepted": 40,
+      "inputs": 40,
+      "area_mae_pp": 7.70207958984375,
+      "mae_parent_bootstrap_lo": 4.464262897563733,
+      "mae_parent_bootstrap_hi": 11.665258928667518,
+      "accepted_iou": 0.2704275326136717,
+      "ms_per_input": 2.355872924817959,
+      "timing_passes_ms_per_input": [
+        2.3896104001323693,
+        2.355872924817959,
+        2.3377281249850057
+      ]
+    },
+    {
+      "policy": "refine_all",
+      "target_coverage": 1.0,
+      "auto_coverage": 1.0,
+      "refine_rate": 1.0,
+      "review_rate": 0.0,
+      "accepted": 40,
+      "inputs": 40,
+      "area_mae_pp": 6.46764,
+      "mae_parent_bootstrap_lo": 4.918795119047619,
+      "mae_parent_bootstrap_hi": 8.372889970134393,
+      "accepted_iou": 0.17768913258514374,
+      "ms_per_input": 135.01290520034672,
+      "timing_passes_ms_per_input": [
+        134.8826375000499,
+        135.01290520034672,
+        135.63222082484572
+      ]
+    },
+    {
+      "policy": "random_routing",
+      "target_coverage": 0.75,
+      "auto_coverage": 0.75,
+      "refine_rate": 0.25,
+      "review_rate": 0.25,
+      "accepted": 30,
+      "inputs": 40,
+      "area_mae_pp": 4.5086845052083335,
+      "mae_parent_bootstrap_lo": 2.9835814247159087,
+      "mae_parent_bootstrap_hi": 6.3668290931919636,
+      "accepted_iou": 0.24890403217611104,
+      "ms_per_input": 33.84308124987001,
+      "timing_passes_ms_per_input": [
+        33.84308124987001,
+        34.60687605002022,
+        33.78361250033777
+      ]
+    },
+    {
+      "policy": "clipping_rule",
+      "target_coverage": 0.75,
+      "auto_coverage": 0.75,
+      "refine_rate": 0.25,
+      "review_rate": 0.25,
+      "accepted": 30,
+      "inputs": 40,
+      "area_mae_pp": 7.939232773437499,
+      "mae_parent_bootstrap_lo": 4.831790833090633,
+      "mae_parent_bootstrap_hi": 12.234434137996201,
+      "accepted_iou": 0.21163467147336448,
+      "ms_per_input": 40.83719062473392,
+      "timing_passes_ms_per_input": [
+        40.83719062473392,
+        40.89438125010929,
+        40.73540312529076
+      ]
+    },
+    {
+      "policy": "disagreement_only",
+      "target_coverage": 0.75,
+      "auto_coverage": 0.75,
+      "refine_rate": 0.25,
+      "review_rate": 0.25,
+      "accepted": 30,
+      "inputs": 40,
+      "area_mae_pp": 5.43022421875,
+      "mae_parent_bootstrap_lo": 3.6490477823539402,
+      "mae_parent_bootstrap_hi": 7.828718719850851,
+      "accepted_iou": 0.2558740079397502,
+      "ms_per_input": 42.892981250042794,
+      "timing_passes_ms_per_input": [
+        42.892981250042794,
+        42.61246249989199,
+        42.95546250032203
+      ]
+    },
+    {
+      "policy": "error_router",
+      "target_coverage": 0.75,
+      "auto_coverage": 0.75,
+      "refine_rate": 0.25,
+      "review_rate": 0.25,
+      "accepted": 30,
+      "inputs": 40,
+      "area_mae_pp": 3.741914440104167,
+      "mae_parent_bootstrap_lo": 2.528194954805596,
+      "mae_parent_bootstrap_hi": 5.490380664838798,
+      "accepted_iou": 0.2281551527739441,
+      "ms_per_input": 31.450505225075176,
+      "timing_passes_ms_per_input": [
+        31.450505225075176,
+        31.376270824694075,
+        32.19731144999969
+      ]
+    }
+  ],
+  "hardware": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "sklearn": "1.9.1",
+  "manifest_sha256": "39ed0a75fd7703621c28a0b4d426e85f8d51d570f2d324cfc45dfc2d49358d0b",
+  "bootstrap": "2000 resamples of test source-image-parent IDs; not physical plant/site guarantees",
+  "status": "exploratory fixed-protocol public experiment; no matched local lint validation, specialist outcomes or deployment",
+  "local_lint_validated": false,
+  "specialist_study_run": false,
+  "model_target": "supervised whole-boll area; no count/yield/harvest prediction",
+  "protocol_sha256": "87de9050fd2905f9647cadca3796a37cd6a2cd61fe40e2e39172fa59f9fceb8c",
+  "actual_cross_dataset_transfer_evaluated": false,
+  "models_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "measurement_scope": "whole-boll area only; full-coverage references have target_coverage=1.0; this metadata label does not change predictions or timing."
+}

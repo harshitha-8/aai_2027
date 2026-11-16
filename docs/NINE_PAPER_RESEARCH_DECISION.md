@@ -1,3 +1,5 @@
+> Latest update: the public whole-boll routing experiment is now executed. See `ROUTING_RESULTS_AND_LIMITS.md`. This earlier plan/audit remains applicable to its stated scope; local lint and specialist requirements are not satisfied by the public results.
+
 # Research decision after reviewing the nine supplied papers
 
 Prepared November 16, 2026 for professor discussion. The existing six-page manuscript is unchanged. This memo proposes a stronger research direction; it does not report an implemented or validated new method.

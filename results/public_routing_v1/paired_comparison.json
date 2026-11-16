@@ -1,0 +1,7 @@
+{
+  "random_minus_router_MAE_pp": 0.7667700651041667,
+  "paired_parent_bootstrap_95lo": -0.6290333564039311,
+  "paired_parent_bootstrap_95hi": 1.8139878328366534,
+  "relative_point_reduction_vs_fixed_seed_random": 0.17006514077851548,
+  "scope": "Common test-parent resampling, each policy evaluated on its own accepted set. Exploratory, not a population guarantee."
+}

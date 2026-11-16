@@ -1,3 +1,5 @@
+> Latest update: the public whole-boll routing experiment is now executed. See `ROUTING_RESULTS_AND_LIMITS.md`. This earlier plan/audit remains applicable to its stated scope; local lint and specialist requirements are not satisfied by the public results.
+
 # Scientific figure redesign — November 16, 2026
 
 ## Figure 1: paired mean-dot comparison
