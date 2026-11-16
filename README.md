@@ -38,9 +38,12 @@ Read [`docs/ROUTING_RESULTS_AND_LIMITS.md`](docs/ROUTING_RESULTS_AND_LIMITS.md) 
 
 ## Downloads and editing
 
+The latest architecture matches the requested five-stage diagram, with consistent solid flow arrows, a blue dashed native-RGB bypass, and a real PlotNeuralNet nine-plane feature block. See [Overleaf editing instructions](docs/ARCHITECTURE_OVERLEAF.md). Standalone wrapper and drawing are in `figures_src/`; the MIT license is retained.
+
+
 - [Overleaf source ZIP](releases/AgriAI2027_Overleaf_Source.zip): manuscript dependencies only, main.tex at the root, pdfLaTeX/BibTeX; far below 50 MB.
-- Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active original architecture TikZ source under `figures_src/`.
-- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The architecture and Figure 3 now use own local pre/post-labelled UAV crops. Public development failure examples remain in the repository; numerical benchmark results are unchanged.
+- Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active PlotNeuralNet-based architecture TikZ source under `figures_src/`.
+- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The five-stage PlotNeuralNet-based architecture and Figure 3 use own local pre/post-defoliation UAV crops. Public development failure examples remain in the repository; numerical benchmark results are unchanged.
 - [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): historical title alternatives; the revised title above is current.
 
 The older editable-figure ZIP and historical planning notes describe earlier versions. The active manuscript, scripts and CSVs are authoritative. Raw private/public dataset images and masks, exact GPS inputs, reviews and download caches stay outside Git and Overleaf. Small illustrative thumbnails are embedded in the architecture figure and have source provenance.

@@ -23,5 +23,6 @@
   "independent_masks": false,
   "role": "Own UAV illustrations and unvalidated public-model transfer outputs; not local error evaluation",
   "model_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
-  "artwork": "Original TikZ nodes and feature-vector tiles; no imported network layer code"
+  "artwork": "Original five-stage composition with MIT-licensed PlotNeuralNet Box feature planes; own UAV crops and actual frozen-estimator outputs",
+  "dashed_path": "Conditional native RF processing, not deferred image decoding"
 }

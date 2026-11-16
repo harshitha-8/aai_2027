@@ -1,60 +1,15 @@
-% Original TikZ artwork and own UAV crop illustrations.
-\documentclass[tikz,border=3pt]{standalone}
+% Editable architecture. PlotNeuralNet Box primitive is MIT-licensed (see plotneuralnet/LICENSE).
+% Boxes depict diagnostic feature channels, not convolutional neural-network layers.
+\documentclass[tikz,border=4pt]{standalone}
 \usepackage{graphicx}
+\usepackage{plotneuralnet/Box}
 \usetikzlibrary{arrows.meta,positioning,quotes,calc}
 \definecolor{ink}{HTML}{243648}
 \definecolor{teal}{HTML}{177D79}
 \definecolor{amber}{HTML}{B46732}
 \definecolor{blue}{HTML}{345A80}
 \definecolor{edge}{HTML}{CBD5DD}
+\newcommand{\assetdir}{../manuscript/figures/assets}
 \begin{document}
-\begin{tikzpicture}[font=\sffamily\small,>=Stealth,text=ink,
- band/.style={draw=edge,rounded corners=4pt,fill=blue!2,line width=.6pt},
- flow/.style={->,draw=blue,line width=.9pt},
- panel/.style={draw=edge,rounded corners=3pt,fill=white,align=center,minimum height=.85cm},
- head/.style={font=\sffamily\bfseries\small,anchor=west}]
-\path[use as bounding box] (0,0) rectangle (18,7.6);
-\draw[band] (.05,3.6) rectangle (17.95,7.55);
-\node[head] at (.3,7.22) {01 \quad IMAGE-BASED MEASUREMENT TRIAGE};
-\node at (.8,5.85) {\includegraphics[width=1.1cm]{../manuscript/figures/assets/uav_pre_input.png}};
-\node at (2.05,5.85) {\includegraphics[width=1.1cm]{../manuscript/figures/assets/uav_post_input.png}};
-\node[font=\sffamily\scriptsize,align=center] at (.8,4.98) {Pre-defol.};
-\node[font=\sffamily\scriptsize,align=center] at (2.05,4.98) {Post-defol.};
-\node[font=\sffamily\scriptsize,align=center] at (1.4,4.38) {Folder-labelled UAV tiles\\$512\times512$ each};
-\draw[flow] (2.65,5.85)--(2.73,5.85);
-\node at (3.5,5.85) {\includegraphics[width=1.5cm]{../manuscript/figures/assets/uav_post_preview.png}};
-\node[align=center,font=\sffamily\scriptsize] at (3.5,4.55) {Lanczos preview\\$128\times128$};
-\draw[flow] (4.3,5.85)--(4.75,5.85);
-\node at (5.55,5.85) {\includegraphics[width=1.5cm]{../manuscript/figures/assets/uav_post_fast_mask.png}};
-\node[align=center,font=\sffamily\scriptsize] at (5.55,4.55) {Fixed RGB mask\\Fast area $a_0$};
-\draw[flow] (6.4,5.85)--(7.05,5.85);
-\foreach \dx in {0,.13,.26} {
- \draw[draw=teal,fill=teal!18] (7.15+\dx,5.25+\dx) rectangle (7.95+\dx,6.25+\dx);
- \foreach \yy in {5.48,5.71,5.94} {\draw[teal!60] (7.25+\dx,\yy+\dx)--(7.85+\dx,\yy+\dx);}
-}
-\node[align=center,font=\sffamily\scriptsize] at (8,4.55) {Nine preview features $q$\\RGB, blur, clipping,\\threshold / intensity sensitivity};
-\draw[flow] (8.5,5.85)--(9.35,5.85);
-\node[panel,minimum width=2.4cm,draw=teal] (ridge) at (10.65,5.85) {Two scaled ridge\\error regressors\\$\widehat e_0(q),\ \widehat e_1(q)$};
-\node[font=\sffamily\scriptsize,align=center] at (10.65,4.55) {Absolute area error\\not failure probability};
-\draw[flow] (ridge.east)--(12.4,5.85);
-\node[panel,minimum width=4.6cm,draw=blue] (alloc) at (15,5.85) {Minimum-cost batch assignment\\$\min\sum_i\ell_i(a_i)$\\Exactly $Q$ outputs; at most $K$ refinements};
-\node[font=\sffamily\scriptsize] at (15,6.78) {All routing inputs precede refinement};
-\draw[band,fill=teal!3] (.05,1.1) rectangle (5.25,3.3);
-\draw[band,fill=amber!4] (5.5,1.1) rectangle (12.65,3.3);
-\draw[band,fill=blue!3] (12.9,1.1) rectangle (17.95,3.3);
-\node[head,text=teal] at (.3,2.94) {02A \quad ACCEPT};
-\node[head,text=amber] at (5.75,2.94) {02B \quad REFINE};
-\node[head] at (13.15,2.94) {02C \quad DEFER};
-\node at (1,2) {\includegraphics[width=1.15cm]{../manuscript/figures/assets/uav_post_fast_mask.png}};
-\node[align=left,font=\sffamily\scriptsize] at (3.25,2) {Retain fast estimate $a_0$\\No native RF call};
-\node[panel,minimum width=3.1cm,font=\sffamily\scriptsize,draw=amber] at (7.55,2) {Native RGB / local features\\32-tree pixel forest\\Fixed probability threshold 0.5};
-\draw[flow,draw=amber] (9.2,2)--(9.8,2);
-\node at (10.5,2) {\includegraphics[width=1.15cm]{../manuscript/figures/assets/uav_post_rf_mask.png}};
-\node[font=\sffamily\scriptsize,align=center] at (11.85,2) {Return\\$a_1$};
-\node[align=center,font=\sffamily\scriptsize] at (15.45,2) {Withhold automated measurement\\Request specialist inspection\\No expert correction assumed};
-\draw[flow,draw=teal] (14.1,5.05)--(14.1,3.47)--(2.5,3.47)--(2.5,3.3);
-\draw[flow,draw=amber] (15,5.05)--(15,3.4)--(9.1,3.4)--(9.1,3.3);
-\draw[flow] (15.9,5.05)--(15.9,3.3);
-\node[font=\sffamily\scriptsize,align=center] at (9,.53) {\textbf{EVIDENCE SCOPE:} learned stages evaluated on separate public whole-boll data; local UAV tiles illustrate transfer only.\\No local reference masks or specialist outcomes. Post-defoliation-folder example supplies the displayed preview and masks.};
-\end{tikzpicture}
+\input{verification_architecture_picture.tex}
 \end{document}

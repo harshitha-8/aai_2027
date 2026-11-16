@@ -1,3 +1,5 @@
+> Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.
+
 # Current six-case diagnostic gallery
 
 Figure 3 now shows three diagnostic cases per supplied defoliation stage: lowest intensity disagreement, largest RF predicted-area reduction, and highest preview clipping. Stage names were checked against original folder names. The optional larger gallery shows RGB / membership / Fast / RF for all six selected cases. No refinement-harm or local-error claim is made without reference masks. See latest REPRODUCIBILITY.md section for exact rules and candidate counts. Earlier figure designs below are historical.

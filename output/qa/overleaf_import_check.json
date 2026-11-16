@@ -1,20 +1,11 @@
 {
   "status": "passed",
+  "fresh_compile": "passed",
   "pages": 6,
+  "zip_bytes": 2291812,
+  "sha256": "9197fe2babe2559b3534e7e27832270321f081518c8923b6e26595dd696cc35f",
   "references": 29,
-  "zip_bytes": 2276465,
-  "zip_sha256": "bc41c21e1cab89e52104166e2a28dc9eed43a64955be665ab6a9798b9dd60809",
   "fresh_archive_pdf_text_matches_repository_pdf": true,
   "official_style_files_match_supplied_kit": true,
-  "all_fonts_embedded": true,
-  "letter_pages": true,
-  "latex_undefined_or_overflow_warnings": [],
-  "visual_review": "All six page renders and optional full case gallery inspected; no clipping or overlapping elements.",
-  "local_case_pool": {
-    "Pre-defoliation": 16,
-    "Post-defoliation": 32
-  },
-  "local_selected_cases": 6,
-  "local_independent_reference_masks": 0,
-  "public_quantitative_results_unchanged": true
+  "visual_review": "Updated architecture and six-page contact sheet reviewed; five stages, own UAV images, consistent palette and conditional dashed RF path."
 }

@@ -1,0 +1,16 @@
+{
+  "architecture": {
+    "fresh_compile": "passed",
+    "pages": 1,
+    "zip_bytes": 1069482,
+    "sha256": "e20b7aea5fbdd7222a16dd146a122a6362c28aafc0533e1d818cd9a1ab1128b8"
+  },
+  "paper": {
+    "fresh_compile": "passed",
+    "pages": 6,
+    "zip_bytes": 2291812,
+    "sha256": "9197fe2babe2559b3534e7e27832270321f081518c8923b6e26595dd696cc35f"
+  },
+  "visual_review": "Updated architecture and six-page contact sheet reviewed; five stages, own UAV images, consistent palette and conditional dashed RF path.",
+  "official_style_files_match_supplied_kit": true
+}

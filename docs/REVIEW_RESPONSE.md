@@ -1,3 +1,5 @@
+> Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.
+
 # Response to the attached simulated review
 
 Revision date: November 16, 2026. This is a response to the supplied simulated assessment, not a claim of conference review or acceptance. The review described an earlier proposal; the public routing experiment had subsequently been executed. New review-triggered analyses below reuse the frozen model and split and are explicitly post-hoc. No local lint annotations, human responses, or deployment results were invented.

@@ -1,0 +1,68 @@
+% Solid arrows: preview/decision flow. Dashed arrow: conditional native-RGB input to RF.
+\begin{tikzpicture}[font=\sffamily\small,text=ink,>=Stealth,
+ stage/.style={draw=edge,fill=blue!2,rounded corners=3pt,line width=.75pt},
+ flow/.style={->,draw=ink!78,line width=.9pt},
+ conditional/.style={->,draw=blue,dash pattern=on 4pt off 2pt,line width=.9pt},
+ heading/.style={font=\sffamily\bfseries\small},
+ note/.style={font=\sffamily\footnotesize,text=ink!82,align=center}]
+\path[use as bounding box] (0,0) rectangle (24.6,10.75);
+\node[anchor=west,font=\sffamily\bfseries\Large] at (.3,10.42) {CONSTRAINED MEASUREMENT VERIFICATION};
+% Five stages share one baseline, heading height, border and connector style.
+\draw[stage] (.3,5.9) rectangle (3.5,9.95);
+\draw[stage] (4.2,5.9) rectangle (9.4,9.95);
+\draw[stage] (10.1,5.9) rectangle (14.3,9.95);
+\draw[stage] (15,5.9) rectangle (19,9.95);
+\draw[stage] (19.7,5.9) rectangle (24.3,9.95);
+\foreach \xx/\title in {1.9/01 INPUT,6.8/02 FAST MEASUREMENT,12.2/03 DIAGNOSTICS,17/04 ERROR MODELS,22/05 ALLOCATION}
+ \node[heading] at (\xx,9.5) {\title};
+% Actual own-dataset crops; supplied stage labels do not imply registered plots.
+\node at (1.25,8.6) {\includegraphics[width=1.2cm]{\assetdir/uav_pre_input.png}};
+\node at (1.25,7.15) {\includegraphics[width=1.2cm]{\assetdir/uav_post_input.png}};
+\node[note] at (2.6,8.6) {Pre-\\defoliation};
+\node[note] at (2.6,7.15) {Post-\\defoliation};
+\node[note] at (1.9,6.18) {$512\times512$ tiles\\Folder labels};
+\node at (5.6,8.05) {\includegraphics[width=1.85cm]{\assetdir/uav_post_preview.png}};
+\node at (8.05,8.05) {\includegraphics[width=1.85cm]{\assetdir/uav_post_fast_mask.png}};
+\draw[flow] (6.59,8.05)--(7.03,8.05);
+\node[note] at (5.6,6.62) {Lanczos preview\\$128\times128$};
+\node[note] at (8.05,6.62) {Fixed RGB mask\\Area fraction $a_0$};
+% PlotNeuralNet's actual 3D Box implementation: nine diagnostic-feature planes.
+\pic[draw=teal,line width=.5pt] at (11.25,8.55,0) {Box={name=diagnostics,width={.45,.45,.45,.45,.45,.45,.45,.45,.45},height=3,depth=3,scale=.30,fill=teal!55,opacity=.75,xlabel={{"","","","","","","","",""}},ylabel=,zlabel=,caption=}};
+\node[align=center] at (12.2,7.48) {Nine features $q(I)$};
+\node[note] at (12.2,6.55) {RGB / blur / clipping\\Threshold sensitivity\\Intensity disagreement};
+\node[align=center] at (17,8.5) {Two scaled ridge\\regressors};
+\node[font=\sffamily\large] at (17,7.55) {$\widehat e_0(q),\ \widehat e_1(q)$};
+\node[note] at (17,6.48) {Absolute area error\\Not failure probability};
+\node[align=center] at (22,8.55) {Minimum-cost\\batch assignment};
+\node[font=\sffamily\large] at (22,7.62) {$\min\sum_i\ell_i(u_i)$};
+\node[note] at (22,6.5) {Exactly $Q$ outputs\\At most $K$ refinements};
+\foreach \left/\right in {3.5/4.2,9.4/10.1,14.3/15,19/19.7}
+ \draw[flow] (\left,8.05)--(\right,8.05);
+\node[note] at (12.2,5.5) {All routing features precede native refinement};
+% Shared allocation bus, with matching action colours at its three branches.
+\draw[draw=ink!78,line width=.9pt] (22,5.9)--(22,4.92)--(4,4.92);
+\foreach \xx/\col in {4/teal,12.25/amber,20.55/blue} {
+ \fill[\col] (\xx,4.92) circle (1.6pt);
+ \draw[->,draw=\col,line width=.9pt] (\xx,4.92)--(\xx,4.15);
+}
+\draw[stage,draw=teal,fill=teal!3] (.3,.95) rectangle (7.7,4.15);
+\draw[stage,draw=amber,fill=amber!3] (8.5,.95) rectangle (16,4.15);
+\draw[stage,draw=blue,fill=blue!3] (16.8,.95) rectangle (24.3,4.15);
+\node[heading,text=teal] at (4,3.68) {A: DIRECT READOUT (ACCEPT)};
+\node[heading,text=amber] at (12.25,3.68) {R: SELECTIVE REFINEMENT};
+\node[heading,text=blue] at (20.55,3.68) {D: MEASUREMENT ABSTENTION};
+\node at (1.75,2.3) {\includegraphics[width=1.8cm]{\assetdir/uav_post_fast_mask.png}};
+\node[align=center] at (5.0,2.9) {Return preview estimate};
+\node[font=\sffamily\Large] at (5.0,2.2) {$a_0$};
+\node[note] at (5.0,1.4) {No native RF inference};
+\node[draw=amber!55,rounded corners=3pt,fill=white,align=center,minimum width=3.9cm,minimum height=1.45cm,font=\sffamily\footnotesize] at (10.9,2.35) {Native RGB + local features\\32-tree pixel classifier\\Probability threshold: 0.5};
+\draw[->,draw=amber,line width=.9pt] (12.92,2.35)--(13.58,2.35);
+\node at (14.5,2.35) {\includegraphics[width=1.6cm]{\assetdir/uav_post_rf_mask.png}};
+\node[note] at (12.25,1.32) {Return refined area fraction $a_1$};
+\node[align=center] at (20.55,2.86) {Withhold automated output};
+\node[align=center] at (20.55,2.15) {Request specialist inspection};
+\node[note] at (20.55,1.4) {No expert correction assumed};
+% Native-RGB bypass avoids A; it represents conditional RF processing, not file I/O.
+\draw[conditional] (1.9,5.9)--(1.9,5.68)--(.05,5.68)--(.05,.48)--(10.9,.48)--(10.9,.95);
+\node[note,fill=white,inner sep=2pt] at (12.3,.13) {Dashed path: native RGB is processed by RF only for selected refinements};
+\end{tikzpicture}

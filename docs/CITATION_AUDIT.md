@@ -1,3 +1,5 @@
+> Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.
+
 # Citation and availability audit — November 16, 2026
 
 The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. There are 29 cited records. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
