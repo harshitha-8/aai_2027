@@ -1,0 +1,41 @@
+[
+  {
+    "image": "images/boll_260_001.jpg",
+    "split": "dev",
+    "group_id": "parent_260",
+    "sha256": "3a76f660e518e846a0303e78f5d331cd900da0658f261243f6cd0cc7dfc44c4f",
+    "selection": "Stable but wrong",
+    "e0_pp": 5.2364,
+    "e1_pp": 5.2364,
+    "intensity_disagreement": 0.0,
+    "clipped_fraction": 0.0,
+    "annotation": "Released whole-boll polygon union, not lint",
+    "license": "CC BY 4.0; Adke et al. 2022; Figshare 19665096.v1"
+  },
+  {
+    "image": "images/boll_069_022.jpg",
+    "split": "dev",
+    "group_id": "parent_069",
+    "sha256": "73af1404ca7e005c1d7dd44dda1fd954e5716da120c5f95c2692776fe8ea889f",
+    "selection": "Harmful refinement",
+    "e0_pp": 4.336514062500002,
+    "e1_pp": 17.0236,
+    "intensity_disagreement": 0.0777587890625,
+    "clipped_fraction": 0.112060546875,
+    "annotation": "Released whole-boll polygon union, not lint",
+    "license": "CC BY 4.0; Adke et al. 2022; Figshare 19665096.v1"
+  },
+  {
+    "image": "images/boll_115_003.jpg",
+    "split": "dev",
+    "group_id": "parent_115",
+    "sha256": "4375dec5eed738be83d597d2cfcb17d853ad3fa8521e5a0c97ac6033cebf5f86",
+    "selection": "Bright-background risk",
+    "e0_pp": 22.7687296875,
+    "e1_pp": 2.4404000000000003,
+    "intensity_disagreement": 0.11822509765625,
+    "clipped_fraction": 0.0299072265625,
+    "annotation": "Released whole-boll polygon union, not lint",
+    "license": "CC BY 4.0; Adke et al. 2022; Figshare 19665096.v1"
+  }
+]

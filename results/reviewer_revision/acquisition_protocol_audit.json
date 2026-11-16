@@ -1,0 +1,17 @@
+{
+  "ordering": "lexicographically sorted raw paths",
+  "duplicate_rule": "keep first SHA256 occurrence, including that path folder/label; no label conflict among duplicates",
+  "exact_first_path_rule_verified": true,
+  "cross_label_duplicate_hashes": 0,
+  "cross_folder_duplicate_hashes": 203,
+  "fold_aggregation": "unweighted mean of eight split-level balanced accuracies, not pooled predictions",
+  "time_feature": "EXIF DateTime tag306, converted to seconds after midnight",
+  "GPS_features": "decimal latitude and longitude from GPS tags2/4 with hemisphere tags1/3",
+  "augmentation_views": [
+    "original",
+    "intensity0.8",
+    "intensity1.2",
+    "grayscale"
+  ],
+  "backbone_frozen": true
+}

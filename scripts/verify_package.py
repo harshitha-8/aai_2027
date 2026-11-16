@@ -29,7 +29,7 @@ else:
 with (ROOT/'output/raw_pilot/annotation_manifest_TO_LABEL.csv').open() as f:annot=list(csv.DictReader(f))
 assert len(pages)==6,len(pages)
 assert keys==cited,(keys-cited,cited-keys)
-assert rendered==len(keys)==30
+assert rendered==len(keys)==29
 assert not problems,problems
 assert all(v['matches_user_author_kit'] for k,v in style.items() if isinstance(v,dict))
 assert len(annot)==48 and all(not r['mask'] for r in annot)
@@ -39,14 +39,14 @@ text='\n'.join(p.extract_text() for p in pages)
 assert 'harshitha.manjunatha@utdallas.edu' in text
 assert 'RESULTSPENDING' not in re.sub(r'\s+', '', text)
 assert '3.74' in text and '135.01' in text
-assert 'public_risk_coverage.pdf' in tex
+assert 'public_refinement_analysis.pdf' in tex and 'public_failure_cases.pdf' in tex
 assert not re.search(r'github\.com/harshitha-8/SC26',tex+bib,re.I)
 # Verify active measured rows and the public partition before accepting the paper.
 import pandas as pd
-summary=pd.read_csv(ROOT/'results/public_routing_v1/policy_summary.csv').set_index('policy')
-labels={'fast_only':'Fast only','refine_all':'RF refine all','random_routing':'Random','clipping_rule':'Clipping rule','disagreement_only':'Disagreement','error_router':'Error router'}
+summary=pd.concat([pd.read_csv(ROOT/'results/public_routing_v1/policy_summary.csv'),pd.read_csv(ROOT/'results/reviewer_revision/fast_error_only_policy.csv'),pd.read_csv(ROOT/'results/reviewer_revision/constant_refiner_joint_policy.csv')],ignore_index=True).set_index('policy')
+labels={'fast_only':'Fast only','refine_all':'RF refine all','random_routing':'Random','clipping_rule':'Clipping rule','disagreement_only':'Disagreement','fast_error_only':r'Fast-error priority$\dagger$','constant_refiner_joint':r'Constant-R joint$\dagger$','error_router':'Error router'}
 for key,label in labels.items():
- row=summary.loc[key];expected=f'{label} & {row.area_mae_pp:.2f} & {100*row.auto_coverage:.0f} & {100*row.refine_rate:.0f} & {row.ms_per_input:.2f}'
+ row=summary.loc[key];expected=f'{label} & {row.area_mae_pp:.2f} & {100*row.auto_coverage:.0f} & {100*row.refine_rate:g} & {row.ms_per_input:.2f}'
  assert expected in tex,expected
 manifest=pd.read_csv(ROOT/'results/public_routing_v1/manifest.csv')
 assert manifest.groupby('group_id').split.nunique().max()==1
@@ -56,6 +56,12 @@ old=pd.read_csv(ROOT/'results/public_cotton_stress_test/manifest.csv')
 assert not set(old.group_id)&set(manifest.group_id)
 curve=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')
 assert len(curve)==16 and curve.refine_rate.le(.25).all()
+
+# Frozen-model provenance for the post-hoc analyses.
+analysis=json.loads((ROOT/'results/reviewer_revision/analysis.json').read_text())
+assert analysis['model_sha256']==hashlib.sha256((ROOT/'results/public_routing_v1/public_models.joblib').read_bytes()).hexdigest()
+assert analysis['refinement_headroom']['improves']==9 and analysis['refinement_headroom']['harms']==44
+assert 'ACCEPT' not in tex or 'TRUST' not in tex
 
 result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')

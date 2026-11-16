@@ -11,7 +11,7 @@
 \frenchspacing
 \pdfinfo{/TemplateVersion (2027.2)}
 \setcounter{secnumdepth}{0}
-\title{When to Trust, Refine, or Defer:\\Budgeted Verification for UAV Cotton Monitoring}
+\title{Accept, Refine, or Defer:\\Budgeted Verification of Cotton-Area Measurements}
 % AI-assisted professor-review draft, not a completed submission.
 \author{Harshitha Manjunatha}
 \affiliations{
@@ -25,7 +25,7 @@ harshitha.manjunatha@utdallas.edu
 \begin{document}
 \maketitle
 \begin{abstract}
-A cotton-monitoring system must decide whether to retain an inexpensive image measurement, refine it, or request inspection. Supplied acquisition labels do not establish measurement accuracy: in 1,346 unique UAV images, image probes and capture-time-only or GPS-only controls all predict pre/post-labelled folders perfectly. We therefore evaluate verification against explicit pixel references. A separate public whole-boll experiment uses 227 polygon-labelled images after excluding previously inspected source-image parents. A segmentation refiner is trained on 131 images, error regressors on 56, and routing evaluated on 40 held-out images from 22 source-image groups. At 75\% automated coverage and a 25\% refinement allowance, error-based routing yields 3.74 percentage-point area MAE, compared with 4.51 for fixed-seed random routing and 5.43 for disagreement routing. Measured CPU inference takes 31.45 ms per input. The paired bootstrap difference from random includes zero, and lower area error does not consistently improve mask overlap. These are exploratory whole-boll results, not validated UAV lint measurements or specialist outcomes. The study provides executable baselines and exposes the distinction between classification, measurement agreement, and useful verification.
+A cotton-monitoring system must decide whether to retain an inexpensive image measurement, refine it, or request inspection. Supplied acquisition labels do not establish measurement accuracy: in 1,346 unique UAV images, unaugmented image probes and capture-time-only or GPS-only controls all predict pre/post-labelled folders perfectly. We therefore evaluate verification against explicit pixel references. A separate public whole-boll experiment uses 227 polygon-labelled images after excluding previously inspected source-image parents. A segmentation refiner is trained on 131 images, error regressors on 56, and routing evaluated on 40 held-out images from 22 source-image groups. At 75\% automated coverage and a 25\% refinement allowance, error-based routing yields 3.74 percentage-point area MAE, compared with 4.51 for fixed-seed random routing and 5.43 for disagreement routing. Measured CPU inference takes 31.45 ms per input. A post-hoc constant-refiner-error control gives 4.11 pp using only 2.5\% refinement. The paired difference from random includes zero, and lower area error does not consistently improve mask overlap. These are exploratory whole-boll results, not validated UAV lint measurements or specialist outcomes. The study provides executable baselines and exposes the distinction between classification, measurement agreement, and useful verification.
 \end{abstract}
 
 \section{Introduction}
@@ -37,58 +37,44 @@ Two experiments address different parts of this question. The local UAV study di
 
 \section{Related Work}
 \paragraph{Cotton measurement and agricultural vision.}
-Cotton-specific work already estimates yield using a remotely sensed cotton boll index \citep{shi2022} and studies boll extraction before and after defoliation \citep{su2026}. Thus, detecting more exposed cotton after canopy removal is not our novelty claim. Compact-attention detection \citep{bairi2024} and transformer-based video tracking \citep{tan2026} address annotated cotton instances and cross-frame counting. Our unpaired RGB study instead targets measurement verification. Our published AgriQFS study addresses cotton defoliation classification using quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present target is independently measured visible area and action selection; repeating classification with another backbone would not establish that distinction.
+Cotton-specific work already estimates yield using a remotely sensed cotton boll index \citep{shi2022} and studies boll extraction before and after defoliation \citep{su2026}. Thus, detecting more exposed cotton after canopy removal is not our novelty claim. Compact-attention detection \citep{bairi2024} and transformer-based video tracking \citep{tan2026} address annotated cotton instances and cross-frame counting. We instead study measurement verification. Our published AgriQFS study addresses cotton defoliation classification using quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present target is reference-based area agreement and action selection; repeating classification with another backbone would not establish that distinction.
 
-Agri-FM+ learns agricultural visual representations \citep{nahian2025}, AgroGPT supports agricultural vision-language interaction \citep{awais2025}, and AgMMU benchmarks multimodal agricultural understanding \citep{gauba2025}. Their capabilities do not make model-generated descriptions ground truth for cotton pixels. Our ROS-AI and nursery-management studies concern agricultural analysis and language interfaces \citep{sundaravadivel2026rosai,manjunatha2027nursery}; voice-controlled drone work concerns vehicle interaction \citep{kode2026drone}. The present study uses recorded images and evaluates neither autonomous flight nor swarms. No language model is needed for the core verification decision.
+Agri-FM+ learns agricultural visual representations \citep{nahian2025}, AgroGPT supports agricultural vision-language interaction \citep{awais2025}, and AgMMU benchmarks multimodal agricultural understanding \citep{gauba2025}. Their capabilities do not make model-generated descriptions ground truth for cotton pixels. These representation and language models do not by themselves select a useful verification action.
 
 \paragraph{Evidence under distribution shift.}
 Agricultural targets require corresponding reference measurements. AAAI studies investigate geospatial crop-yield prediction \citep{fan2022}, climate-robust forecasting \citep{hasan2026}, vision-guided yield estimation \citep{li2026}, and expert-referenced crop mapping \citep{soler2024}. The first Agri AI workshop includes phenology generalization in BloomBench \citep{vanbree2026} and label-efficient apple counting \citep{ramirez2026}. These provide evaluation precedents, not directly comparable scores. WILDS \citep{koh2021} and DivShift \citep{sierra2025} further motivate acquisition-aware testing. Spatially dependent observations require splits matched to the generalization claim \citep{roberts2017}.
 
 \paragraph{Selective prediction and refinement.}
-Selective classification trades coverage for predictive risk \citep{geifman2017}. Our formulation adds a refinement action whose benefit may be negative; we claim no inherited risk guarantee. Slicing-aided inference demonstrates the value of retaining detail for small-object detection \citep{akyon2022}, but it does not establish that higher resolution improves our area estimator. Our Beyond Green study uses annotation-free robustness metrics for ornamental counting \citep{manjunatha2026beyondgreen}. Here, consistency is only a candidate predictor: independent masks must establish whether it tracks error. Frozen DINOv2 features \citep{oquab2024} are a diagnostic baseline, not the methodological novelty.
+Selective classification trades coverage for predictive risk \citep{geifman2017}. Learning to defer models referral to an expert \citep{mozannar2020}, while adaptive inference allocates additional computation selectively \citep{bolukbasi2017}. The three actions are therefore not new. Our narrower question is whether action-specific area-error predictions improve routing over a single unreliability score. We claim no inherited risk guarantee. Slicing-aided inference demonstrates the value of retaining detail for small-object detection \citep{akyon2022}, but it does not establish that higher resolution improves our area estimator. Our Beyond Green study uses annotation-free robustness metrics for ornamental counting \citep{manjunatha2026beyondgreen}. Here, consistency is only a candidate predictor: independent masks must establish whether it tracks error. Frozen DINOv2 features \citep{oquab2024} are a diagnostic baseline, not the methodological novelty.
 
 \section{Data and Completed Diagnostic Study}
 \subsection{Collection and Provenance}
-The local UAV collection has 1,549 image paths across six DJI directories. SHA256 deduplication yields 1,346 unique images: 680 pre-labelled and 666 post-labelled. All image headers report $5280\times3956$ pixels and capture dates of September 29, 2025. Two folders carry the pre label and four the post label. These are supplied directory labels, not independently adjudicated crop states. Same-day capture does not establish repeated observations of the same treated plots.
+The local UAV collection has 1,549 paths and 1,346 SHA256-unique images: 680 pre-labelled and 666 post-labelled. Unique counts are 340 in each pre folder and 203, 97, 340, and 26 in the four post folders. Lexicographically sorted paths assign each hash to its first folder; all 203 repeated hashes share the post label. Headers report $5280\times3956$ pixels and September 29, 2025 capture dates. Labels describe directories, not adjudicated crop states. Physical plot identities, overlap, and mappings to previously reported AgriQFS annotations remain unavailable. Exact deduplication cannot remove overlapping views.
 
-Physical plot identities, frame overlap, and patch-to-original mappings for the expert labels reported in AgriQFS have not been recovered. Therefore, neither those published labels nor the folder labels can be substituted for reference cotton masks here. Hash deduplication removes exact file repeats; it does not remove spatial dependence between distinct photographs.
+\subsection{Probe Protocol and Findings}
+Each of eight splits withholds one of two pre folders and one of four post folders. Table~\ref{tab:diagnostic} reports the unweighted mean of split-level balanced accuracies, not pooled predictions. The accompanying reproducibility note lists all eight pairs. Four RGB features are excess-green standard deviation, log-transformed mean red/blue ratio, mean blue, and positive-excess-green fraction. DINOv2-small class-token features use frozen checkpoint revision \texttt{ed25f3a}, after JPEG draft decoding and a $256\times256$ RGB resize.
 
-\subsection{Probe Protocol}
-We evaluate four stratified random folds and eight paired folder holdouts, each withholding one pre-labelled and one post-labelled folder. The latter are acquisition diagnostics, not independent spatial folds. Frozen DINOv2-small class-token features use checkpoint revision \texttt{ed25f3a}; JPEG draft decoding and a $256\times256$ RGB resize precede the checkpoint processor. Four RGB features comprise excess-green variability, log red/blue ratio, mean blue, and positive-excess-green fraction.
-
-Each training split fits its own scaler and logistic regression ($C=1$, maximum 2,000 iterations), using scikit-learn \citep{pedregosa2011}. Separate depth-one trees use capture time alone or GPS alone. Acquisition metadata are never fused into the image predictor. We also test intensity multipliers 0.8 and 1.2, clipped to valid RGB values, and grayscale conversion. These are limited computational stress tests \citep{hendrycks2019}; grayscale is not a physical illumination model.
-
-After observing colour sensitivity, we train a DINOv2 probe on four views per training image, dividing $C$ by four to preserve total loss weight per parent image. Held-out images remain excluded from training. This augmentation is exploratory and post-hoc, not an independently confirmed improvement.
+Each training split fits a scaler and logistic regression (LR; $C=1$, 2,000 iterations) \citep{pedregosa2011}. Separate depth-one trees use EXIF capture time as seconds after midnight, or decimal latitude and longitude. Metadata are not fused into image probes. An exploratory probe augments training with original, intensity $0.8$, intensity $1.2$, and grayscale views, using $C=0.25$; the encoder stays frozen. These limited computational stresses are not physical illumination models \citep{hendrycks2019}.
 
 \begin{table}[t]
 \centering
-\caption{Completed diagnostic results: mean balanced accuracy (\%) over eight paired folder holdouts. The target is a folder label, not cotton-area ground truth. Dashes denote inapplicable stress inputs.}
+\caption{Acquisition-label predictability: unweighted mean balanced accuracy (\%) over eight overlapping paired-folder splits. Targets are directory labels, not verified crop state or area. LR denotes logistic regression. Augmentation changes probe training only and was developed after inspecting colour sensitivity. Dashes denote inapplicable metadata transformations.}
 \label{tab:diagnostic}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Input / probe & Original & Grayscale\\
+Features / probe & Original & Grayscale\\
 \midrule
-RGB & 100.00 & 50.00\\
-DINOv2 & 100.00 & 63.22\\
-RGB + DINOv2 & 100.00 & 58.02\\
-DINOv2, view augmentation & 99.00 & 95.52\\
-Capture time only & 100.00 & --\\
-GPS only & 100.00 & --\\
+4 RGB features + LR & 100.00 & 50.00\\
+Frozen DINOv2 + LR & 100.00 & 63.22\\
+RGB/DINOv2 + LR & 100.00 & 58.02\\
+Frozen DINOv2 + augmented LR & 99.00 & 95.52\\
+Capture-time tree & 100.00 & --\\
+GPS tree & 100.00 & --\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Findings and Their Limits}
-All original-image probes and both acquisition-only controls attain 100\% balanced accuracy in both protocols. Consequently, the target can be predicted without examining cotton. This does not prove that an image model uses those same shortcuts; it shows why its accuracy alone is insufficient evidence of crop recognition. Under folder holdout, grayscale DINOv2 accuracy is 63.22\%, rising to 95.52\% with view augmentation, while original-image accuracy falls to 99.00\% (Table~\ref{tab:diagnostic}, Figure~\ref{fig:measured}). Dependent fold means do not provide independent replications.
-
-A separate 48-image pilot applies a fixed white-region mask to resized images. The mean candidate fraction changes from 0.01543 to 0.00981 or 0.02251 in pre-labelled images under the two intensity multipliers; corresponding post-labelled means change from 0.08758 to 0.05385 or 0.13084. These are measured sensitivities, not area errors: no manual reference mask is available. This pilot motivates testing diagnostic value rather than assuming that transformation agreement measures correctness.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/measured_robustness.pdf}
-\caption{Completed exploratory ablation across four image conditions. Dots show mean folder-label balanced accuracy over eight dependent folder holdouts; $\Delta$ is augmentation minus original training, in percentage points. The point axis spans 50--100\%. These are not cotton-area accuracy scores.}
-\label{fig:measured}
-\end{figure}
+Image and acquisition-only probes both predict original folder labels perfectly. This establishes that the target is predictable without examining cotton; it does not reveal an image model's mechanism or prove leakage. Grayscale sensitivity and its change under augmentation motivate independent measurement evaluation. These eight overlapping holdouts are not independent fields or flights, and the audit does not validate routing.
 
 \section{Budgeted Verification Method}
 \subsection{Measurements and Processing Options}
@@ -105,37 +91,37 @@ The public refiner $F_1$ is a random-forest pixel classifier \citep{breiman2001}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Verification architecture. The UAV thumbnails illustrate unpaired inputs; measured routing outcomes use separate public proximal images. Preview diagnostics drive error prediction and batch action allocation. Native random-forest processing runs only when selected. Public whole-boll supervision is complete; local lint references and specialist utility remain outstanding.}
+\caption{Verification architecture. Real public development images \citep{adke2022} illustrate the processing stages; the drawing uses PlotNeuralNet feature blocks, not neural layers. Preview diagnostics drive error prediction and batch action allocation. Native random-forest processing runs only when selected. Public whole-boll supervision is available; local lint references and specialist utility remain outstanding.}
 \label{fig:pipeline}
 \end{figure*}
 
 \subsection{Error Prediction and Batch Allocation}
 Nine preview features $q(I)$ comprise $a_0$, mean RGB, excess-green variability, grayscale Laplacian variance, clipped-pixel fraction, threshold sensitivity, and intensity disagreement. Sensitivity varies the fixed intensity cutoff between 150 and 170; disagreement compares $a_0$ with intensity multipliers 0.8 and 1.2. These are diagnostics, not calibrated confidence intervals.
 
-Separate standard-scaled ridge regressors ($\alpha=1$) predict $e_k=|a_k-y|$, for $k\in\{0,1\}$, using development parents only. Predictions are clipped to $[0,1]$. For each input, $T$ returns $a_0$, $R$ computes and returns $a_1$, and $D$ withholds an automated estimate. Batch routing minimizes predicted costs
+Separate standard-scaled ridge regressors ($\alpha=1$) predict $e_k=|a_k-y|$, for $k\in\{0,1\}$, using development parents only. Predictions are clipped to $[0,1]$. For each input, $A$ accepts $a_0$, $R$ computes and returns $a_1$, and $D$ withholds an automated estimate. Batch routing minimizes predicted costs
 \begin{equation}
- \ell_i(T)=\widehat e_{0i},\quad
+ \ell_i(A)=\widehat e_{0i},\quad
  \ell_i(R)=\widehat e_{1i}+\lambda,\quad
  \ell_i(D)=0,
 \end{equation}
 subject to exactly $Q$ automated outputs and at most $K$ refinements. At the main operating point, $Q=\lceil0.75n\rceil$, $K=\lfloor0.25n\rfloor$, and the fixed refinement penalty is $\lambda=0.001$ area-fraction units. A minimum-cost assignment over fast, refinement-capacity, and defer slots solves this finite batch problem. Unused refinement capacity can return a fast estimate when predicted benefit does not exceed the penalty.
 
-The budget constrains processing calls, not elapsed CPU milliseconds. Runtime is measured separately. All routing inputs are available before refinement; test masks are used only to evaluate returned measurements. Deferred cases count toward review workload without being assumed correct. This batch allocation is neither an online confidence guarantee nor a model of human performance.
+The budget constrains processing calls, not elapsed CPU milliseconds. Runtime is measured separately. All routing inputs are available before refinement; test masks are used only to evaluate returned measurements. The zero deferral term excludes withheld measurements from the fixed-$Q$ objective; it is not zero expert error. Deferral requests inspection, whose outcomes are unmeasured. Regressors target mean absolute error, not the probability of exceeding an agronomic tolerance. This batch allocation is neither an online confidence guarantee nor a model of human performance.
 
 \section{Public Routing Experiment}
 \subsection{Data Separation and Reference Scope}
 The dataset of \citet{adke2022} provides manual whole-boll polygons. An earlier 50-image validation-set stress diagnostic exposed target differences and informed this research direction. We exclude every parent ID present in that inspected set before using the release's 300-image mask-training collection. The remaining 227 images contain 133 source-image IDs. SHA256-based parent assignment yields 131 training images from 78 parents, 56 development images from 33 parents, and 40 test images from 22 parents. Exact image hashes are distinct across partitions.
 
-The protocol was recorded before extracting the new images or computing their model outcomes. The forest uses training labels; error regressors use development labels; no hyperparameters are selected on test outcomes. The experiment remains exploratory because dataset and method choices followed earlier diagnostics. Filename parents are minimum controls for crop dependence, not verified independent plants or sites. Polygon unions are rasterized using Pillow; their whole-boll target includes shells and is not exposed-lint ground truth.
+The protocol was recorded before extracting the new images or computing their model outcomes. The forest uses training labels; error regressors use development labels; no hyperparameters are selected on test outcomes. The experiment remains exploratory because dataset and method choices followed earlier diagnostics. Filename parents are minimum controls for crop dependence, not verified independent plants or sites. Polygon unions are rasterized using Pillow. Area uses the entire released $500\times500$ grid, including padding; it is not physical field area. Whole-boll references include shells and are not exposed-lint ground truth.
 
 \subsection{Policies, Metrics, and Timing}
-Fast-only and refine-all are full-coverage references. Four batch policies share 75\% automated coverage and at most 25\% refinement. Random routing uses the fixed seed; clipping routing rejects the largest preview clipped-pixel fractions and refines the largest remaining values; disagreement routing applies the same rule to intensity disagreement. Error routing uses the learned action-specific errors. At the reported operating point all four refine ten of 40 inputs and defer ten. Their accepted cases can differ.
+Fast-only and refine-all are full-coverage references. Four batch policies share 75\% automated coverage and at most 25\% refinement. Random routing uses the fixed seed; clipping routing rejects the largest preview clipped-pixel fractions and refines the largest remaining values; disagreement routing applies the same rule to intensity disagreement. Error routing uses the learned action-specific errors. At the reported operating point all four refine ten of 40 inputs and defer ten. Their accepted cases can differ. Two review-triggered controls reuse frozen models: fast-error priority rejects the largest predicted fast errors and refines the largest remaining ones; constant-R replaces case-specific refined error with its development mean in the same assignment solver. These post-hoc controls were added after test outcomes were inspected, without model refitting.
 
 We report accepted-case area MAE in percentage points, automated coverage, refinement fraction, mask IoU, and mean batch latency per input. Parent-bootstrap intervals use 2,000 resamples of source-image IDs. They summarize this small sample, not cross-farm guarantees. CPU timings are the median of three warmed full-inference pass means, with one worker/thread configuration. Each pass includes decoding, preview computation, diagnostics actually needed, assignment, selected forest inference, and record generation. Cached predictions are used for metric curves, never substituted for these timings. Specialist labour and file-export time are excluded.
 
 \begin{table}[t]
 \centering
-\caption{Measured public whole-boll routing on 40 test images. MAE is percentage-point area error on automated outputs; Auto and RF are percentages of all inputs. Time is ms/input. Full-coverage references are not matched-coverage competitors.}
+\caption{Measured public whole-boll routing on 40 test images. MAE is percentage-point area error on automated outputs; Auto and RF are percentages of all inputs. Time is ms/input. Full-coverage references are not matched-coverage competitors. $\dagger$ marks post-hoc controls; constant-R uses fewer refinements under the same cap.}
 \label{tab:routing}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -147,33 +133,49 @@ RF refine all & 6.47 & 100 & 100 & 135.01 \\
 Random & 4.51 & 75 & 25 & 33.84 \\
 Clipping rule & 7.94 & 75 & 25 & 40.84 \\
 Disagreement & 5.43 & 75 & 25 & 42.89 \\
+Fast-error priority$\dagger$ & 4.99 & 75 & 25 & 34.63 \\
+Constant-R joint$\dagger$ & 4.11 & 75 & 2.5 & 8.53 \\
 Error router & 3.74 & 75 & 25 & 31.45 \\
 % END MEASURED ROUTING ROWS
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Results and Failure Modes}
-At 75\% coverage, error routing attains 3.74 pp MAE, versus 4.51 for fixed-seed random, 5.43 for disagreement, and 7.94 for clipping (Table~\ref{tab:routing}). The 17.0\% point reduction from random is exploratory: a paired parent bootstrap gives a random-minus-router difference of 0.77 pp with a 95\% interval of $[-0.63,1.81]$, which includes zero. The router's own MAE interval is $[2.53,5.49]$ pp. A single random seed and 22 test parents limit the comparison.
+\subsection{Refinement Benefit and Cost}
+A review-triggered analysis of the 56 development images measures $\Delta_i=|a_{0i}-y_i|-|a_{1i}-y_i|$. Refinement improves nine images, harms 44, and ties on three (Figure~\ref{fig:benefit}). Mean benefit is $+2.32$ pp, but median benefit is $-1.08$ pp: a few large improvements dominate the mean. Development fast/refine-all MAEs are 7.05/4.73 pp. An unattainable oracle choosing the lower true error gives 3.06 pp at full coverage using at most 25\% refinement, establishing headroom without demonstrating learnability.
 
-The router is not uniformly best. At 50\% coverage, disagreement gives 2.73 pp versus 2.80 for error routing (Figure~\ref{fig:risk}). Moreover, lower area error need not mean better segmentation: refine-all reduces MAE from 7.70 to 6.47 pp, but mean IoU falls from 0.270 to 0.178. The router's accepted-case IoU is 0.228, below disagreement's 0.256. Boll counts, lint accuracy, and agronomic utility remain unvalidated.
+Post-hoc warmed development profiles, including decoding, take 2.28 ms/input for fast estimation, 2.39 with clipping, 3.79 with intensity disagreement, and 4.58 with all preview features; native RF takes 129.19 ms. Thus diagnostics are cheaper than this refiner, which differs from the earlier threshold-only proposal. These measurements were not a pre-controller screening step. On test data, absolute-error prediction MAEs are 2.76/3.31 pp for fast/refined errors, versus 6.35/4.19 for constant development-mean predictions. This evaluates error regression, not calibrated failure probability.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/public_risk_coverage.pdf}
-\caption{Measured public whole-boll risk--coverage on the same 40 test images. Refinement capacity is at most 25\% of all inputs. Bars show source-parent bootstrap intervals for the error router only; the other intervals are supplied with the numerical results. Curves are not forced to be monotone.}
-\label{fig:risk}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/public_refinement_analysis.pdf}
+\caption{(a) Development-only refinement benefit; positive $\Delta$ favours RF. Most images are harmed despite positive mean benefit. (b) Test risk--coverage with refinement capped at 25\% of all inputs. Bars are source-parent bootstrap intervals for the error router; curves need not be monotone. Development headroom and test performance are separate analyses.}
+\label{fig:benefit}
+\end{figure*}
 
-\section{Outstanding UAV and Specialist Evaluation}
-The local UAV collection still lacks independent exposed-lint masks and verified physical plot groups. Forty-eight prepared $512\times512$ crops, with a proposed double-annotated subset, support feasibility annotation but are not a power-justified benchmark. A matched transfer test requires the same lint definition on source and target data, frozen models, and independent acquisition groups. The public whole-boll results cannot fill that evidential gap.
+\subsection{Held-Out Results and Failure Modes}
+At 75\% coverage, error routing attains 3.74 pp MAE versus 4.51 for fixed-seed random, 5.43 for disagreement, and 7.94 for clipping (Table~\ref{tab:routing}). The random-minus-router difference is 0.77 pp, with paired parent-bootstrap 95\% interval $[-0.63,1.81]$. The router interval is $[2.53,5.49]$ pp. A single random seed and 22 test parents preclude a confirmed superiority claim.
 
-The planned specialist pilot compares basic versus diagnostic-assisted displays with two relevant specialists and 24 held-out cases each, counterbalanced so each person sees each case once. Reference annotators must not judge their own cases. Outcomes include correct retain/reprocess/inspect decisions, false acceptance, unnecessary review, task time and usefulness. No responses have been collected. A useful error tolerance must be justified by a specialist before operational testing; the earlier discussion value of 0.5 pp is not an agronomic standard. No deployment gate is declared passed.
+The post-hoc fast-error-priority control gives 4.99 pp. Its paired difference from joint routing is 1.25 pp, interval $[0.43,2.01]$; this exploratory comparison changes allocation as well as error inputs. Constant-R holds the solver fixed and gives 4.11 pp while refining only one image (2.5\%), taking 8.53 ms/input. The joint router's 3.74 pp therefore costs substantially more computation. This control limits the evidence for the practical value of case-specific refinement-error prediction; matching caps does not match realized runtime or refined sets.
 
-\section{Limitations and Conclusion}
-The public pilot evaluates batch routing; it does not establish cross-dataset lint transfer or field readiness. Both data selection and method design are exploratory. Source-image IDs may fail to capture repeated views of a plant. Pixel samples are correlated, the test set is small, and warmed batch timing is not an edge-energy or interactive-latency measurement. The classical refiner is a deliberately modest baseline, not a state-of-the-art detector.
+At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lower area error also need not improve localization: refine-all reduces MAE from 7.70 to 6.47 pp but mean IoU falls from 0.270 to 0.178. Accepted-case IoU is 0.228 for the router versus 0.256 for disagreement. Figure~\ref{fig:failures} shows real development cases selected by fixed diagnostic/error rules, not estimated failure frequencies. The displayed high-clipping case alone cannot establish which background material causes an error.
 
-The results separate three claims that should not be conflated: predicting acquisition labels, matching foreground area, and supporting an agricultural decision. Action-specific error estimates provide a promising public pilot at a fixed operating point, while uncertainty and mask-overlap failures prevent a broad superiority claim. Independent lint references and real specialist tasks remain necessary before assigning operational meaning to the local cotton outputs.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/public_failure_cases.pdf}
+\caption{Actual public development images and released polygon-union references \citep{adke2022}, with fast and RF outputs. Cases select the largest fast error among low-disagreement images, greatest refinement harm, and largest fast overestimate among high-clipping images, respectively. Labels give absolute area errors; reference and output masks include whole bolls, not only lint. Images are reproduced under CC BY 4.0.}
+\label{fig:failures}
+\end{figure*}
+
+\section{Limitations and Agricultural Scope}
+This exploratory benchmark evaluates whole-boll area on one public collection; it does not establish cross-dataset lint transfer, boll counting, yield prediction, treatment effects, or deployment readiness. Source-image IDs may not identify repeated plants. The small test set, correlated pixels, and warmed single-thread CPU timing limit statistical and hardware generalization. No cold-start, tail-latency, energy, or human-labour advantage is established.
+
+Local UAV lint masks and physical plot groups remain missing. Forty-eight prepared centre crops, including a proposed 12-case double-annotation subset, are annotation feasibility materials, not a power-justified benchmark or public-router training data. Centre crops can omit difficult boundaries; subsequent sampling must cover edges and non-crop regions. Specialist evaluation must establish acceptable error and compare decision correctness and time on independent cases before deployment gates can be assessed. No specialist outcomes or agricultural tolerance guarantees are claimed.
+
+The contribution is an executable test of action-specific measurement verification, supported by an acquisition audit and negative controls. Its strongest finding is that mean refinement benefit conceals frequent harm, while simple alternatives can be competitive. Independent lint references and actual user decisions are needed to determine operational value.
+
+\paragraph{Code and data availability.}
+Experiment code, split manifests, and numerical results are maintained at \url{https://github.com/harshitha-8/aai_2027}; public access is planned after acceptance. Public images and annotations are obtained from the original release of \citet{adke2022}. Local UAV imagery is not redistributed.
 
 \bibliography{references}
 \end{document}

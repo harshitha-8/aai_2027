@@ -1,8 +1,17 @@
 {
-  "fresh_zip_compile": "passed",
+  "status": "passed",
   "pages": 6,
-  "references": 30,
-  "warnings_or_overflows": false,
-  "zip_bytes": 258542,
-  "measured_table_and_curve": true
+  "references": 29,
+  "zip_bytes": 657363,
+  "zip_sha256": "3744ef7898d0459eb6e51afb8dfff6818f72b2be4d7edff95b9f3f5c9c3d21f7",
+  "fresh_archive_pdf_text_matches_repository_pdf": true,
+  "fresh_archive_bibliography_matches": true,
+  "official_style_files_match_supplied_kit": true,
+  "all_fonts_embedded": true,
+  "letter_pages": true,
+  "annotation_objects": 0,
+  "latex_undefined_or_overflow_warnings": [],
+  "independent_editable_architecture_compiles": true,
+  "visual_review": "All six final page renders inspected; no clipping, overlapping text or empty result panels.",
+  "final_packaging_change": "Whitespace normalization of MIT Box primitive; active paper sources/figure PDFs unchanged from fresh compile."
 }

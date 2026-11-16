@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{29}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -14,7 +14,8 @@ Akyon, F.~C.; Altinuc, S.~O.; and Temizel, A. 2022.
 \bibitem[{Al~Nahian et~al.(2025)Al~Nahian, Ghosh, Sheikhi, and Maleki}]{nahian2025}
 Al~Nahian, M.~J.; Ghosh, T.; Sheikhi, F.; and Maleki, F. 2025.
 \newblock {Agri-FM+}: A Self-Supervised Foundation Model for Agricultural Vision.
-\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops}, 5550--5562.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops}, 5520--5532.
+\newblock Pagination as printed in the CVF-hosted PDF.
 
 \bibitem[{Awais et~al.(2025)Awais, Alharthi, Kumar, Cholakkal, and Anwer}]{awais2025}
 Awais, M.; Alharthi, A. H. S.~A.; Kumar, A.; Cholakkal, H.; and Anwer, R.~M. 2025.
@@ -25,6 +26,11 @@ Awais, M.; Alharthi, A. H. S.~A.; Kumar, A.; Cholakkal, H.; and Anwer, R.~M. 202
 Bairi, A.; and Dulhare, U.~N. 2024.
 \newblock Advanced Cotton Boll Segmentation, Detection, and Counting Using Multi-Level Thresholding Optimized with an Anchor-Free Compact Central Attention Network Model.
 \newblock \emph{Eng}, 5(4): 2839--2861.
+
+\bibitem[{Bolukbasi et~al.(2017)Bolukbasi, Wang, Dekel, and Saligrama}]{bolukbasi2017}
+Bolukbasi, T.; Wang, J.; Dekel, O.; and Saligrama, V. 2017.
+\newblock Adaptive Neural Networks for Efficient Inference.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine Learning}, volume~70 of \emph{Proceedings of Machine Learning Research}, 527--536.
 
 \bibitem[{Breiman(2001)}]{breiman2001}
 Breiman, L. 2001.
@@ -66,11 +72,6 @@ Kapoor, S.; and Narayanan, A. 2023.
 \newblock Leakage and the Reproducibility Crisis in Machine-Learning-Based Science.
 \newblock \emph{Patterns}, 4(9): 100804.
 
-\bibitem[{Kode et~al.(2026)Kode, Manjunatha, Borah, Torbert, and Sundaravadivel}]{kode2026drone}
-Kode, A.; Manjunatha, H.; Borah, S.~S.; Torbert, H.~A.; and Sundaravadivel, P. 2026.
-\newblock Scalable Voice-Controlled Drone Autonomy: From Edge-Deployed Single Agents to Distributed HITL Swarm Simulations.
-\newblock In \emph{2026 IEEE 19th Dallas Circuits and Systems Conference (DCAS)}, 1--9.
-
 \bibitem[{Koh et~al.(2021)Koh, Sagawa, Marklund, Xie, Zhang, Balsubramani, Hu, Yasunaga, Phillips, Gao, Lee, David, Stavness, Guo, Earnshaw, Haque, Beery, Leskovec, Kundaje, Pierson, Levine, Finn, and Liang}]{koh2021}
 Koh, P.~W.; Sagawa, S.; Marklund, H.; Xie, S.~M.; Zhang, M.; Balsubramani, A.; Hu, W.; Yasunaga, M.; Phillips, R.~L.; Gao, I.; Lee, T.; David, E.; Stavness, I.; Guo, W.; Earnshaw, B.; Haque, I.; Beery, S.~M.; Leskovec, J.; Kundaje, A.; Pierson, E.; Levine, S.; Finn, C.; and Liang, P. 2021.
 \newblock {WILDS}: A Benchmark of in-the-Wild Distribution Shifts.
@@ -86,27 +87,27 @@ Li, H.~H.; Irgau, M.; Janmohamed, N.; Rieckmann, K.~S.; and Lobell, D.~B. 2026.
 \newblock Scalable Vision-Guided Crop Yield Estimation.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~40, 615--622.
 
-\bibitem[{Manjunatha et~al.(2027)Manjunatha, Borah, Sundaravadivel, Torbert, Kumpatla, and Knight}]{manjunatha2027nursery}
-Manjunatha, H.; Borah, S.~S.; Sundaravadivel, P.; Torbert, H.~A.; Kumpatla, S.~P.; and Knight, P. 2027.
-\newblock Multimodal Agricultural Intelligence: Comparative Analysis of Large Language Models for Precision Nursery Management Systems.
-\newblock In \emph{Emerging Trends in Large Language Models}, volume 2972 of \emph{Communications in Computer and Information Science}, 512--522. Springer.
-\newblock Published online August 2, 2026.
-
 \bibitem[{Manjunatha et~al.(2026{\natexlab{a}})Manjunatha, Sundaravadivel, Borah, Tamil, Knight, Torbert, and Kumpatla}]{manjunatha2026beyondgreen}
 Manjunatha, H.; Sundaravadivel, P.; Borah, S.~S.; Tamil, L.; Knight, P.~R.; Torbert, H.~A.; and Kumpatla, S.~P. 2026{\natexlab{a}}.
 \newblock Beyond Green: Domain-Aware Self-Validated Instance Counting for {Loropetalum} and Non-Green Ornamental Species Using Annotation-Free Robustness Metrics.
-\newblock In \emph{CVPR Workshops, Workshop on Vision for Agriculture (V4A)}.
+\newblock Poster, CVPR Workshop on Vision for Agriculture (V4A).
+\newblock Accepted workshop poster.
 
 \bibitem[{Manjunatha et~al.(2026{\natexlab{b}})Manjunatha, Sundaravadivel, Torbert, and Tamil}]{manjunatha2026agriqfs}
 Manjunatha, H.; Sundaravadivel, P.; Torbert, H.~A.; and Tamil, L.~S. 2026{\natexlab{b}}.
 \newblock {AgriQFS}: Quantum-Classical Hybrid Feature Selection for Cotton Defoliation Detection from Temporal {UAV} Imagery.
 \newblock In \emph{Real-Time Image Processing and Deep Learning 2026}, volume 14028 of \emph{Proceedings of SPIE}.
+\newblock Publisher record 3095168.
 
-\bibitem[{Oquab et~al.(2024)}]{oquab2024}
-Oquab, M.; et~al. 2024.
+\bibitem[{Mozannar and Sontag(2020)}]{mozannar2020}
+Mozannar, H.; and Sontag, D. 2020.
+\newblock Consistent Estimators for Learning to Defer to an Expert.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning}, volume 119 of \emph{Proceedings of Machine Learning Research}, 7076--7087.
+
+\bibitem[{Oquab et~al.(2024)Oquab, Darcet, Moutakanni, Vo, Szafraniec, Khalidov, Fernandez, Haziza, Massa, El-Nouby, Assran, Ballas, Galuba, Howes, Huang, Li, Misra, Rabbat, Sharma, Synnaeve, Xu, J{\'e}gou, Mairal, Labatut, Joulin, and Bojanowski}]{oquab2024}
+Oquab, M.; Darcet, T.; Moutakanni, T.; Vo, H.~V.; Szafraniec, M.; Khalidov, V.; Fernandez, P.; Haziza, D.; Massa, F.; El-Nouby, A.; Assran, M.; Ballas, N.; Galuba, W.; Howes, R.; Huang, P.-Y.; Li, S.-W.; Misra, I.; Rabbat, M.; Sharma, V.; Synnaeve, G.; Xu, H.; J{\'e}gou, H.; Mairal, J.; Labatut, P.; Joulin, A.; and Bojanowski, P. 2024.
 \newblock {DINOv2}: Learning Robust Visual Features without Supervision.
 \newblock \emph{Transactions on Machine Learning Research}.
-\newblock ArXiv:2304.07193.
 
 \bibitem[{Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay}]{pedregosa2011}
 Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.; Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.; Dubourg, V.; Vanderplas, J.; Passos, A.; Cournapeau, D.; Brucher, M.; Perrot, M.; and Duchesnay, {\'E}. 2011.
@@ -137,11 +138,6 @@ Sierra, E.; Gillespie, L.~E.; Soltani, S.; Exposito-Alonso, M.; and Kattenborn, 
 Su, N.; Chen, M.; Yin, C.; Wang, K.; Chen, S.; Wang, Z.; Liu, L.; Zhao, Y.; and Tang, Q. 2026.
 \newblock Cotton Boll Extraction and Boll Number Estimation from {UAV RGB} Imagery Before and After Defoliation.
 \newblock \emph{Agronomy}, 16(6): 617.
-
-\bibitem[{Sundaravadivel et~al.(2026)Sundaravadivel, Manjunatha, Narasimhamurthy, Borah, Anand, Torbert, Knight, Tamil, and Kumpatla}]{sundaravadivel2026rosai}
-Sundaravadivel, P.; Manjunatha, H.; Narasimhamurthy, K.; Borah, S.~S.; Anand, A.; Torbert, H.~A.; Knight, P.; Tamil, L.; and Kumpatla, S.~P. 2026.
-\newblock Ros-AI: An LLM-Enhanced Scalable Multimodal Framework for UAV-Based Rose Bloom Analysis in Precision Agriculture.
-\newblock \emph{Smart Agricultural Technology}, 14: 102267.
 
 \bibitem[{Tan, Li, and Sun(2026)}]{tan2026}
 Tan, C.; Li, C.; and Sun, J. 2026.

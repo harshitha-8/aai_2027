@@ -1,0 +1,25 @@
+{
+  "constant_development_refiner_error": 0.04730671428571428,
+  "timing_passes_ms_per_input": [
+    8.560061450043577,
+    8.482665624978836,
+    8.525335399826872
+  ],
+  "same_assignment_solver": true,
+  "numeric_tie_handling": "Fast-error predictions rounded to 12 decimals to make cached and fresh inference identical under constant-refiner cost ties",
+  "no_refit_or_test_tuning": true,
+  "scope": {
+    "policy": "constant_refiner_joint",
+    "target_coverage": 0.75,
+    "auto_coverage": 0.75,
+    "refine_rate": 0.025,
+    "review_rate": 0.25,
+    "accepted": 30,
+    "inputs": 40,
+    "area_mae_pp": 4.1146893880208335,
+    "mae_parent_bootstrap_lo": 3.0419720173271814,
+    "mae_parent_bootstrap_hi": 5.8756315334748646,
+    "ms_per_input": 8.525335399826872,
+    "analysis_status": "Post-hoc same-solver ablation; frozen models, constant native error from development only."
+  }
+}

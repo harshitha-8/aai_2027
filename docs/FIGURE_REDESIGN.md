@@ -1,3 +1,7 @@
+# Current revision (November 16, 2026)
+
+The active manuscript uses the PlotNeuralNet/TikZ architecture, development-benefit/test-risk panels, and public development failure plate. See REVIEW_RESPONSE.md and REPRODUCIBILITY.md. Source: figures_src/verification_architecture.tex (Box.sty MIT license retained). Public image derivatives are CC BY 4.0, Adke et al. 2022. Historical notes below describe earlier designs.
+
 > Latest update: the public whole-boll routing experiment is now executed. See `ROUTING_RESULTS_AND_LIMITS.md`. This earlier plan/audit remains applicable to its stated scope; local lint and specialist requirements are not satisfied by the public results.
 
 # Scientific figure redesign — November 16, 2026

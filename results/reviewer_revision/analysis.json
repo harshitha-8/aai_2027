@@ -1,0 +1,70 @@
+{
+  "refinement_headroom": {
+    "n": 56,
+    "improves": 9,
+    "harms": 44,
+    "ties": 3,
+    "mean_gain_pp": 2.3189527204241074,
+    "median_gain_pp": -1.0772962890625002,
+    "gain_q10_q90_pp": [
+      -4.4436005859375,
+      7.743940429687502
+    ],
+    "fast_MAE_pp": 7.049624148995536,
+    "refine_all_MAE_pp": 4.730671428571428,
+    "unlimited_oracle_MAE_pp": 3.0553138671875004,
+    "budget_oracle_100auto_25refine_MAE_pp": 3.0553138671875004,
+    "joint_oracle_75auto_25refine_MAE_pp": 1.6570012741815476,
+    "scope": "Development-only headroom. Oracle uses true labels and is unattainable at inference."
+  },
+  "error_prediction": [
+    {
+      "action": "a0",
+      "error_prediction_MAE_pp": 2.7616326315220108,
+      "constant_dev_mean_MAE_pp": 6.35172997907366,
+      "scope": "Predicting absolute measurement error; not probability of a tolerance violation."
+    },
+    {
+      "action": "a1",
+      "error_prediction_MAE_pp": 3.308890644708684,
+      "constant_dev_mean_MAE_pp": 4.19417357142857,
+      "scope": "Predicting absolute measurement error; not probability of a tolerance violation."
+    }
+  ],
+  "fast_error_only": {
+    "policy": "fast_error_only",
+    "target_coverage": 0.75,
+    "auto_coverage": 0.75,
+    "refine_rate": 0.25,
+    "review_rate": 0.25,
+    "accepted": 30,
+    "inputs": 40,
+    "area_mae_pp": 4.989951588541667,
+    "mae_parent_bootstrap_lo": 3.740602834123884,
+    "mae_parent_bootstrap_hi": 6.641498599620999,
+    "ms_per_input": 34.634221875239746,
+    "analysis_status": "Review-triggered exploratory ablation; original test labels already inspected; no model refitting."
+  },
+  "ablation_timing_passes_ms": "see diagnostic_costs.csv and policy row",
+  "joint_vs_fast_error_only": {
+    "fast_error_only_minus_joint_MAE_pp": 1.2480371484375006,
+    "parent_bootstrap_lo": 0.43189100958304943,
+    "parent_bootstrap_hi": 2.005074295691289
+  },
+  "failure_examples": [
+    {
+      "kind": "Stable but wrong",
+      "image": "images/boll_260_001.jpg"
+    },
+    {
+      "kind": "Harmful refinement",
+      "image": "images/boll_069_022.jpg"
+    },
+    {
+      "kind": "Bright-background risk",
+      "image": "images/boll_115_003.jpg"
+    }
+  ],
+  "model_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "status": "All new analyses are review-triggered and exploratory; model and split unchanged. No local lint or specialist outcomes."
+}

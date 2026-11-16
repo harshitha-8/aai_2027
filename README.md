@@ -1,14 +1,17 @@
-# When to Trust, Refine, or Defer: Budgeted Verification for UAV Cotton Monitoring
+# Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
 
-Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 30 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
+Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 29 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
 
 **The pending routing table and risk–coverage panel are now replaced with executed public whole-boll experiments.** The local UAV exposed-lint target still has no independent masks, and specialist usefulness has not been tested. Do not relabel the public whole-boll annotations as lint ground truth.
+
+Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation audit](docs/CITATION_AUDIT.md), and [full reproducibility details](docs/REPRODUCIBILITY.md). Added development headroom/cost profiles and two frozen-model controls are post-hoc; the constant-R control gives a competitive lower-compute trade-off. Local lint validation and specialist outcomes remain open.
 
 ## What is complete
 
 - Table 1: completed 1,346-image acquisition-folder diagnostics; metadata-only controls also score 100%. Em dashes are inapplicable image-corruption inputs for metadata controls, not missing measurements.
-- Table 2: six measured policies on a held-out public polygon-labelled whole-boll test set.
-- Figure 3: actual risk–coverage points at 25%, 50%, 75% and 100% coverage, with parent-bootstrap intervals for the error router.
+- Table 2: eight measured policies (two review-triggered post-hoc controls) on a held-out public polygon-labelled whole-boll test set.
+- Figure 2: development refinement benefits and actual test risk–coverage points at 25%, 50%, 75% and 100% coverage, with parent-bootstrap intervals for the error router.
+- Figure 3: actual development failure examples, with released references and fast/RF masks.
 - Trained random-forest pixel refiner and two development-fitted error regressors, saved in `results/public_routing_v1/public_models.joblib` (about 3.2 MB).
 - Complete source, data acquisition scripts, splits, manifests, hashes, measurements, timings, numerical curves and software checks.
 
@@ -23,6 +26,8 @@ Source: Adke et al., [Figshare 19665096.v1](https://doi.org/10.6084/m9.figshare.
 | Random, fixed seed | 4.51 | 75 | 25 | 33.84 |
 | Clipping rule | 7.94 | 75 | 25 | 40.84 |
 | Disagreement | 5.43 | 75 | 25 | 42.89 |
+| Fast-error priority (post-hoc) | 4.99 | 75 | 25 | 34.63 |
+| Constant-R joint (post-hoc) | 4.11 | 75 | 2.5 | 8.53 |
 | Error router | 3.74 | 75 | 25 | 31.45 |
 
 The four budget policies have the same action allowances; their accepted/refined images may differ. Full-coverage references are not matched-coverage competitors. CPU time is measured on complete warmed inference passes, not cached predictions, and is the median of three pass means. It excludes specialist labour and file export. Budgets constrain processing calls, not an identical millisecond allowance.
@@ -34,9 +39,9 @@ Read [`docs/ROUTING_RESULTS_AND_LIMITS.md`](docs/ROUTING_RESULTS_AND_LIMITS.md) 
 ## Downloads and editing
 
 - [Overleaf source ZIP](releases/AgriAI2027_Overleaf_Source.zip): manuscript dependencies only, main.tex at the root, pdfLaTeX/BibTeX; far below 50 MB.
-- Editable paper figures: vector PDF, SVG and 300-dpi PNG under `manuscript/figures/`.
-- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The architecture's UAV thumbnails are unpaired illustrations, not public test predictions or reference masks.
-- [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): title alternatives; the current title is unchanged.
+- Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active architecture TikZ/PlotNeuralNet source and MIT license under `figures_src/`.
+- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The revised architecture uses actual public development-image derivatives, not test-policy selections. Figure 3 shows real development failure cases.
+- [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): historical title alternatives; the revised title above is current.
 
 The older editable-figure ZIP and historical planning notes describe earlier versions. The active manuscript, scripts and CSVs are authoritative. Raw private/public dataset images and masks, exact GPS inputs, reviews and download caches stay outside Git and Overleaf. Small illustrative thumbnails are embedded in the architecture figure and have source provenance.
 
@@ -53,13 +58,14 @@ python experiments/test_public_routing.py
 python experiments/run_public_routing.py --manifest /Volumes/T9/AgriAI2027_external_data/public_routing_v1/manifest.csv --out results/public_routing_v1_recomputed
 ```
 
-The original experiment results remain under `results/public_routing_v1/`; use a new output folder when reproducing, because latency varies by machine. The range downloader obtains about 29.7 MB rather than the entire 591 MB source ZIP. No public images or masks are redistributed in this repository. Cite the dataset and original Sensors paper when using it; rasterized masks are derivatives of the released manual polygons.
+The original experiment results remain under `results/public_routing_v1/`; use a new output folder when reproducing, because latency varies by machine. The range downloader obtains about 29.7 MB rather than the entire 591 MB source ZIP. No raw public dataset images or masks are redistributed; only small attributed development-image derivatives illustrate the figures. Cite the dataset and original Sensors paper when using it; rasterized masks are derivatives of the released manual polygons.
 
 Build the paper with PDFLaTeX/BibTeX and the packages required by the author kit:
 
 ```sh
 python scripts/update_routing_table.py
-python scripts/make_figures.py
+python scripts/make_review_figures.py
+sh scripts/build_architecture.sh
 sh manuscript/build.sh
 python scripts/verify_package.py
 python scripts/make_overleaf_zip.py

@@ -1,0 +1,27 @@
+# Citation and availability audit — November 16, 2026
+
+The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. There are 29 cited records. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
+
+## Records specifically rechecked in this revision
+
+| Record | Evidence and decision |
+|---|---|
+| Agri-FM+ | The [CVF PDF](https://openaccess.thecvf.com/content/CVPR2025W/V4A/papers/Al_Nahian_Agri-FM_A_Self-Supervised_Foundation_Model_for_Agricultural_Vision_CVPRW_2025_paper.pdf) prints 5520–5532. Retrieved CVF landing metadata lists 5550–5562; IEEE-deposited Crossref for DOI 10.1109/CVPRW67362.2025.00548 lists 5511–5523. Cite the PDF edition with explicit pagination note; no claim these are reconciled final IEEE pages. |
+| DINOv2 | TMLR 2024; [accepted-record identifier](https://openreview.net/forum?id=a68SUt6zFt). Full 26-author list cross-checked against TMLR index and [author repository](https://github.com/facebookresearch/dinov2). OpenReview publisher retrieval was browser-challenged; do not claim its PDF was inspected. |
+| AgriQFS | DOI [10.1117/12.3095168](https://doi.org/10.1117/12.3095168); Crossref verifies title/authors and June 30, 2026 publication. [SPIE record](https://www.spiedigitallibrary.org/conference-proceedings-of-spie/14028/3095168/AgriQFS--quantum-classical-hybrid-feature-selection-for-cotton-defoliation/10.1117/12.3095168.full) contains record ID 3095168; note says publisher record, not CID. Citation export blocked. CID from author screenshot not independently confirmed. |
+| Beyond Green | [Author repository](https://github.com/harshitha-8/Beyond-Green-Loropetalum-and-Non-Green-Ornamental-Species-Annotation-Free-Robustness-Metrics) states accepted poster, CVPR 2026 V4A. USDA abstract does not establish archival paper status. Bibliography explicitly states poster and does not assert archival proceedings, pages or DOI. |
+| Nursery chapter (removed) | Crossref DOI 10.1007/978-3-032-28469-3_33: print 2027, online August 2, 2026, pp. 512–522. Removed for relevance rather than changing year based on online date. |
+| Learning to defer | [Mozannar and Sontag, PMLR 119:7076–7087, 2020](https://proceedings.mlr.press/v119/mozannar20b.html). Closest prediction/referral context; does not confer its theoretical guarantees on this router. |
+| Adaptive inference | [Bolukbasi et al., PMLR 70:527–536, 2017](https://proceedings.mlr.press/v70/bolukbasi17a.html). Selective computation context, not a cotton baseline score. |
+
+Remaining references retain the earlier citation audit; no fresh independent certification of every author/page/claim is made here. See existing FORMAT_AND_CITATION_CHECK.md for prior checks. BibTeX resolves current author–year suffixes; DINOv2 author list is not truncated in source. AgriQFS and Beyond Green receive different suffixes automatically if needed.
+
+## Workshop and code/data wording
+
+- [2027 official guidelines](https://agriai-workshop.github.io/aaai2027/): six pages including figures/tables/references; AAAI 2027 format; single-blind author details. No mandatory abstract code-release sentence or checklist requirement appears in the currently published rules. Submission link/camera-ready instructions are still TBA, so later organizer instructions may add requirements.
+- Supplied AuthorKit27/CameraReady2027.tex line 473: no references in abstract. Lines 817–819: check whether the conference requires a reproducibility checklist; including it is conditional, not an unconditional instruction to add pages to a six-page workshop paper.
+- [2026 program](https://agriai-workshop.github.io/aaai2026/) identifies BloomBench and apple-counting in technical presentation sessions.
+- [BloomBench accepted PDF](https://openreview.net/pdf/a67f8d31fb96b4ed684ef16382bda6d7d3d05dac.pdf), page 2: code URL in introduction. Abstract discusses publicly available dataset without an abstract URL. [Author code](https://github.com/WUR-AI/BloomBench) explains credentialed source data and licenses; not all data become unrestricted just because code is public.
+- [Apple-counting accepted PDF](https://openreview.net/pdf/9ef77b35afa8aa0736a15cb9e019068748f2374d.pdf): abstract has no code-release promise; no GitHub string found in six-page text. This is a limited observed example, not a claim all accepted papers omit code.
+- Our availability paragraph describes a plan, not current public access. No repository visibility change is authorized or made. Local UAV raw imagery/EXIF/GPS remain excluded. Public imagery is retrieved from original CC BY 4.0 source; three small derived illustration panels are attributed in captions/provenance.
+- PlotNeuralNet [source](https://github.com/HarisIqbal88/PlotNeuralNet), MIT license: Box primitive copied with license into figures_src/plotneuralnet. Used for vector-feature illustration, not a new neural architecture. The main paper includes its precompiled vector PDF; the main manuscript does not load TikZ/PGF packages.

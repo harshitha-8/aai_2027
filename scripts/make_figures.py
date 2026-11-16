@@ -65,74 +65,9 @@ fig.text(.29,.92,'●  Original training',fontsize=7.1,color=BLUE)
 fig.text(.29,.84,'◇  View augmentation',fontsize=7.1,color=AMBER)
 save(fig,'measured_robustness')
 
-# Modular, image-grounded diagram. The actual method is an image-only preview
-# and error-based action controller; no FPN/attention/detection backbone is implied.
-fig,ax=plt.subplots(figsize=(7,3.15));fig.subplots_adjust(left=.005,right=.995,bottom=.005,top=.995)
-ax.set_xlim(0,14);ax.set_ylim(0,6.3);ax.axis('off')
-def text(x,y,s,size=7.3,weight='normal',color=INK,ha='left',va='center',**kw):
-    ax.text(x,y,s,fontsize=size,fontweight=weight,color=color,ha=ha,va=va,**kw)
-def box(x,y,w,h,face='white',edge=EDGE,dashed=False,r=.08):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle=f'round,pad=0.025,rounding_size={r}',facecolor=face,edgecolor=edge,linewidth=.8,linestyle=(0,(3,2)) if dashed else '-'))
-def arrow(a,b,color=BLUE,dashed=False,style='-|>',lw=.9,rad=0):
-    ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle=style,color=color,lw=lw,linestyle=(0,(3,2)) if dashed else '-',connectionstyle=f'arc3,rad={rad}',shrinkA=0,shrinkB=0))
-def image(name,x,y,w,h):
-    data=np.asarray(Image.open(ASSETS/name))
-    ax.imshow(data,extent=(x,x+w,y,y+h),interpolation='nearest',zorder=3,**({'cmap':'gray','vmin':0,'vmax':255} if data.ndim==2 else {}))
-    ax.add_patch(Rectangle((x,y),w,h,fill=False,edgecolor=EDGE,lw=.5,zorder=4))
-# Column headers and quiet vertical guides.
-for x,num,title in [(.12,'01','IMAGE REGION'),(2.72,'02','PREVIEW + QC'),(6.18,'03','ERROR + COST'),(10.12,'04','ACTION')]:
-    text(x,5.99,num,7.3,'bold',TEAL);text(x+.43,5.99,title,7.1,'bold')
-for x in [2.46,5.94,9.82]:ax.plot([x,x],[1.5,5.67],color='#E6EBEF',lw=.6)
-text(.13,5.49,'UAV input illustrations',6.4,color=MUTED)
-image('pre_example.png',.40,3.73,1.35,1.35);text(.40,3.50,'Pre-labelled',7.1)
-image('post_example.png',.40,1.96,1.35,1.35);text(.40,1.73,'Post-labelled',7.1)
-text(.13,1.38,'Unpaired 512 × 512 source crops',5.5,color=MUTED)
-# A shared operator applies to either image, never a supplied stage branch.
-ax.plot([2.12,2.31,2.31,2.12],[4.25,4.25,2.64,2.64],lw=.8,color=BLUE)
-arrow((2.31,3.45),(2.73,4.72),rad=-.18)
-box(2.74,4.02,2.92,1.52,face='#F4F8FA')
-image('post_example.png',2.89,4.31,.83,.83)
-image('preview_candidate_mask.png',4.08,4.31,.83,.83)
-arrow((3.79,4.72),(4.01,4.72))
-text(2.89,4.15,'RGB preview',6.0,color=MUTED)
-text(4.08,4.15,'Candidate mask',6.0,color=MUTED)
-text(5.11,4.72,r'$a_0$',9,'bold',TEAL,ha='center')
-text(2.88,5.32,'128 × 128 preview',6.6,'bold')
-# Folded flow from same input to preview, then diagnostics.
-# Input goes to the preview; diagnostics follow preview processing.
-box(2.74,2.11,2.92,1.42,face='#F4F8FA')
-text(2.9,3.28,'Preview diagnostics  q(I)',7.0,'bold')
-for j,label in enumerate(['blur / clipped pixels','threshold sensitivity','intensity disagreement']):
-    ax.add_patch(Rectangle((2.91,2.88-j*.28),.1,.1,facecolor=TEAL,edgecolor='none'))
-    text(3.11,2.93-j*.28,label,6.5)
-arrow((4.19,4.00),(4.19,3.56),color=TEAL)
-arrow((5.69,2.81),(6.24,2.81),color=TEAL)
-# Controller: explicitly a proposed compact regressor and cost rule.
-box(6.27,2.09,3.23,2.98,face='#F7F8FC',edge=BLUE,dashed=True)
-text(6.45,4.81,'Error predictors',7.3,'bold')
-box(6.46,3.80,1.28,.63,face='white',edge='#C4CCDA');box(7.99,3.80,1.28,.63,face='white',edge='#C4CCDA')
-text(7.1,4.11,r'$\widehat{e}_0(q)$',9,ha='center');text(8.63,4.11,r'$\widehat{e}_1(q)$',9,ha='center')
-text(7.86,3.51,'Dev-fitted error estimates',6.4,color=MUTED,ha='center')
-ax.plot([6.47,9.27],[3.25,3.25],lw=.6,color=EDGE)
-text(7.86,2.97,r'$\min\sum_i \ell_i(a_i)$',8.5,ha='center')
-text(7.86,2.41,'Auto Q · refine ≤ K',6.5,color=MUTED,ha='center')
-text(6.37,5.37,'PUBLIC PILOT EVALUATED',5.9,'bold',AMBER)
-# Three operational outcomes with a conditional native-resolution path.
-for y,col,label,sub in [(4.49,TEAL,'TRUST','Return fast estimate  a₀'),(3.12,AMBER,'REFINE','Native RF mask → a₁'),(1.75,MUTED,'DEFER','Specialist image inspection')]:
-    box(10.13,y,3.56,1.03,face='#F2F8F6' if label=='TRUST' else ('#FBF5EE' if label=='REFINE' else '#F3F5F7'),edge=col)
-    text(10.35,y+.73,label,7.4,'bold',col)
-    text(10.35,y+.30,sub,6.8)
-arrow((9.52,3.66),(10.10,5.0),color=TEAL)
-arrow((9.52,3.66),(10.10,3.64),color=AMBER)
-arrow((9.52,3.66),(10.10,2.27),color=MUTED)
-text(10.16,1.43,'Refinement runs only if selected.',6.2,color=AMBER)
-# Training/evaluation plane is separate from inference, not a flow of GT at test time.
-box(.13,.12,13.56,.96,face='#F8FAFB',edge=EDGE,dashed=True)
-text(.34,.81,'TASK-SPECIFIC SUPERVISION · PUBLIC PILOT COMPLETE',6.4,'bold',MUTED)
-text(.34,.42,'Public whole-boll polygons → actual errors → regressor fitting',6.7)
-text(7.64,.42,'Local lint accuracy and specialist utility remain unmeasured',6.5)
-arrow((7.85,1.1),(7.85,2.05),color=MUTED,dashed=True)
-save(fig,'verification_pipeline')
+# The active architecture is editable PlotNeuralNet/TikZ, not this older Matplotlib layout.
+import subprocess
+subprocess.run(['sh',str(ROOT/'scripts/build_architecture.sh')],check=True)
 
 # Measured whole-boll risk--coverage, fixed test parents and action caps.
 r=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')

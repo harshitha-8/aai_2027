@@ -25,3 +25,5 @@ output/full_benchmark/acquisition_probe_inputs.csv
 # Download caches and third-party dataset payloads remain local.
 research/public_dataset_audit/
 AgriAI2027_external_data/
+
+research/reviewer_revision/

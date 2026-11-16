@@ -1,0 +1,2 @@
+policy,target_coverage,auto_coverage,refine_rate,review_rate,accepted,inputs,area_mae_pp,mae_parent_bootstrap_lo,mae_parent_bootstrap_hi,ms_per_input,analysis_status
+constant_refiner_joint,0.75,0.75,0.025,0.25,30,40,4.1146893880208335,3.0419720173271814,5.8756315334748646,8.525335399826872,"Post-hoc same-solver ablation; frozen models, constant native error from development only."

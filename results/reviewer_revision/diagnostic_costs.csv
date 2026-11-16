@@ -1,0 +1,6 @@
+family,median_ms_per_input,passes,images,includes_decode,phase
+none,2.281001482125638,3,56,True,posthoc development profile
+clip,2.392847464372088,3,56,True,posthoc development profile
+disagreement,3.787043142697907,3,56,True,posthoc development profile
+full,4.582801339243555,3,56,True,posthoc development profile
+native_rf,129.19074628579048,3,56,True,posthoc development profile

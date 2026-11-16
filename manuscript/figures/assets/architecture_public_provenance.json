@@ -1,0 +1,9 @@
+{
+  "image": "images/boll_069_022.jpg",
+  "split": "development",
+  "source": "Adke et al. Sensors 2022; Figshare 19665096.v1",
+  "license": "CC BY 4.0",
+  "fast_fraction": 0.328369140625,
+  "RF_fraction": 0.114768,
+  "role": "Illustrative stages, not test-policy assignment"
+}

@@ -1,0 +1,67 @@
+# Reproducibility and scope
+
+## Manuscript build
+
+Import the delivered ZIP into Overleaf as a new project; main document `main.tex`, compiler pdfLaTeX, BibTeX automatic. The archive includes only active figure PDFs, official STY/BST, bibliography, source and review notes. The compiled paper is six US Letter pages including references. This folder's Markdown notes are not appended to the paper and must not be treated as a permitted separate submission supplement without organizer instructions.
+
+The repository contains executable experiments and complete numerical CSVs. Public data remain at their original source; private images/GPS are excluded. No model-generated masks are used as manual ground truth. Text/figures are AI-assisted and require author review.
+
+## Local acquisition audit
+
+SHA256 deduplication sorts raw paths lexicographically, retaining the first occurrence and its folder/label. No duplicate hash crosses labels; 203 hashes occur across post folders. Counts below are retained unique counts, not independent physical plots. Same-day capture does not establish longitudinal treatment pairing.
+
+| Folder | Label | Raw paths | Retained unique |
+|---|---|---:|---:|
+| 205_Post_Def_rgb | post | 203 | 203 |
+| Part_one_pre_def_rgb | pre | 340 | 340 |
+| Post_def_rgb_part1 | post | 300 | 97 |
+| part 2_pre_def_rgb | pre | 340 | 340 |
+| part3_post_def_rgb | post | 340 | 340 |
+| part4_post_def_rgb | post | 26 | 26 |
+
+The eight held-out pairs are the Cartesian product of the two pre folders and four post folders:
+
+| Pre folder | Post folder | Train n | Test n |
+|---|---|---:|---:|
+| Part_one_pre_def_rgb | 205_Post_Def_rgb | 803 | 543 |
+| Part_one_pre_def_rgb | Post_def_rgb_part1 | 909 | 437 |
+| Part_one_pre_def_rgb | part3_post_def_rgb | 666 | 680 |
+| Part_one_pre_def_rgb | part4_post_def_rgb | 980 | 366 |
+| part 2_pre_def_rgb | 205_Post_Def_rgb | 803 | 543 |
+| part 2_pre_def_rgb | Post_def_rgb_part1 | 909 | 437 |
+| part 2_pre_def_rgb | part3_post_def_rgb | 666 | 680 |
+| part 2_pre_def_rgb | part4_post_def_rgb | 980 | 366 |
+
+Table 1 is the unweighted arithmetic mean of eight split-level balanced accuracies, not a pooled metric. Folds overlap heavily and are not independent fields/flights. The four stratified random-fold diagnostic results remain in repository CSVs but are not additional independent samples.
+
+Four handcrafted RGB features: standard deviation of ExG=2G−R−B, log1p(mean(R/(B+1e−6))), mean blue, and fraction ExG>0. See preserved probe code for JPEG draft/feature resizing. DINOv2-small frozen class-token checkpoint `ed25f3a31f01632728cabb09d1542f84ab7b0056`; JPEG draft/256 RGB input precedes checkpoint processor. Each split fits its own StandardScaler and logistic regression, C=1, max_iter=2000. Four augmented training views are original, intensity ×0.8, intensity ×1.2 (clip and uint8), and replicated grayscale; C=0.25. Encoder is never fine-tuned. Augmentation is post-hoc exploratory.
+
+Capture-time control is EXIF DateTime tag 306 converted to seconds after midnight; GPS uses decimal latitude/longitude from tags 2/4 with hemisphere tags 1/3. Controls are separate depth-one trees; image probes never receive metadata. Original raw private images are under `/Volumes/T9/ICML` on the author's machine; local dependence/plot identity is unresolved.
+
+## Public whole-boll experiment
+
+Adke et al., Sensors 22(10):3688 (2022), DOI 10.3390/s22103688; dataset https://doi.org/10.6084/m9.figshare.19665096.v1, CC BY 4.0. Mask source file 34923654. Whole-boll polygons include shells and cannot validate exposed lint. Area denominator is the entire released 500×500 image grid, including padding; this is not square-metre field area.
+
+First inspected subset: official 50-image mask-validation set, 44 source-image parents. Exclude every one of those IDs before using the released 300 mask-training images. Remaining 227 images/133 source-image IDs: 131/78 train, 56/33 development, 40/22 test. SHA256 of `agriai-routing-v1:` + parent ID, modulo 100: <60 train, <80 development, otherwise test. Exact image hashes and parents are disjoint. Parents are filename source-image IDs, not verified plant/site IDs. Original experiment protocol was recorded before extracting new images/outcomes, but choices followed earlier diagnostic inspection: exploratory, not confirmatory.
+
+Fast estimator: RGB threshold on 128×128 Lanczos preview, area=mean mask. Formula is in the paper/code; nearest-neighbour mask projection only for native-grid overlap evaluation. Refiner: RandomForestClassifier, 32 trees, depth 12, leaf minimum 10, sqrt features, seed 20261116, one worker. Uniform 1,024 pixel samples per train image, 134,144 total, no class reweighting. Ten float32 features: normalized RGB (3), 9×9 local RGB means (3), local grayscale std (1), normalized x/y (2), normalized excess green (1). Positive probability threshold 0.5.
+
+Preview q: fast area; RGB means /255; ExG std /255; Laplacian variance of mean RGB /255; fraction max-channel≥250; threshold sensitivity (area cutoff150 minus cutoff170); intensity disagreement=max(abs(area at factor0.8 or1.2 − original area)). Ridge alpha=1 with fold-independent development-only scaler for each error target |a0−y|, |a1−y|; predictions clip to [0,1]. Nine q features, no DINOv2 in controller.
+
+Batch assignment: exactly ceil(coverage*n) accepted measurements, at most floor(0.25*n) RF refinements; fixed λ=0.001 area fraction added to refinement cost. Refinement-capacity slots can return fast outputs if predicted benefit is insufficient. Defer means no accepted measurement/request inspection, not expert correction. Hard guarantees concern action counts, not milliseconds, mean error, or agronomic tolerance. Legacy action token T=ACCEPT, R=REFINE, D=DEFER.
+
+Policy MAE uses accepted images only, equally weighted per image. Source-parent bootstrap: 2,000 resamples, seed20261116. Risk curves reuse frozen test measurements/actions; timing never substitutes cached predictions. End-to-end timing median of three warmed inference-pass means, full decode/needed diagnostics/assignment/selected RF/records included. One CPU worker/thread on macOS ARM; precise chip label unavailable in recorded environment. No GPU, cold-start, tail latency, energy or human-labour claims.
+
+## Review-triggered exploratory analyses
+
+`experiments/reviewer_requested_analysis.py`: frozen development benefit distribution, oracle, test error-prediction quality, fast-error-priority policy, development diagnostic timing. `experiments/reviewer_constant_refiner_ablation.py`: same assignment with constant refined error=development mean 0.04730671428571428. Fast-error predictions rounded to 12 decimals to stabilize degenerate assignment ties; no refitting or test-outcome tuning. Controls were chosen after test outcomes had been inspected. Their intervals are descriptive, not a preregistered confirmatory test. Compare actual RF rates and CPU time as well as caps.
+
+`results/reviewer_revision/` contains all outputs. Development failure-case rules: greatest e0 among bottom-quartile intensity-disagreement; greatest e1−e0 among remaining cases; greatest positive fast bias among top-quartile clipping remaining cases. No selection of test illustrations. Quantile cutoffs follow pandas defaults. Figure source records list image IDs, hashes and true errors. The high-clipping label does not assert a background material or failure frequency.
+
+## Figure editing
+
+`figures_src/verification_architecture.tex` uses PlotNeuralNet Box.sty (MIT, license retained) to depict feature vectors, not CNN layers. Compile independently with pdfLaTeX from its directory, copy resulting PDF into `manuscript/figures/verification_pipeline.pdf`. Main paper loads precompiled PDF and no TikZ packages. `scripts/make_review_figures.py` regenerates measured figures. Public illustrative RGB/mask derivatives are from development images, CC BY 4.0 attributed to Adke et al.; no new manual annotation was made.
+
+## Evidence not supplied
+
+Local independent lint masks, physical plot map, specialist decisions, agricultural tolerance, cross-site/season validation and confirmed SPIE proceedings CID. Existing 48 local centre crops and proposed 12 double annotations are planning materials only. No oral-acceptance guarantee or human-only-authorship assertion accompanies this package.

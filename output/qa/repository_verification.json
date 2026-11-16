@@ -1,8 +1,8 @@
 {
   "pages": 6,
-  "bibliography_entries": 30,
-  "cited_keys": 30,
-  "rendered_references": 30,
+  "bibliography_entries": 29,
+  "cited_keys": 29,
+  "rendered_references": 29,
   "missing_or_unused_citations": [],
   "latex_warnings_or_overflows": [],
   "latex_log_available": true,
@@ -21,5 +21,5 @@
   "completed_local_lint_masks": 0,
   "visual_inspection": "Manual page-render inspection is separate; this script checks structure and numerical consistency.",
   "research_status": "Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.",
-  "pdf_sha256": "848e6748f4f00f8cb40b1ae6200ce2ccc58744dea649f5dcb517baea27f7b68f"
+  "pdf_sha256": "75f93ab85b0c44b3f253770b62bec8548ecc274b436ff07366dfbab0ca30b5c7"
 }

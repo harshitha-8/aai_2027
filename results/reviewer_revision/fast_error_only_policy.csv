@@ -1,0 +1,2 @@
+policy,target_coverage,auto_coverage,refine_rate,review_rate,accepted,inputs,area_mae_pp,mae_parent_bootstrap_lo,mae_parent_bootstrap_hi,ms_per_input,analysis_status
+fast_error_only,0.75,0.75,0.25,0.25,30,40,4.989951588541667,3.740602834123884,6.641498599620999,34.634221875239746,Review-triggered exploratory ablation; original test labels already inspected; no model refitting.
