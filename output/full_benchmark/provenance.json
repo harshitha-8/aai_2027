@@ -1,0 +1,22 @@
+{
+  "pilot_csv_sha256": "2720d6ca4efa7d050a1e43ba50e260e3ae31894a953731e6339649c5871a08bd",
+  "n": 1346,
+  "seed": 20261113,
+  "model": {
+    "model": "facebook/dinov2-small",
+    "resolved_commit": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "torch": "2.15.0",
+    "transformers": "4.57.1",
+    "device": "cpu",
+    "fine_tuning": false,
+    "embedding_seconds_all_variants": 74.2386128750004
+  },
+  "labels": "unverified folder-derived stage labels",
+  "caveats": [
+    "Exploratory analysis, not a frozen independent-acquisition test.",
+    "Folder holdout does not ensure spatial or acquisition independence.",
+    "Metadata probes diagnose acquisition shortcuts; never include time/GPS in a crop-only predictor.",
+    "Near-perfect folder-label accuracy does not validate cotton counts, yield or harvest readiness.",
+    "Fold scores are dependent; no confidence intervals or significance claims are made."
+  ]
+}

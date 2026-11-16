@@ -1,0 +1,10 @@
+gate,metric,proposed_value,qualification
+measurement,tolerance_absolute_fraction,0.005,provisional example; justify before testing
+measurement,minimum_auto_coverage,0.75,provisional feasibility criterion
+measurement,minimum_within_tolerance_among_auto,0.90,provisional; report numerator denominator uncertainty
+incremental_value,minimum_relative_MAE_reduction,0.20,matched coverage compute and review budgets
+compute,maximum_runtime_ratio_vs_always_refine,0.80,also match accepted-case error and coverage
+user_task,minimum_reference_triage_accuracy,0.80,descriptive pilot with two specialists
+user_task,minimum_median_time_reduction,0.20,counterbalanced condition comparison
+user_task,maximum_observed_false_accept_increase,0,not proof of no harm
+report,maximum_observed_source_numeric_mismatches,0,tested records only

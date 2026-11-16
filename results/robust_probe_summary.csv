@@ -1,0 +1,17 @@
+protocol,method,variant,mean_balanced_accuracy,mean_disagreement
+leave_folder_pair,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,dino_original_training,grayscale,0.6321836062011011,0.5084054397880793
+leave_folder_pair,dino_original_training,original,1.0,0.0
+leave_folder_pair,dino_view_augmented_training,exposure08,0.9898625398435237,0.0004140261076806413
+leave_folder_pair,dino_view_augmented_training,exposure12,0.9902944798609099,0.00023020257826887662
+leave_folder_pair,dino_view_augmented_training,grayscale,0.9551524920312953,0.04472528858182086
+leave_folder_pair,dino_view_augmented_training,original,0.9899865980875109,0.0
+random4,dino_original_training,exposure08,1.0,0.0
+random4,dino_original_training,exposure12,1.0,0.0
+random4,dino_original_training,grayscale,0.6088235294117647,0.39523941995195705
+random4,dino_original_training,original,1.0,0.0
+random4,dino_view_augmented_training,exposure08,1.0,0.0
+random4,dino_view_augmented_training,exposure12,1.0,0.0
+random4,dino_view_augmented_training,grayscale,1.0,0.0
+random4,dino_view_augmented_training,original,1.0,0.0

@@ -1,0 +1,198 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\frenchspacing
+\pdfinfo{/TemplateVersion (2027.2)}
+\setcounter{secnumdepth}{0}
+\title{When to Trust, Refine, or Defer:\\Budgeted Verification for UAV Cotton Monitoring}
+% AI-assisted professor-review draft, not a completed submission.
+\author{Harshitha Manjunatha}
+\affiliations{
+The University of Texas at Dallas\\
+Richardson, TX, USA\\
+harshitha.manjunatha@utdallas.edu
+}
+% Additional author names:
+% Additional affiliations:
+% Additional contact information:
+\begin{document}
+\maketitle
+\begin{abstract}
+A cotton-monitoring system must decide whether an image measurement is usable, whether additional processing could improve it, or whether a specialist should inspect the image. Classification accuracy alone does not answer this operational question. In a collection of 1,346 unique UAV images, frozen visual probes perfectly predict supplied pre/post-defoliation folder labels, but capture-time-only and GPS-only controls do so as well. Grayscale conversion reduces DINOv2 balanced accuracy to 63.22\%; exploratory training-view augmentation raises it to 95.52\%. These findings motivate a different target: independently annotated visible-cotton area rather than acquisition labels. We formulate budgeted verification as a choice among accepting a low-cost estimate, refining the same image region, and deferring the measurement. A compact controller would predict the error of each processing option and allocate computation and review under explicit costs. We specify matched-budget baselines, grouped evaluation, and a specialist triage study. The acquisition analysis is complete; cotton-mask accuracy, controller performance, latency, and specialist outcomes remain pending and are explicitly marked. This professor-review draft presents a testable research design, not evidence of a validated deployment.
+\end{abstract}
+
+\section{Introduction}
+UAV imagery can reveal exposed cotton after canopy removal, but the amount visible to a camera depends on illumination, occlusion, resolution, and background. A bright region may be cotton, glare, or soil. A stable prediction can therefore be wrong, while an unstable prediction may still be adequate for a specific measurement. Before using an image-derived quantity in a scouting report, a system needs evidence about its error and about the value of further processing.
+
+Our operational endpoint is narrow: help a cotton-scouting specialist decide whether to retain an image's visible-cotton measurement, reprocess that image, or inspect it manually. We do not estimate hidden bolls, harvested mass, or a treatment recommendation. This distinction avoids converting a visual proxy into an agronomic claim that the available data cannot support.
+
+The existing collection exposes a basic evaluation problem. Both image probes and acquisition-only controls predict supplied stage folders perfectly. Their agreement does not independently validate cotton measurement. Shortcut learning \citep{geirhos2020} and leakage \citep{kapoor2023} make such distinctions necessary even when a benchmark score appears decisive. Moreover, an inexpensive measurement that fails on some images need not be discarded: additional processing may help, but its benefit must be compared with its cost and with manual review.
+
+We ask: \emph{can inexpensive image diagnostics identify measurement failures and allocate refinement or specialist review more effectively than simple policies at the same resource budget?} The candidate contribution is a measured connection between diagnostic signals, actual cotton-area error, and the value of an action. It is not a new foundation model or a renamed consistency score.
+
+This draft combines completed acquisition diagnostics with a proposed three-action verification method and a falsifiable evaluation protocol. The decisive experiments require independent cotton masks and held-out operational judgements. They are not yet complete; their tables and plot positions are retained as labelled placeholders for professor review.
+
+\section{Related Work}
+\paragraph{Cotton measurement and agricultural vision.}
+Cotton-specific work already estimates yield using a remotely sensed cotton boll index \citep{shi2022} and studies boll extraction before and after defoliation \citep{su2026}. Thus, detecting more exposed cotton after canopy removal is not our novelty claim. Our published AgriQFS study addresses cotton defoliation classification using quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present target is independently measured visible area and action selection; repeating classification with another backbone would not establish that distinction.
+
+Agri-FM+ learns agricultural visual representations \citep{nahian2025}, AgroGPT supports agricultural vision-language interaction \citep{awais2025}, and AgMMU benchmarks multimodal agricultural understanding \citep{gauba2025}. Their capabilities do not make model-generated descriptions ground truth for cotton pixels. Our ROS-AI and nursery-management studies concern agricultural analysis and language interfaces \citep{sundaravadivel2026rosai,manjunatha2027nursery}; voice-controlled drone work concerns vehicle interaction \citep{kode2026drone}. The present study uses recorded images and evaluates neither autonomous flight nor swarms. No language model is needed for the core verification decision.
+
+\paragraph{Evidence under distribution shift.}
+Agricultural targets require corresponding reference measurements. AAAI studies investigate geospatial crop-yield prediction \citep{fan2022}, climate-robust forecasting \citep{hasan2026}, vision-guided yield estimation \citep{li2026}, and expert-referenced crop mapping \citep{soler2024}. The first Agri AI workshop includes phenology generalization in BloomBench \citep{vanbree2026} and label-efficient apple counting \citep{ramirez2026}. These provide evaluation precedents, not directly comparable scores. WILDS \citep{koh2021} and DivShift \citep{sierra2025} further motivate acquisition-aware testing. Spatially dependent observations require splits matched to the generalization claim \citep{roberts2017}.
+
+\paragraph{Selective prediction and refinement.}
+Selective classification trades coverage for predictive risk \citep{geifman2017}. Our formulation adds a refinement action whose benefit may be negative; we claim no inherited risk guarantee. Slicing-aided inference demonstrates the value of retaining detail for small-object detection \citep{akyon2022}, but it does not establish that higher resolution improves our area estimator. Our Beyond Green study uses annotation-free robustness metrics for ornamental counting \citep{manjunatha2026beyondgreen}. Here, consistency is only a candidate predictor: independent masks must establish whether it tracks error. Frozen DINOv2 features \citep{oquab2024} are a diagnostic baseline, not the methodological novelty.
+
+\section{Data and Completed Diagnostic Study}
+\subsection{Collection and Provenance}
+The local UAV collection has 1,549 image paths across six DJI directories. SHA256 deduplication yields 1,346 unique images: 680 pre-labelled and 666 post-labelled. All image headers report $5280\times3956$ pixels and capture dates of September 29, 2025. Two folders carry the pre label and four the post label. These are supplied directory labels, not independently adjudicated crop states. Same-day capture does not establish repeated observations of the same treated plots.
+
+Physical plot identities, frame overlap, and patch-to-original mappings for the expert labels reported in AgriQFS have not been recovered. Therefore, neither those published labels nor the folder labels can be substituted for reference cotton masks here. Hash deduplication removes exact file repeats; it does not remove spatial dependence between distinct photographs.
+
+\subsection{Probe Protocol}
+We evaluate four stratified random folds and eight paired folder holdouts, each withholding one pre-labelled and one post-labelled folder. The latter are acquisition diagnostics, not independent spatial folds. Frozen DINOv2-small class-token features use checkpoint revision \texttt{ed25f3a}; JPEG draft decoding and a $256\times256$ RGB resize precede the checkpoint processor. Four RGB features comprise excess-green variability, log red/blue ratio, mean blue, and positive-excess-green fraction.
+
+Each training split fits its own scaler and logistic regression ($C=1$, maximum 2,000 iterations), using scikit-learn \citep{pedregosa2011}. Separate depth-one trees use capture time alone or GPS alone. Acquisition metadata are never fused into the image predictor. We also test intensity multipliers 0.8 and 1.2, clipped to valid RGB values, and grayscale conversion. These are limited computational stress tests \citep{hendrycks2019}; grayscale is not a physical illumination model.
+
+After observing colour sensitivity, we train a DINOv2 probe on four views per training image, dividing $C$ by four to preserve total loss weight per parent image. Held-out images remain excluded from training. This augmentation is exploratory and post-hoc, not an independently confirmed improvement.
+
+\begin{table}[t]
+\centering
+\caption{Completed diagnostic results: mean balanced accuracy (\%) over eight paired folder holdouts. The target is a folder label, not cotton-area ground truth. Dashes denote inapplicable stress inputs.}
+\label{tab:diagnostic}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input / probe & Original & Grayscale\\
+\midrule
+RGB & 100.00 & 50.00\\
+DINOv2 & 100.00 & 63.22\\
+RGB + DINOv2 & 100.00 & 58.02\\
+DINOv2, view augmentation & 99.00 & 95.52\\
+Capture time only & 100.00 & --\\
+GPS only & 100.00 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Findings and Their Limits}
+All original-image probes and both acquisition-only controls attain 100\% balanced accuracy in both protocols. Consequently, the target can be predicted without examining cotton. This does not prove that an image model uses those same shortcuts; it shows why its accuracy alone is insufficient evidence of crop recognition. Under folder holdout, grayscale DINOv2 accuracy is 63.22\%, rising to 95.52\% with view augmentation, while original-image accuracy falls to 99.00\% (Table~\ref{tab:diagnostic}, Figure~\ref{fig:measured}). Dependent fold means do not provide independent replications.
+
+A separate 48-image pilot applies a fixed white-region mask to resized images. The mean candidate fraction changes from 0.01543 to 0.00981 or 0.02251 in pre-labelled images under the two intensity multipliers; corresponding post-labelled means change from 0.08758 to 0.05385 or 0.13084. These are measured sensitivities, not area errors: no manual reference mask is available. This pilot motivates testing diagnostic value rather than assuming that transformation agreement measures correctness.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/measured_robustness.pdf}
+\caption{Completed exploratory augmentation ablation. Mean balanced accuracy over eight paired folder holdouts is measured against folder labels. Augmentation improves this grayscale stress result with a small original-image loss; neither score validates cotton-area measurement.}
+\label{fig:measured}
+\end{figure}
+
+\section{Proposed Budgeted Verification Method}
+\subsection{Target and Processing Options}
+For a fixed image region $I$ with $N$ pixels, let $Y_p$ indicate independently annotated exposed cotton. The target is $y=N^{-1}\sum_pY_p$, the visible-cotton pixel fraction. It describes the photographed region only. A crop is not treated as a field-level inventory sample without a sampling design.
+
+For the initial crop study, the fast estimator $F_0$ operates on a $128\times128$ Lanczos-resized preview of the same $512\times512$ region. For native-grid mask comparisons, its binary output is restored by nearest-neighbour interpolation. Its initial baseline thresholds mean intensity $v$, saturation $s$, and excess green $g_e=2g-r-b$:
+\begin{equation}
+ M_0=\mathbf{1}[v>160,\ s<0.15,\ g_e<5,\ r>140,\ b>140],
+\end{equation}
+where RGB channels lie in $[0,255]$, $v=(r+g+b)/3$, and $s=(\max(r,g,b)-\min(r,g,b))/(\max(r,g,b)+10^{-6})$. The fast output $a_0$ is the mask's area fraction. No folder or stage argument is used.
+
+The first refinement baseline $F_1$ applies the same rule at native resolution, producing $a_1$. It isolates the value of resolution rather than introducing a stronger model by assumption. A trained pixel classifier can be added only with development labels and an explicit training protocol. The current full-image DINOv2 classifier does not produce cotton masks and cannot serve as an area-refinement model without further implementation. Both estimators must cover exactly the same spatial support; a full-image estimate and a centre-crop estimate are not interchangeable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
+\caption{Proposed verification pipeline. The controller selects an action using preview diagnostics only. Native-resolution processing is charged when selected. Independent cotton masks supervise development and evaluate held-out errors; they are unavailable at inference. Existing folder-label experiments motivate the design but do not validate this pipeline.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Predicting Error and Choosing an Action}
+Candidate preview diagnostics $q(I)$ include blur, clipped-pixel fraction, saturation statistics, threshold sensitivity, and disagreement under inexpensive intensity transformations. Their extraction cost is measured. Threshold sensitivity is a range over fixed settings, not a calibrated confidence interval. An ablation must establish whether frozen visual features justify their additional cost.
+
+On development data, define $e_k=|a_k-y|$ for processing option $k\in\{0,1\}$. Separate ridge regressors predict $\widehat e_0(q)$ and $\widehat e_1(q)$, clipped to $[0,1]$. Scaling, regularization, and feature selection are fitted within development groups. A simple routing rule is
+\begin{equation}
+\pi(q)=\operatorname*{arg\,min}_{a\in\{T,R,D\}}
+\begin{cases}
+\widehat e_0(q), & a=T,\\
+\widehat e_1(q)+\lambda c_1, & a=R,\\
+\mu, & a=D.
+\end{cases}
+\end{equation}
+Here $T$ accepts the fast estimate, $R$ returns the refined estimate, and $D$ defers the measurement to specialist inspection. The normalized incremental refinement cost $c_1$ is profiled on development images. Parameters $\lambda$ and $\mu$ determine computation and review tradeoffs and are frozen before testing. The review penalty is an operational preference, not a claim that human review has zero error.
+
+The value of refinement is $\Delta=e_0-e_1$, which can be negative. Unlike a rule that refines whenever confidence is low, the controller must distinguish a difficult but recoverable case from one that remains unreliable. All routing features must be available before refinement. If a later quality check is added, its processing and additional deferrals must be included in both the policy and its measured costs.
+
+An accepted record contains the source hash, region coordinates, measurement version, estimate, action, and processing time. A deferred record contains no accepted area estimate. A deterministic display can explain the action without generating crop advice. This design supports inspection of evidence; it does not establish agronomic usefulness until specialists evaluate it.
+
+\section{Evaluation Plan and Result Placeholders}
+\subsection{Independent Annotation and Splitting}
+The initial annotation set contains 48 prepared native-resolution $512\times512$ centre crops, with 12 proposed for independent double annotation. These are a feasibility set, not a power-justified final benchmark. No completed manual masks are currently available. Annotators should mark exposed cotton, record ambiguous boundaries, and adjudicate uncertainty before the binary-mask evaluator is used. White plastic, soil, and glare are negative examples; obscured cotton is outside the target.
+
+Every crop, transformed view, and duplicate of a parent image must remain in one split. Physical plot and flight groups should be recovered before claiming spatial generalization. Without them, parent-image grouping is a minimum leakage control and claims remain limited to the available collection. Model and routing choices require inner development splits; the final test set must remain untouched. Existing full-collection stress results cannot be reclassified as a fresh confirmatory test.
+
+\subsection{Comparisons, Costs, and Decision Criteria}
+Compare fast-only, refine-all, matched-budget random routing, a fixed diagnostic threshold, disagreement-only routing, and the learned controller. An oracle using test-mask errors may bound achievable action value, but must be labelled unattainable and charged the same action costs. Random and threshold policies receive the same refinement and review allowances. Report both risk--coverage curves and policies matched on coverage and resource use; dropping difficult images alone is not an improvement in measurement accuracy.
+
+Primary outcomes are absolute visible-fraction error in percentage points, automated coverage, out-of-tolerance frequency, refinement rate, and review workload. IoU and Dice assess the underlying masks. Also report harmful refinement ($e_1>e_0$) and the gain of selected refinements. Deferred cases are excluded from automated error but counted in workload. Risk is undefined, rather than zero, if no estimates are accepted.
+
+Time the complete image path, including decoding, resizing, diagnostics, controller inference, refinement, and record generation, on the same CPU configuration. Cached-feature experiments must be distinguished from end-to-end latency. Report median and tail latency, thread count, image dimensions, and warm/cold execution conditions. A controller that costs more than refine-all fails the efficiency hypothesis, regardless of its routing accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Pending independent cotton-mask evaluation. ``P'' means not measured, not zero. Coverage and cost must be matched when comparing routing policies.}
+\label{tab:pending}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & MAE (pp) & Auto (\%) & Time\\
+\midrule
+Fast only & P & P & P\\
+Refine all & P & P & P\\
+Random routing & P & P & P\\
+Fixed threshold & P & P & P\\
+Disagreement only & P & P & P\\
+Error controller & P & P & P\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pending_risk_coverage.pdf}
+\caption{Reserved risk--coverage panel. No measurements or curves are plotted. Independent masks and frozen controller predictions are required before this figure can report results.}
+\label{fig:pending}
+\end{figure}
+
+An initial discussion value is an absolute tolerance $\tau=0.005$, or 0.5 percentage points of visible area. It is not an agronomic standard: at 1\% true area it permits 50\% relative error. A specialist must justify the tolerance before final testing. Any feasibility targets for accuracy, coverage, or time must be fixed at that stage. They are not workshop acceptance criteria. Where independent groups exist, report equal-group means and group-bootstrap intervals; do not treat crops or overlapping outer folds as independent field replications.
+
+\subsection{Risk, Workload, and Falsifiable Tests}
+For $n$ test regions, let $A_i$ indicate an automated output and let $\widetilde a_i$ be the selected fast or refined estimate. Report
+\begin{equation}
+ \mathrm{coverage}=\frac{\sum_i A_i}{n},\qquad
+ \mathrm{MAE}_{\mathrm{auto}}=
+ \frac{100\sum_i A_i|\widetilde a_i-y_i|}{\sum_i A_i}.
+\end{equation}
+The factor 100 converts area fractions to percentage points. The out-of-tolerance rate replaces absolute error in the numerator by $\mathbf{1}[|\widetilde a_i-y_i|>\tau]$ and omits that factor. Record both average image latency and total specialist referrals; their different units should not be hidden inside a single reported score. The policy's cost penalties select operating points, whereas these measured outcomes determine whether the selected points are useful.
+
+The first hypothesis is that preview diagnostics predict held-out area errors better than a constant development-set error predictor. Evaluate error-prediction MAE and ranking of true failures, including class-conditional summaries for low and high cotton fractions. A correlation with folder stage is insufficient. The second hypothesis is that predicting action-specific errors improves the measurement--resource tradeoff over disagreement alone and fixed thresholds. Compare policies at predeclared coverage and budget points; report operating points that cannot meet both constraints rather than silently relaxing a budget.
+
+Ablations should remove transformation disagreement, threshold sensitivity, and generic quality features in turn. An additional comparison replaces the learned action-specific errors with a single unreliability score. This isolates whether predicting the value of refinement adds anything beyond identifying hard images. Results must include cases where refinement worsens an estimate, where all views agree on an incorrect background region, and where the fast estimate was already adequate. If matched simple policies perform as well, the evidence supports the simpler policy and the controller contribution must be narrowed. With only a small feasibility annotation set, these comparisons are exploratory and should guide a larger independently grouped evaluation rather than support a broad superiority claim.
+
+\subsection{Specialist Triage Study}
+The proposed pilot recruits two relevant specialists for 24 held-out parent-image cases each. A counterbalanced allocation exposes each specialist to each case once, with half of the cases using the basic measurement display and half adding diagnostics and the proposed action. Display conditions are swapped between specialists, with randomized order. Both conditions provide the same image access and reprocessing tools. Reference-mask annotators must not evaluate the same cases as study participants.
+
+For a stated measurement tolerance, the offline reference action is accept if $e_0\leq\tau$, refine if $e_0>\tau$ and $e_1\leq\tau$, and review otherwise. This is a measurement-triage reference, not a universal agronomic decision. Evaluate correct triage, false acceptance of inaccurate measurements, unnecessary review, task time, tool use, and perceived usefulness. Inspect disagreements and overreliance on incorrect suggestions. Forty-eight decisions from two people and 24 cases are not 48 independent images or evidence of population-wide utility. No participant responses, time savings, or usefulness scores have been collected.
+
+\section{Limitations and Conclusion}
+The present evidence establishes acquisition-label predictability and sensitivity to selected image transformations. It does not establish cotton-area accuracy, improved resource allocation, or field deployment. Independent labels, physical grouping, a frozen test protocol, and specialist evaluation remain necessary. Centre crops may miss difficult field regions; fixed RGB masks can confuse cotton with bright background. Higher resolution may increase error rather than reduce it. Small error regressors may fail under an unseen acquisition, and a simple threshold may outperform the controller.
+
+The proposed study is valuable only if diagnostics predict independently measured failures and the resulting actions improve an explicit error--cost--workload tradeoff. A negative result would identify when refinement or robustness scores do not support operational decisions. This formulation gives the existing cotton imagery a testable endpoint: determine which visible-area measurements can be retained, which benefit from additional processing, and which require human inspection. Yield estimation, harvest timing, and autonomous intervention remain separate research problems.
+
+\bibliography{references}
+\end{document}

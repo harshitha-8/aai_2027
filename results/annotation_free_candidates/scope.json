@@ -1,0 +1,18 @@
+{
+  "input_manifest_sha256": "6e3dfd06fbdeadeda5500103fa1865f64d748fc9341c84b4e642ecae05c23423",
+  "images": 48,
+  "rows": 432,
+  "manual_ground_truth_used": false,
+  "cotton_accuracy_measured": false,
+  "stage_used_as_algorithm_input": false,
+  "stage_multiplier": null,
+  "target": "unvalidated bright-region components and distance-transform peaks on fixed image crops",
+  "pixel_parameters": "exploratory, not agronomically calibrated",
+  "limitations": [
+    "Connected bright regions can merge bolls or include soil/glare.",
+    "Multiple peaks can split one boll. Occluded bolls are unobservable.",
+    "Agreement or sensitivity ranges are not confidence intervals.",
+    "Crop counts cannot be summed across overlapping source frames to estimate a field total.",
+    "Changing pixel resolution changes the meaning of fixed pixel parameters."
+  ]
+}

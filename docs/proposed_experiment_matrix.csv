@@ -1,0 +1,8 @@
+arm,mechanism,fitting,evaluation,role
+fast_only,fixed low-resolution RGB mask,none,all crops,no controller
+refine_all,native-resolution RGB mask,none,all crops,always-refine reference
+random_matched,random action allocation,development-fixed compute/review budgets,same held-out crops,tests value of intelligent selection
+fixed_threshold,blur/clipping/threshold sensitivity,development data only,same held-out crops,simple router
+disagreement_only,low-cost transformation disagreement,development data only,same held-out crops,isolates agreement signal
+error_aware,preview diagnostics to predicted fast/refined error,development data only,same held-out crops,candidate; not yet run
+oracle,true held-out action errors,unattainable analysis only,same held-out crops,same costs/budgets; not deployable

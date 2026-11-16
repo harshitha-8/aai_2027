@@ -1,0 +1,97 @@
+protocol,fold,method,variant,balanced_accuracy,original_disagreement
+random4,0,dino_original_training,original,1.0,0.0
+random4,0,dino_original_training,exposure08,1.0,0.0
+random4,0,dino_original_training,exposure12,1.0,0.0
+random4,0,dino_original_training,grayscale,0.6029411764705882,0.40059347181008903
+random4,0,dino_view_augmented_training,original,1.0,0.0
+random4,0,dino_view_augmented_training,exposure08,1.0,0.0
+random4,0,dino_view_augmented_training,exposure12,1.0,0.0
+random4,0,dino_view_augmented_training,grayscale,1.0,0.0
+random4,1,dino_original_training,original,1.0,0.0
+random4,1,dino_original_training,exposure08,1.0,0.0
+random4,1,dino_original_training,exposure12,1.0,0.0
+random4,1,dino_original_training,grayscale,0.6058823529411764,0.39762611275964393
+random4,1,dino_view_augmented_training,original,1.0,0.0
+random4,1,dino_view_augmented_training,exposure08,1.0,0.0
+random4,1,dino_view_augmented_training,exposure12,1.0,0.0
+random4,1,dino_view_augmented_training,grayscale,1.0,0.0
+random4,2,dino_original_training,original,1.0,0.0
+random4,2,dino_original_training,exposure08,1.0,0.0
+random4,2,dino_original_training,exposure12,1.0,0.0
+random4,2,dino_original_training,grayscale,0.6029411764705882,0.4017857142857143
+random4,2,dino_view_augmented_training,original,1.0,0.0
+random4,2,dino_view_augmented_training,exposure08,1.0,0.0
+random4,2,dino_view_augmented_training,exposure12,1.0,0.0
+random4,2,dino_view_augmented_training,grayscale,1.0,0.0
+random4,3,dino_original_training,original,1.0,0.0
+random4,3,dino_original_training,exposure08,1.0,0.0
+random4,3,dino_original_training,exposure12,1.0,0.0
+random4,3,dino_original_training,grayscale,0.6235294117647059,0.38095238095238093
+random4,3,dino_view_augmented_training,original,1.0,0.0
+random4,3,dino_view_augmented_training,exposure08,1.0,0.0
+random4,3,dino_view_augmented_training,exposure12,1.0,0.0
+random4,3,dino_view_augmented_training,grayscale,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,grayscale,0.7724282816574906,0.27255985267034993
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,original,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,exposure08,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,exposure12,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,grayscale,0.9605911330049262,0.029465930018416207
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_original_training,original,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_original_training,grayscale,0.7676470588235293,0.36155606407322655
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,original,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,exposure08,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,exposure12,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,grayscale,0.9720588235294118,0.029748283752860413
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_original_training,grayscale,0.6838235294117647,0.3161764705882353
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,original,0.9794117647058824,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,exposure08,0.9808823529411765,0.0014705882352941176
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,exposure12,0.9794117647058824,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,grayscale,0.9411764705882353,0.03823529411764706
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_original_training,grayscale,0.8058823529411765,0.36065573770491804
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,original,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,exposure08,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,exposure12,0.9911764705882353,0.0
+leave_folder_pair,Part_one_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,grayscale,0.9735294117647059,0.03278688524590164
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_original_training,grayscale,0.4776876267748479,0.6279926335174953
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,original,0.958128078817734,0.0
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,exposure08,0.9556650246305418,0.001841620626151013
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,exposure12,0.9605911330049262,0.001841620626151013
+leave_folder_pair,part 2_pre_def_rgb | 205_Post_Def_rgb,dino_view_augmented_training,grayscale,0.9085699797160243,0.0570902394106814
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_original_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_original_training,grayscale,0.5470588235294118,0.7048054919908466
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | Post_def_rgb_part1,dino_view_augmented_training,grayscale,0.9632352941176471,0.057208237986270026
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_original_training,grayscale,0.5,0.5
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part3_post_def_rgb,dino_view_augmented_training,grayscale,0.9632352941176471,0.03676470588235294
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_original_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_original_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_original_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_original_training,grayscale,0.5029411764705882,0.9234972677595629
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,original,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,exposure08,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,exposure12,1.0,0.0
+leave_folder_pair,part 2_pre_def_rgb | part4_post_def_rgb,dino_view_augmented_training,grayscale,0.9588235294117646,0.07650273224043716

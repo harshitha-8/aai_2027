@@ -1,0 +1,24 @@
+{
+  "raw_paths_hashed": 1549,
+  "unique_sha256": 1346,
+  "repeated_paths": 203,
+  "stages_unique": {
+    "post": 666,
+    "pre": 680
+  },
+  "dates": {
+    "2025:09:29": 1549
+  },
+  "dimensions": "{(5280, 3956): 1549}",
+  "pilot_images": 48,
+  "sample_rule": "eight evenly spaced unique SHA256 images per folder; full-frame RGB resized to <=1024px long edge; center 512px crops supplied for human annotation only",
+  "mask_accuracy_evaluated": false,
+  "limitations": [
+    "Folder stage labels are not independently verified.",
+    "No paired plot IDs; same-day capture does not establish longitudinal before-after treatment.",
+    "Threshold comparison omits morphology; not a reproduction of legacy component counts.",
+    "Exposure perturbation is software sensitivity, not a calibrated field-illumination model.",
+    "Human crops are different spatial support from full-frame pilot measurements."
+  ],
+  "errors": []
+}

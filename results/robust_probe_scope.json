@@ -1,0 +1,9 @@
+{
+  "status": "exploratory post-hoc ablation motivated by observed colour sensitivity",
+  "not_confirmatory": true,
+  "target": "folder labels",
+  "views": "original, intensity x0.8, intensity x1.2, grayscale; altered after PIL JPEG draft/resize",
+  "training": "frozen DINO features; all scaling and logistic fitting only on outer-training images and their views; C=1/number_of_training_views to hold total loss weight per original image fixed",
+  "split_limit": "same site/day; folder splits do not ensure spatial independence",
+  "gate_limit": "agreement is a diagnostic; not calibrated uncertainty, conformal prediction, or an agronomic safety guarantee"
+}
