@@ -18,9 +18,9 @@
 \node[head] at (.3,7.22) {01 \quad IMAGE-BASED MEASUREMENT TRIAGE};
 \node at (.8,5.85) {\includegraphics[width=1.1cm]{../manuscript/figures/assets/uav_pre_input.png}};
 \node at (2.05,5.85) {\includegraphics[width=1.1cm]{../manuscript/figures/assets/uav_post_input.png}};
-\node[font=\sffamily\scriptsize,align=center] at (.8,4.98) {Pre label};
-\node[font=\sffamily\scriptsize,align=center] at (2.05,4.98) {Post label};
-\node[font=\sffamily\scriptsize,align=center] at (1.4,4.38) {Unpaired UAV tiles\\$512\times512$ each};
+\node[font=\sffamily\scriptsize,align=center] at (.8,4.98) {Pre-defol.};
+\node[font=\sffamily\scriptsize,align=center] at (2.05,4.98) {Post-defol.};
+\node[font=\sffamily\scriptsize,align=center] at (1.4,4.38) {Folder-labelled UAV tiles\\$512\times512$ each};
 \draw[flow] (2.65,5.85)--(2.73,5.85);
 \node at (3.5,5.85) {\includegraphics[width=1.5cm]{../manuscript/figures/assets/uav_post_preview.png}};
 \node[align=center,font=\sffamily\scriptsize] at (3.5,4.55) {Lanczos preview\\$128\times128$};
@@ -55,6 +55,6 @@
 \draw[flow,draw=teal] (14.1,5.05)--(14.1,3.47)--(2.5,3.47)--(2.5,3.3);
 \draw[flow,draw=amber] (15,5.05)--(15,3.4)--(9.1,3.4)--(9.1,3.3);
 \draw[flow] (15.9,5.05)--(15.9,3.3);
-\node[font=\sffamily\scriptsize,align=center] at (9,.53) {\textbf{EVIDENCE SCOPE:} learned stages evaluated on separate public whole-boll data; local UAV tiles illustrate transfer only.\\No local reference masks or specialist outcomes. Post-labelled example supplies the displayed preview and masks.};
+\node[font=\sffamily\scriptsize,align=center] at (9,.53) {\textbf{EVIDENCE SCOPE:} learned stages evaluated on separate public whole-boll data; local UAV tiles illustrate transfer only.\\No local reference masks or specialist outcomes. Post-defoliation-folder example supplies the displayed preview and masks.};
 \end{tikzpicture}
 \end{document}

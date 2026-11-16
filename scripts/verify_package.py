@@ -57,6 +57,12 @@ assert not set(old.group_id)&set(manifest.group_id)
 curve=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')
 assert len(curve)==16 and curve.refine_rate.le(.25).all()
 
+# Check own-dataset diagnostic figures retain the correct units and lack invented references.
+local=json.loads((ROOT/'results/reviewer_revision/local_uav_figure_provenance.json').read_text())
+assert len(local['examples'])==6 and local['candidate_counts']=={'Post-defoliation':32,'Pre-defoliation':16}
+assert local['no_independent_masks'] is True
+assert local['model_sha256']==hashlib.sha256((ROOT/'results/public_routing_v1/public_models.joblib').read_bytes()).hexdigest()
+
 # Frozen-model provenance for the post-hoc analyses.
 analysis=json.loads((ROOT/'results/reviewer_revision/analysis.json').read_text())
 assert analysis['model_sha256']==hashlib.sha256((ROOT/'results/public_routing_v1/public_models.joblib').read_bytes()).hexdigest()

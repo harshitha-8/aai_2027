@@ -19,7 +19,7 @@
   "prepared_crops_in_manifest": 48,
   "crop_images_available_locally": 0,
   "completed_local_lint_masks": 0,
-  "visual_inspection": "All six current page renders inspected. Own UAV examples in Figures 1 and 3; no clipping/overlap/empty results.",
+  "visual_inspection": "All six page renders and optional full case gallery inspected; no clipping or overlapping elements.",
   "research_status": "Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.",
-  "pdf_sha256": "0ea6fe10deabe60375ffbc8863b91125c9c9f6e27b943caf067efd8ff52bc457"
+  "pdf_sha256": "412fbe00237c00aaa487df2be76c9981b2a3b5dae4a4a575ef9f54491bfcbbb3"
 }

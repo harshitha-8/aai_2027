@@ -1,3 +1,7 @@
+# Current six-case diagnostic gallery
+
+Figure 3 now shows three diagnostic cases per supplied defoliation stage: lowest intensity disagreement, largest RF predicted-area reduction, and highest preview clipping. Stage names were checked against original folder names. The optional larger gallery shows RGB / membership / Fast / RF for all six selected cases. No refinement-harm or local-error claim is made without reference masks. See latest REPRODUCIBILITY.md section for exact rules and candidate counts. Earlier figure designs below are historical.
+
 # Own UAV images: current active figures
 
 Figures 1 and 3 now use own local pre/post-labelled UAV crop derivatives. The architecture is original TikZ without a PlotNeuralNet package. Figure 3 shows predictions and mask set differences, not ground-truth errors. All public quantitative results remain unchanged and separately cited. See current provenance JSON files and the latest sections of REVIEW_RESPONSE.md / REPRODUCIBILITY.md. Historical designs below are retained for context.

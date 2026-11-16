@@ -11,7 +11,7 @@ Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation au
 - Table 1: completed 1,346-image acquisition-folder diagnostics; metadata-only controls also score 100%. Em dashes are inapplicable image-corruption inputs for metadata controls, not missing measurements.
 - Table 2: eight measured policies (two review-triggered post-hoc controls) on a held-out public polygon-labelled whole-boll test set.
 - Figure 2: development refinement benefits and actual test risk–coverage points at 25%, 50%, 75% and 100% coverage, with parent-bootstrap intervals for the error router.
-- Figure 3: actual own-dataset pre/post UAV crops with predicted masks and prediction differences; no reference masks or local accuracy claim.
+- Figure 3: six own-dataset pre/post-defoliation folder cases selected by lowest disagreement, largest RF area reduction, and highest clipping; no reference masks or local accuracy claim. Larger RGB/Fast/RF gallery under manuscript/figures/local_uav_case_gallery.*.
 - Trained random-forest pixel refiner and two development-fitted error regressors, saved in `results/public_routing_v1/public_models.joblib` (about 3.2 MB).
 - Complete source, data acquisition scripts, splits, manifests, hashes, measurements, timings, numerical curves and software checks.
 
@@ -65,6 +65,7 @@ Build the paper with PDFLaTeX/BibTeX and the packages required by the author kit
 ```sh
 python scripts/update_routing_table.py
 python scripts/make_review_figures.py
+python experiments/local_uav_case_analysis.py
 python scripts/make_local_uav_figure.py
 python scripts/prepare_architecture_assets.py
 sh scripts/build_architecture.sh

@@ -2,15 +2,19 @@
   "status": "passed",
   "pages": 6,
   "references": 29,
-  "zip_bytes": 1082668,
-  "zip_sha256": "bbc1f19b0b5322b3b509619998c3650f885f20bc35c18690c072d60e691741a4",
+  "zip_bytes": 2276465,
+  "zip_sha256": "bc41c21e1cab89e52104166e2a28dc9eed43a64955be665ab6a9798b9dd60809",
   "fresh_archive_pdf_text_matches_repository_pdf": true,
   "official_style_files_match_supplied_kit": true,
   "all_fonts_embedded": true,
   "letter_pages": true,
-  "annotation_objects": 0,
   "latex_undefined_or_overflow_warnings": [],
-  "independent_original_TikZ_architecture_compiles": true,
-  "visual_review": "All six current page renders inspected. Own UAV examples in Figures 1 and 3; no clipping/overlap/empty results.",
-  "scientific_scope": "Local masks are actual frozen-estimator transfer predictions, without independent local references; public benchmark numbers unchanged."
+  "visual_review": "All six page renders and optional full case gallery inspected; no clipping or overlapping elements.",
+  "local_case_pool": {
+    "Pre-defoliation": 16,
+    "Post-defoliation": 32
+  },
+  "local_selected_cases": 6,
+  "local_independent_reference_masks": 0,
+  "public_quantitative_results_unchanged": true
 }

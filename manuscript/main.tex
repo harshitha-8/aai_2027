@@ -49,7 +49,7 @@ Selective classification trades coverage for predictive risk \citep{geifman2017}
 
 \section{Data and Completed Diagnostic Study}
 \subsection{Collection and Provenance}
-The local UAV collection has 1,549 paths and 1,346 SHA256-unique images: 680 pre-labelled and 666 post-labelled. Unique counts are 340 in each pre folder and 203, 97, 340, and 26 in the four post folders. Lexicographically sorted paths assign each hash to its first folder; all 203 repeated hashes share the post label. Headers report $5280\times3956$ pixels and September 29, 2025 capture dates. Labels describe directories, not adjudicated crop states. Physical plot identities, overlap, and mappings to previously reported AgriQFS annotations remain unavailable. Exact deduplication cannot remove overlapping views.
+The local UAV collection has 1,549 paths and 1,346 SHA256-unique images: 680 from pre-defoliation and 666 from post-defoliation folders. Unique counts are 340 in each pre folder and 203, 97, 340, and 26 in the four post folders. Lexicographically sorted paths assign each hash to its first folder; all 203 repeated hashes share the post label. Headers report $5280\times3956$ pixels and September 29, 2025 capture dates. These supplied defoliation labels describe directories, not independently adjudicated crop states. Physical plot identities, overlap, and mappings to previously reported AgriQFS annotations remain unavailable. Exact deduplication cannot remove overlapping views.
 
 \subsection{Probe Protocol and Findings}
 Each of eight splits withholds one of two pre folders and one of four post folders. Table~\ref{tab:diagnostic} reports the unweighted mean of split-level balanced accuracies, not pooled predictions. The accompanying reproducibility note lists all eight pairs. Four RGB features are excess-green standard deviation, log-transformed mean red/blue ratio, mean blue, and positive-excess-green fraction. DINOv2-small class-token features use frozen checkpoint revision \texttt{ed25f3a}, after JPEG draft decoding and a $256\times256$ RGB resize.
@@ -91,7 +91,7 @@ The public refiner $F_1$ is a random-forest pixel classifier \citep{breiman2001}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Measurement-triage architecture illustrated with our unpaired pre/post-labelled UAV tiles. The post-labelled tile supplies the displayed preview and predicted masks. Diagnostics drive error prediction and batch allocation; native RF runs only if selected. Learned stages are evaluated on the separate public benchmark, not validated on these local tiles. No reference masks enter inference.}
+\caption{Measurement-triage architecture illustrated with our unpaired UAV tiles from pre/post-defoliation folders. The post-defoliation-folder tile supplies the displayed preview and predicted masks. Diagnostics drive error prediction and batch allocation; native RF runs only if selected. Learned stages are evaluated on the separate public benchmark, not validated on these local tiles. No reference masks enter inference.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -158,12 +158,12 @@ At 75\% coverage, error routing attains 3.74 pp MAE versus 4.51 for fixed-seed r
 
 The post-hoc fast-error-priority control gives 4.99 pp. Its paired difference from joint routing is 1.25 pp, interval $[0.43,2.01]$; this exploratory comparison changes allocation as well as error inputs. Constant-R holds the solver fixed and gives 4.11 pp while refining only one image (2.5\%), taking 8.53 ms/input. The joint router's 3.74 pp therefore costs substantially more computation. This control limits the evidence for the practical value of case-specific refinement-error prediction; matching caps does not match realized runtime or refined sets.
 
-At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lower area error also need not improve localization: refine-all reduces MAE from 7.70 to 6.47 pp but mean IoU falls from 0.270 to 0.178. Accepted-case IoU is 0.228 for the router versus 0.256 for disagreement. Figure~\ref{fig:failures} applies the frozen estimators to two local UAV tiles as a qualitative transfer illustration. Their different masks do not establish which estimate is correct. Public development failure examples and their selection rules remain in the repository.
+At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lower area error also need not improve localization: refine-all reduces MAE from 7.70 to 6.47 pp but mean IoU falls from 0.270 to 0.178. Accepted-case IoU is 0.228 for the router versus 0.256 for disagreement. Figure~\ref{fig:failures} selects local cases from 16 pre-defoliation and 32 post-defoliation folder-labelled crops. Within each stage, it shows lowest intensity disagreement $I$, largest fast-minus-RF predicted area, and highest preview clipping, excluding reused cases. These exploratory extrema do not establish correctness or refinement harm. The larger RGB/Fast/RF gallery and exact selection rules are supplied with the code.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/local_uav_predictions.pdf}
-\caption{Our unpaired $512\times512$ UAV tiles: RGB, fast candidate masks, public-trained RF transfer predictions, and mask differences. Percentages denote predicted foreground, not errors or counts. Colours indicate prediction membership, not correctness. Neither local lint accuracy nor a treatment effect is established; no independent reference masks are available.}
+\caption{Own unpaired UAV cases; stage names are supplied folder labels. Each pair shows RGB and mask membership (F: fast; RF: refiner). $I$ is intensity disagreement; Drop is predicted area reduction; Clip is preview clipping. Percentages are predicted areas or clipped-pixel fractions, not errors. No reference masks or proven refinement harm are available.}
 \label{fig:failures}
 \end{figure*}
 
