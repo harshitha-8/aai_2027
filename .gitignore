@@ -18,3 +18,4 @@ output/full_benchmark/acquisition_probe_inputs.csv
 *.pth
 *.safetensors
 *.zip
+!releases/AgriAI2027_Overleaf_Source.zip

@@ -76,3 +76,9 @@ The workshop states six pages total, including references; single-blind review; 
 This repository preserves the current research progress and draft, not an external conference submission. The raw dataset, prepared image crops, exact GPS table, and large mixed-data ZIP are excluded from Git. Reconstruct the local crop paths from the annotation manifest and `/Volumes/T9/ICML`, or use the private local full package. Cached image features and non-GPS evaluation outputs are included. Local full package: `/Volumes/T9/AgriAI2027_Trust_Refine_Defer_Full_Package.zip`.
 
 See `docs/COUNTING_FEASIBILITY.md` for the current Quantum Harvest audit and annotation-free counting assessment.
+
+## Overleaf import
+
+Use [`releases/AgriAI2027_Overleaf_Source.zip`](releases/AgriAI2027_Overleaf_Source.zip), rather than the full research archive. It contains only the manuscript dependencies, with `main.tex` at the root. Select **pdfLaTeX** if asked. Dataset files, cached features and QA renders are excluded. Regenerate it with `python scripts/make_overleaf_zip.py`.
+
+Working-title alternatives are in [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md). The manuscript title has not been changed automatically.
