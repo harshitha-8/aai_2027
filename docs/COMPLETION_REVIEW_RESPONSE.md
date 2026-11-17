@@ -1,3 +1,5 @@
+> Latest presentation status: see PRESENTATION_REVIEW_RESPONSE.md (six pages, 16 references, native-resolution Figure 3, professor placeholders). This document records the preceding revision.
+
 # Final completion review — November 17, 2026
 
 The current manuscript has six pages, four figures, four tables, Algorithm 1 and 20 alphabetic references. This response supersedes earlier five-page/two-figure status notes. All added analyses are post-hoc; no forest/error-model refitting or new independent test data are claimed.

@@ -1,6 +1,6 @@
 {
   "pages": 6,
-  "references": 20,
+  "references": 16,
   "figures": 4,
   "tables": 4,
   "algorithms": 1,
@@ -13,10 +13,15 @@
   "CID_IdentityH_Type3_fonts": false,
   "URI_annotations_or_bookmarks": false,
   "table_captions": "below tables",
-  "zip_bytes": 2444170,
-  "zip_sha256": "e59caaf431f563347eb50b769d308eee547b3d088f687ac6fdcb0eaadc01884d",
-  "pdf_sha256": "1f62af1dee06d170cc8beeb9d275bc05569aa1e8d276aa2c122ac3f0dbf09fa3",
+  "zip_bytes": 4001589,
+  "zip_sha256": "ecf187370c2f579ee3d55215284b92cc3cb387336ee2e208109cdd4b16c9d403",
+  "pdf_sha256": "a34b867fcaf16969f2307867d72ab351b5516c70ebfbfdf8143b0cf648a5ba31",
   "reviewer_bundle_cached_replay": "passed",
   "repository_visibility_changed": false,
-  "unresolved_author_action": "Share reviewer reproduction bundle with submission or provide approved accessible code delivery; no conference upload performed."
+  "professor_placeholders_requested_by_author": [
+    "ProfessorName",
+    "ProfessorAffiliation",
+    "ProfessorEmail"
+  ],
+  "unresolved_author_action": "Complete professor fields before upload; reviewer ZIP requires a permitted delivery route."
 }

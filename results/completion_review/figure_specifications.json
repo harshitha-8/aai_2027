@@ -4,7 +4,10 @@
   "text_outlined": true,
   "source": "frozen 40-image public test set",
   "scatter_width_inches": 3.3125,
+  "scatter_axes": "sqrt on both axes, identical 0\u201364% limits, square panels",
   "strip_width_inches": 7,
+  "native_tile_pixels": 500,
+  "minimum_embedded_tile_dpi": 1020.4081632653061,
   "no_ground_truth_in_router": true,
-  "strip_selection": "post-hoc reference-based examples; see qualitative_cases.json"
+  "strip_selection": "post-hoc; see qualitative_cases.json"
 }

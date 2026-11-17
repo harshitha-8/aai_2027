@@ -1,3 +1,5 @@
+> Latest presentation status: see PRESENTATION_REVIEW_RESPONSE.md (six pages, 16 references, native-resolution Figure 3, professor placeholders). This document records the preceding revision.
+
 > **Current final completion:** Six pages, four figures, four tables, Algorithm 1 and 20 references. See COMPLETION_REVIEW_RESPONSE.md. Added reference-backed scatter/cases, prior/calibration curves, deferral composition and reviewer reproduction bundle; earlier five-page/two-figure descriptions below are historical.
 
 # Response to the latest scientific and format review

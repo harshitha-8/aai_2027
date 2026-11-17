@@ -1,0 +1,8 @@
+Routing 75% MAE (pp): 3.741914440104167
+Median prior same cases (pp): 3.5249600000000005
+Calibrated Fast full MAE (pp): 5.519896930945447
+Accepted/deferred mean reference (%): 6.129973333333334 17.089760000000002
+Area calibration intercept/slope: 0.05404187540309118 0.10873864571716978
+OOF fold-mean fast-error MAE: 7.696389993383897
+Development mean foreground (%): 6.352621428571428
+Test constant-error-prediction MAE (pp): 6.35172997907366

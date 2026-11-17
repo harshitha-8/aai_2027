@@ -29,7 +29,7 @@ else:
 with (ROOT/'output/raw_pilot/annotation_manifest_TO_LABEL.csv').open() as f:annot=list(csv.DictReader(f))
 assert 1<=len(pages)<=6,len(pages)
 assert keys==cited,(keys-cited,cited-keys)
-assert rendered==len(keys)==20
+assert rendered==len(keys)==16
 assert not problems,problems
 assert all(v['matches_user_author_kit'] for k,v in style.items() if isinstance(v,dict))
 assert len(annot)==48 and all(not r['mask'] for r in annot)
@@ -112,6 +112,16 @@ assert '[-0.29,1.56]' in tex
 for policy,key in [('median_prior','development_median'),('calibrated_fast','calibrated_fast_OLS')]:
  value=dense[(dense.policy==policy)&(dense.accepted==30)].mae_pp.iloc[0]
  assert abs(value-area.loc[key,'fixed_router_75_MAE_pp'])<1e-10
+
+# Latest presentation checks retain frozen evidence and explicit author-requested placeholders.
+assert 'Area Priors and Deferral in Cotton-Boll Verification' in tex
+assert all(x not in tex for x in ['supplementary logs','reviewer reproduction bundle','More decisively','The task is measurement verification.'])
+assert all(('\\newcommand{\\'+name+'}') in tex for name in ['ProfessorName','ProfessorAffiliation','ProfessorEmail'])
+figure_spec=json.loads((ROOT/'results/dense_test_routing/figure_specification.json').read_text())
+assert figure_spec['manual_label_collisions']==[] and figure_spec['height_inches']==2.3
+case_spec=json.loads((ROOT/'results/completion_review/qualitative_cases.json').read_text())
+assert case_spec['changed_case']['new']=='images/boll_037_007.jpg'
+assert all(x['native_pixels']==[500,500] and x['effective_dpi']>=300 for x in case_spec['native_raster_audit'])
 
 result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','development_ablation':'5 source-parent-grouped folds; six predictor/target combinations verified','random_sensitivity_seeds':len(random),'pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')

@@ -17,18 +17,18 @@
     },
     {
       "role": "RF helps",
-      "image": "images/boll_025_009.jpg",
-      "group_id": "parent_025",
+      "image": "images/boll_037_007.jpg",
+      "group_id": "parent_037",
       "policy": "error_router",
       "action": "R",
-      "a0": 0.3740234375,
-      "a1": 0.00408,
-      "reference": 0.04232,
-      "predicted_e0": 0.3990671540705214,
+      "a0": 0.20184326171875,
+      "a1": 0.000168,
+      "reference": 0.010992,
+      "predicted_e0": 0.2283238196134618,
       "predicted_e1": 0.0,
-      "e0_pp": 33.17034375,
-      "e1_pp": 3.8240000000000003,
-      "gain_pp": 29.34634375
+      "e0_pp": 19.085126171875,
+      "e1_pp": 1.0824,
+      "gain_pp": 18.002726171875
     },
     {
       "role": "RF harms",
@@ -46,5 +46,45 @@
       "gain_pp": -1.1338816406249999
     }
   ],
-  "selection": "post-hoc: median-ranked fast error among A; greatest measured RF benefit/harm among R; reference labels used for selection; RF output on A is offline counterfactual"
+  "selection": "post-hoc: median-ranked Fast error among direct-accept cases; largest measured RF benefit among refined cases with under 5% near-black pixels (second-ranked overall); largest measured RF harm among refined cases retained because all harmed refined cases have release padding; RF for Accept is an offline counterfactual",
+  "changed_case": {
+    "old": "images/boll_025_009.jpg",
+    "new": "images/boll_037_007.jpg",
+    "new_reference_pct": 1.0992,
+    "new_fast_error_pp": 19.085126171875,
+    "new_rf_error_pp": 1.0824,
+    "reason": "next-ranked benefit case; near-black release padding decreases from about 37% to about 3%; no crop or denominator changes"
+  },
+  "native_raster_audit": [
+    {
+      "image": "images/boll_074_026.jpg",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "tile_width_inches": 0.49000000000000005,
+      "effective_dpi": 1020.408163265306,
+      "near_black_fraction": 0.0
+    },
+    {
+      "image": "images/boll_037_007.jpg",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "tile_width_inches": 0.49000000000000005,
+      "effective_dpi": 1020.408163265306,
+      "near_black_fraction": 0.0291
+    },
+    {
+      "image": "images/boll_072_029.jpg",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "tile_width_inches": 0.49000000000000005,
+      "effective_dpi": 1020.408163265306,
+      "near_black_fraction": 0.460152
+    }
+  ]
 }

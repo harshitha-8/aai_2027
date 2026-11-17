@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -26,21 +26,6 @@ Geifman, Y.; and El-Yaniv, R. 2017.
 \newblock Selective Classification for Deep Neural Networks.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~30.
 
-\bibitem[{Geirhos et~al.(2020)Geirhos, Jacobsen, Michaelis, Zemel, Brendel, Bethge, and Wichmann}]{geirhos2020}
-Geirhos, R.; Jacobsen, J.-H.; Michaelis, C.; Zemel, R.; Brendel, W.; Bethge, M.; and Wichmann, F.~A. 2020.
-\newblock Shortcut Learning in Deep Neural Networks.
-\newblock \emph{Nature Machine Intelligence}, 2: 665--673.
-
-\bibitem[{Hendrycks and Dietterich(2019)}]{hendrycks2019}
-Hendrycks, D.; and Dietterich, T. 2019.
-\newblock Benchmarking Neural Network Robustness to Common Corruptions and Perturbations.
-\newblock In \emph{International Conference on Learning Representations}.
-
-\bibitem[{Kapoor and Narayanan(2023)}]{kapoor2023}
-Kapoor, S.; and Narayanan, A. 2023.
-\newblock Leakage and the Reproducibility Crisis in Machine-Learning-Based Science.
-\newblock \emph{Patterns}, 4(9): 100804.
-
 \bibitem[{Laguarta~Soler, Friedel, and Wang(2024)}]{soler2024}
 Laguarta~Soler, J.; Friedel, T.; and Wang, S. 2024.
 \newblock Combining Deep Learning and Street View Imagery to Map Smallholder Crop Types.
@@ -65,11 +50,6 @@ Mozannar, H.; and Sontag, D. 2020.
 Oquab, M.; Darcet, T.; Moutakanni, T.; Vo, H.~V.; Szafraniec, M.; Khalidov, V.; Fernandez, P.; Haziza, D.; Massa, F.; El-Nouby, A.; Assran, M.; Ballas, N.; Galuba, W.; Howes, R.; Huang, P.-Y.; Li, S.-W.; Misra, I.; Rabbat, M.; Sharma, V.; Synnaeve, G.; Xu, H.; J{\'e}gou, H.; Mairal, J.; Labatut, P.; Joulin, A.; and Bojanowski, P. 2024.
 \newblock {DINOv2}: Learning Robust Visual Features without Supervision.
 \newblock \emph{Transactions on Machine Learning Research}.
-
-\bibitem[{Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay}]{pedregosa2011}
-Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V.; Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss, R.; Dubourg, V.; Vanderplas, J.; Passos, A.; Cournapeau, D.; Brucher, M.; Perrot, M.; and Duchesnay, {\'E}. 2011.
-\newblock Scikit-learn: Machine Learning in {Python}.
-\newblock \emph{Journal of Machine Learning Research}, 12: 2825--2830.
 
 \bibitem[{Ram{\'i}rez et~al.(2026)Ram{\'i}rez, Nicolis, Lobel, and Peralta}]{ramirez2026}
 Ram{\'i}rez, G.; Nicolis, O.; Lobel, H.; and Peralta, B. 2026.

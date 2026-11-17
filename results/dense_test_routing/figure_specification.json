@@ -1,9 +1,10 @@
 {
   "width_inches": 7,
-  "height_inches": 2.7,
+  "height_inches": 2.3,
   "minimum_text_pdf_pt": 9.2,
   "font": "Helvetica",
   "text_outlined": true,
-  "min_stroke_pt": 0.5,
-  "caption_scope": "Both panels frozen 40-image test set; bands pointwise, assignment variability differs from parent-bootstrap uncertainty; compute markers use five-block randomized-order timing medians/IQRs; oracle unattainable"
+  "min_stroke_pt": 0.75,
+  "manual_label_collisions": [],
+  "caption_scope": "Both panels fixed public test set; random central assignment range clipped at 12 pp; router conditional parent-bootstrap band; matched-selector priors; raw-pair oracle unattainable"
 }

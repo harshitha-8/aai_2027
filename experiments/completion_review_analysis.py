@@ -4,6 +4,7 @@ for k in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAX
 from pathlib import Path
 import json,time,joblib
 import pandas as pd,numpy as np
+from PIL import Image
 from run_public_routing import assign,load_image,preview
 R=Path(__file__).resolve().parents[1];B=R/'results/public_routing_v1';O=R/'results/completion_review';O.mkdir(exist_ok=True);t=pd.read_csv(B/'test_measurements.csv');d=pd.read_csv(B/'dev_measurements.csv');m=joblib.load(B/'public_models.joblib');f=m['features'];q=t[f].to_numpy();pred=tuple(np.clip(x.predict(q),0,1) for x in m['error_models']);coef=json.loads((R/'results/area_calibration_review/provenance.json').read_text())['calibrator'];est={'median_prior':np.full(40,d.reference.median()),'calibrated_fast':np.clip(coef['intercept']+coef['slope']*t.a0,0,1)};old=pd.read_csv(R/'results/dense_test_routing/dense_curves.csv');old=old[~old.policy.isin(est)];rows=[]
 for n in range(1,41):
@@ -30,5 +31,5 @@ for key in est:
  v=s[s.policy==key].iloc[0];row=next(r for r in rows if r['policy']==key and r['accepted']==30);points=pd.concat([points,pd.DataFrame([{'policy':key,'auto_coverage':.75,'refine_rate':0,'area_mae_pp':row['mae_pp'],'ms_per_input':v.median_ms}])],ignore_index=True)
 points.to_csv(R/'results/dense_test_routing/compute_operating_points.csv',index=False)
 p=pd.read_csv(B/'test_predictions.csv');p=p[p.policy=='error_router'].copy();p['e0_pp']=100*abs(p.a0-p.reference);p['e1_pp']=100*abs(p.a1-p.reference);p['gain_pp']=p.e0_pp-p.e1_pp
-accepted=p[p.action=='T'].sort_values(['e0_pp','image']);a=accepted.iloc[len(accepted)//2];ref=p[p.action=='R'];helped=ref.sort_values(['gain_pp','image'],ascending=[False,True]).iloc[0];harmed=ref.sort_values(['gain_pp','image']).iloc[0];assert helped.gain_pp>0 and harmed.gain_pp<0
-cases=[dict(role=role,**r.to_dict()) for role,r in [('Accept',a),('RF helps',helped),('RF harms',harmed)]];(O/'qualitative_cases.json').write_text(json.dumps({'cases':cases,'selection':'post-hoc: median-ranked fast error among A; greatest measured RF benefit/harm among R; reference labels used for selection; RF output on A is offline counterfactual'},indent=2)+'\n');print(s.to_string(index=False));print([(c['role'],c['image'],c['e0_pp'],c['e1_pp']) for c in cases])
+accepted=p[p.action=='T'].sort_values(['e0_pp','image']);a=accepted.iloc[len(accepted)//2];ref=p[p.action=='R'];ranked=ref.sort_values(['gain_pp','image'],ascending=[False,True]);helped=ranked[ranked.image.map(lambda n:(np.array(Image.open(D/n).convert('RGB')).max(2)<5).mean()<.05)].iloc[0];harmed=ref.sort_values(['gain_pp','image']).iloc[0];assert helped.gain_pp>0 and harmed.gain_pp<0
+cases=[dict(role=role,**r.to_dict()) for role,r in [('Accept',a),('RF helps',helped),('RF harms',harmed)]];(O/'qualitative_cases.json').write_text(json.dumps({'cases':cases,'selection':'post-hoc: median-ranked fast error among A; greatest measured RF benefit among R with under 5% near-black pixels; greatest harm among R; reference labels used for selection; RF output on A is offline counterfactual'},indent=2)+'\n');print(s.to_string(index=False));print([(c['role'],c['image'],c['e0_pp'],c['e1_pp']) for c in cases])
