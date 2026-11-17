@@ -12,8 +12,9 @@
   "public_refinement_analysis": {
     "text_outlined": true,
     "source_font": "Helvetica",
-    "minimum_final_label_pdf_pt": 9.2,
+    "minimum_final_label_pdf_pt": 8,
     "paper_inclusion_scale": 1,
+    "font_size_exception": "8 pt explicitly requested by author; author-kit guidance is 9 pt",
     "undersized_normal_glyphs": []
   },
   "reference_estimate_scatter": {
@@ -21,6 +22,7 @@
     "source_font": "Helvetica",
     "minimum_final_label_pdf_pt": 9.2,
     "paper_inclusion_scale": 1,
+    "font_size_exception": null,
     "undersized_normal_glyphs": []
   },
   "public_test_cases": {
@@ -28,6 +30,15 @@
     "source_font": "Helvetica",
     "minimum_final_label_pdf_pt": 9.2,
     "paper_inclusion_scale": 1,
+    "font_size_exception": null,
+    "undersized_normal_glyphs": []
+  },
+  "uav_acquisition_strip": {
+    "text_outlined": true,
+    "source_font": "Helvetica",
+    "minimum_final_label_pdf_pt": 9.2,
+    "paper_inclusion_scale": 1,
+    "font_size_exception": null,
     "undersized_normal_glyphs": []
   }
 }

@@ -101,7 +101,7 @@ for key,label in [('development_mean','Development mean'),('development_median',
  expected=f'{label} & {area.loc[key,"full_MAE_pp"]:.2f} & {area.loc[key,"fixed_router_75_MAE_pp"]:.2f}'
  assert expected in tex,expected
 coincidence=json.loads((ROOT/'results/area_calibration_review/provenance.json').read_text())['coincidence_audit'];assert coincidence['equal_before_rounding'] is False
-assert tex.count('\\begin{table}')==4 and tex.count('\\begin{figure*}')==3
+assert tex.count('\\begin{table}')==4 and tex.count('\\begin{figure*}')==3 and tex.count('\\begin{figure}')==2
 assert 'public_test_cases.pdf' in tex and 'reference_estimate_scatter.pdf' in tex
 assert '\\label{alg:allocation}' in tex and r'\sum_i\mathbf{1}' in tex
 
@@ -118,7 +118,7 @@ assert 'Area Priors and Deferral in Cotton-Boll Verification' in tex
 assert all(x not in tex for x in ['supplementary logs','reviewer reproduction bundle','More decisively','The task is measurement verification.'])
 assert all(('\\newcommand{\\'+name+'}') in tex for name in ['ProfessorName','ProfessorAffiliation','ProfessorEmail'])
 figure_spec=json.loads((ROOT/'results/dense_test_routing/figure_specification.json').read_text())
-assert figure_spec['manual_label_collisions']==[] and figure_spec['height_inches']==2.3
+assert figure_spec['manual_label_collisions']==[] and figure_spec['height_inches']==2.2
 case_spec=json.loads((ROOT/'results/completion_review/qualitative_cases.json').read_text())
 assert case_spec['changed_case']['new']=='images/boll_037_007.jpg'
 assert all(x['native_pixels']==[500,500] and x['effective_dpi']>=300 for x in case_spec['native_raster_audit'])

@@ -1,0 +1,99 @@
+{
+  "selection_rule": "Use both lexicographically ordered pre folders and the first two lexicographically ordered post folders. Within each folder enumerate all non-sidecar RGB image files, rank by full-resolution mean of the three RGB channel means (0\u2013255); break ties by relative filename; choose the lower median image at zero-based rank (n\u22121)//2. Display its native central 512\u00d7512 crop without resizing. No outcomes, masks, treatment claims or hand-picked image content enter selection.",
+  "folder_scope": "All actual image paths in each chosen folder; cross-folder duplicates are not removed from within-folder candidate sets.",
+  "width_inches": 3.3125,
+  "height_inches": 1.1,
+  "font": "Helvetica",
+  "minimum_text_pdf_pt": 9.2,
+  "text_outlined": true,
+  "examples": [
+    {
+      "folder": "Part_one_pre_def_rgb",
+      "folder_label": "Pre folder",
+      "relative_path": "Part_one_pre_def_rgb/DJI_20250929100719_0599_D.JPG",
+      "file_sha256": "fa45cf9abdff8ae22b9e4b9e5b2f6622f8419506beb9415fee39a9fc6ae5504b",
+      "candidate_count": 340,
+      "zero_based_median_rank": 169,
+      "mean_rgb_brightness_0_255": 89.33415308290182,
+      "crop_xyxy": [
+        2384,
+        1722,
+        2896,
+        2234
+      ],
+      "crop_pixels": [
+        512,
+        512
+      ],
+      "crop_sha256": "306cb22ebb5f3517d071bfacaea9cb2e96250583e6d3f99cac73899aac45be66",
+      "print_width_inches": 0.72875,
+      "effective_dpi": 702.5728987993139
+    },
+    {
+      "folder": "part 2_pre_def_rgb",
+      "folder_label": "Pre folder",
+      "relative_path": "part 2_pre_def_rgb/DJI_20250929095633_0276_D.JPG",
+      "file_sha256": "1eaffe9c46092372e210fb0f33729c8d51fd3307f618ed440e53f1e8fbacaede",
+      "candidate_count": 340,
+      "zero_based_median_rank": 169,
+      "mean_rgb_brightness_0_255": 91.19463088608533,
+      "crop_xyxy": [
+        2384,
+        1722,
+        2896,
+        2234
+      ],
+      "crop_pixels": [
+        512,
+        512
+      ],
+      "crop_sha256": "2c848467941b701f248da1daa111a24a88f64b60bb2d0fd100985bf52629d867",
+      "print_width_inches": 0.72875,
+      "effective_dpi": 702.5728987993139
+    },
+    {
+      "folder": "205_Post_Def_rgb",
+      "folder_label": "Post folder",
+      "relative_path": "205_Post_Def_rgb/DJI_20250929125059_0304_D.JPG",
+      "file_sha256": "7b37d6f663e73a8cd79c21461253ee89494d5fc93ebad7a1068263633f94c5f6",
+      "candidate_count": 203,
+      "zero_based_median_rank": 101,
+      "mean_rgb_brightness_0_255": 104.26486128026984,
+      "crop_xyxy": [
+        2384,
+        1722,
+        2896,
+        2234
+      ],
+      "crop_pixels": [
+        512,
+        512
+      ],
+      "crop_sha256": "aaafdfe930d4ca446bf2e188379a29afb23e9abdf330d22eba25d023ac3f4bb5",
+      "print_width_inches": 0.72875,
+      "effective_dpi": 702.5728987993139
+    },
+    {
+      "folder": "Post_def_rgb_part1",
+      "folder_label": "Post folder",
+      "relative_path": "Post_def_rgb_part1/DJI_20250929125051_0300_D.JPG",
+      "file_sha256": "d3fc78f52701d60f8b413e4e64cac67887c2b8b5caa5081ed8ba4d23001ab106",
+      "candidate_count": 300,
+      "zero_based_median_rank": 149,
+      "mean_rgb_brightness_0_255": 101.15701857107474,
+      "crop_xyxy": [
+        2384,
+        1722,
+        2896,
+        2234
+      ],
+      "crop_pixels": [
+        512,
+        512
+      ],
+      "crop_sha256": "d138a4b11d3dc0d65d162c47a3083edfd8b6e458396f99af55c9fd7e8d388677",
+      "print_width_inches": 0.72875,
+      "effective_dpi": 702.5728987993139
+    }
+  ]
+}

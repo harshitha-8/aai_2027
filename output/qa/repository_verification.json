@@ -23,5 +23,5 @@
   "research_status": "Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.",
   "development_ablation": "5 source-parent-grouped folds; six predictor/target combinations verified",
   "random_sensitivity_seeds": 1000,
-  "pdf_sha256": "a34b867fcaf16969f2307867d72ab351b5516c70ebfbfdf8143b0cf648a5ba31"
+  "pdf_sha256": "3e56212b20074efc4146f12dce784c189e84126a4475fe0a8b2b4cda99c172d8"
 }

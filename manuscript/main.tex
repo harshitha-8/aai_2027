@@ -36,7 +36,7 @@ A selective pipeline can improve reported error by changing either its estimates
 
 We ask: under fixed output and refinement allowances, does predicting both estimators' errors improve area measurement beyond simple routing? We also ask whether these gains persist against development-fitted area priors on the same accepted cases. The workflow accepts a preview estimate, selectively recomputes it, or withholds it for inspection (Figure~\ref{fig:pipeline}). Here a preview is a reduced-resolution image, native processing uses the released $500\times500$ grid, and MAE is reported in percentage points (pp) of image area.
 
-A local acquisition audit supplies motivation; all quantitative area and routing claims use a separate, public whole-boll benchmark. The targets and data roles remain distinct. Our contributions are:
+The Acquisition-Label Validity section supplies motivation; all quantitative area and routing claims use a separate, public whole-boll benchmark. The targets and data roles remain distinct. Our contributions are:
 \begin{enumerate}
 \item A source-image-grouped whole-boll area evaluation with fixed output and refinement allowances.
 \item Evidence that area priors can match selective estimates despite large gains over random routing.
@@ -59,24 +59,29 @@ Agricultural yield estimation \citep{li2026}, expert-referenced mapping \citep{s
 \paragraph{Selective prediction and computation.}
 Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. The contribution here is the empirical verification comparison, rather than a new segmentation architecture.
 
-\section{Motivating Acquisition Audit}
+\section{Acquisition-Label Validity}
 We first ask whether acquisition-folder labels in our UAV collection can stand in for a measurement reference. The collection contains 1,346 unique images in two ``pre'' and four ``post'' folders, all dated September 29, 2025. These labels identify acquisition batches, not a verified before-and-after sequence. Across eight holdouts, each excluding one pre and one post folder, logistic probes use four RGB statistics or frozen DINOv2 features \citep{oquab2024}. Both reach perfect balanced accuracy, as do depth-one trees using capture time alone or GPS alone (Table~\ref{tab:diagnostic}). Acquisition metadata can therefore recover the labels without supplying a foreground area reference. We evaluate measurement accuracy against polygon masks on a separate public benchmark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/uav_acquisition_strip.pdf}
+\caption{Example UAV crops by acquisition folder. Folder names are acquisition labels, not verified treatment states; no reference masks exist for these images.}
+\label{fig:acquisition-strip}
+\end{figure}
 
 \begin{table}[t]
 \centering
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lr@{}}
 \toprule
-Features / probe & Original & Grayscale\\
+Features / probe & Original\\
 \midrule
-4 RGB features + LR & 100.00 & 50.00\\
-Frozen DINOv2 + LR & 100.00 & 63.22\\
-RGB/DINOv2 + LR & 100.00 & 58.02\\
-Frozen DINOv2 + augmented LR & 99.00 & 95.52\\
-Capture-time tree & 100.00 & --\\
-GPS tree & 100.00 & --\\
+4 RGB features + LR & 100.00\\
+Frozen DINOv2 + LR & 100.00\\
+Capture-time tree & 100.00\\
+GPS tree & 100.00\\
 \bottomrule
 \end{tabular}
-\caption{Acquisition-label predictability: unweighted mean balanced accuracy (\%) over eight overlapping folder-pair splits. LR denotes logistic regression. Augmentation is post-hoc and changes probe training only. Dashes denote inapplicable metadata transformations; these scores do not measure cotton area.}
+\caption{Acquisition-label predictability: unweighted mean balanced accuracy (\%) over eight overlapping folder-pair holdouts, using original images. LR denotes logistic regression; these scores do not measure cotton area.}
 \label{tab:diagnostic}
 \end{table}
 
@@ -133,7 +138,7 @@ Algorithm~\ref{alg:allocation} implements this problem using replicated assignme
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/public_refinement_analysis.pdf}
-\caption{Test-set verification on 40 images/22 source parents. Left: every accepted count, at most ten RF calls. Random shows the median and central 95\% of 1,000 assignments (band clipped at 12 pp); router shading is a pointwise 95\% parent-bootstrap interval conditional on fixed actions. Median-prior/calibrated-Fast curves reuse router accepted sets without RF calls. Other controls: disagreement, fast-error priority and constant-R. Oracle*: unattainable optimum over the raw Fast/RF pair, not a bound for calibrated estimators. Ticks at full coverage show Fast-only/RF-all; vertical line marks 75\%. Right: five-block median times with IQRs; Random uses seed 20261116. Filled markers denote 75\% coverage; hollow markers denote unmatched full-coverage references.}
+\caption{Test verification on 40 images/22 parents. (a) Random-assignment and conditional router parent-bootstrap bands (95\%); random band clipped at 12 pp. Priors reuse router acceptance. (b) Timing medians/IQRs and descriptive Pareto steps across differing coverage: filled markers denote 75\% coverage, hollow markers full coverage.}
 \label{fig:benefit}
 \end{figure*}
 
@@ -227,7 +232,7 @@ Error router & 5.16 & 3.74\\
 \end{table}
 
 \subsection{Routing Results and Interpretation}
-At 75\% coverage, routing gives 3.74 pp (parent-bootstrap interval $[2.53,5.49]$), versus random-assignment median 7.33, central range $[5.45,9.30]$ across seeds 0--999. This is conditional assignment variability, not sampling uncertainty. Seed 20261116 gives 4.51 pp; its paired random-minus-router interval $[-0.63,1.81]$ concerns that single unusually favourable assignment and does not describe the 1,000-seed comparison.
+At 75\% coverage, routing gives 3.74 pp (parent-bootstrap interval $[2.53,5.49]$), versus random-assignment median 7.33, central range $[5.45,9.30]$ across seeds 0--999. This is conditional assignment variability, not sampling uncertainty. Seed 20261116 gives 4.51 pp; its paired random-minus-router interval $[-0.63,1.81]$ concerns that single unusually favourable assignment and does not describe the 1,000-seed comparison. Figure~\ref{fig:benefit} uses seed 20261116 for the Random compute point and an unattainable test-label oracle over raw Fast/RF actions; this oracle is not a bound for calibrated estimators.
 
 Fast-error priority gives 4.99 pp. Holding the assignment solver fixed, constant-R gives 4.11 pp using one RF call instead of ten. A constant development-median prediction gives 3.52 on the same accepted cases, below routing's 3.74; calibrated Fast gives 3.88 with zero refinements. The paired median-minus-router interval on these same cases is $[-1.23,0.79]$ pp; calibrated-minus-router at full coverage is $[-0.64,1.17]$ pp. Thus the observed random-routing gain does not establish a need for native refinement or learned action-specific refined error.
 
@@ -243,7 +248,7 @@ At 75\% coverage the 30 accepted images average 6.13\% reference foreground, com
 \section{Conclusion and Limitations}
 A selective pipeline can look effective against random routing while an area prior matches or improves its point error. In this benchmark, the development mean beats both raw estimators at full coverage, and the development median has lower point MAE on routing's accepted cases. Prior/calibration differences from routing remain uncertain under parent resampling. Area priors and deferral composition should therefore accompany routing comparisons; improved conditional risk alone is insufficient evidence that refinement is needed.
 
-The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The local audit is motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
+The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The Acquisition-Label Validity section provides motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
 
 \paragraph{Code and data availability.}
 Code, split manifests, cached public predictions and timing records are planned for public release after acceptance at \url{https://github.com/harshitha-8/aai_2027} (currently private). Public images/masks: \url{https://doi.org/10.6084/m9.figshare.19665096.v1}, CC BY 4.0 \citep{adke2022}. Local UAV images remain private.

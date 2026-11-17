@@ -1,0 +1,10 @@
+{
+  "author_instruction": "Retain Figure 3 unchanged (asynchronously confirmed)",
+  "help_eligible_count": 0,
+  "harm_eligible_count": 0,
+  "unchanged_files": {
+    "public_test_cases.pdf": "353dadd6e91d6bd5cda1f55110e5953a1567569d29fe37a0eabbc6d3172e4434",
+    "public_test_cases.svg": "7ff2f116fd3431ac9fab8b1b538668afea8c6b60f2a066f7be0fa5d1621cf707",
+    "public_test_cases.png": "91f1495898b2777ce05aa776cf7b3e305c488db95aecdfbb112cc259c6e13a9b"
+  }
+}

@@ -8,7 +8,7 @@ tex=(source/'main.tex').read_text();files += [source/p for p in re.findall(r'\\i
 assert all(p.is_file() for p in files);opt.out.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(opt.out,'w',zipfile.ZIP_DEFLATED) as z:
  for p in files:z.write(p,p.relative_to(source).as_posix())
- for name in ['REVIEW_RESPONSE.md','CITATION_AUDIT.md','REPRODUCIBILITY.md','FINAL_REVIEW.md','PRIOR_REVIEWS_RESPONSE.md','COMPARATIVE_SCIENTIFIC_REVIEW.md','TEST_FIGURE_REVISION.md','LATEST_REVIEW_RESPONSE.md','COMPLETION_REVIEW_RESPONSE.md','PRESENTATION_REVIEW_RESPONSE.md']:z.write(ROOT/'docs'/name,name)
+ for name in ['REVIEW_RESPONSE.md','CITATION_AUDIT.md','REPRODUCIBILITY.md','FINAL_REVIEW.md','PRIOR_REVIEWS_RESPONSE.md','COMPARATIVE_SCIENTIFIC_REVIEW.md','TEST_FIGURE_REVISION.md','LATEST_REVIEW_RESPONSE.md','COMPLETION_REVIEW_RESPONSE.md','PRESENTATION_REVIEW_RESPONSE.md','FINAL_FIGURE_REVIEW.md','UAV_ACQUISITION_STRIP.md']:z.write(ROOT/'docs'/name,name)
  # Optional independently compilable architecture; main.tex uses its ready PDF.
  arch=(ROOT/'figures_src/verification_architecture_paper.tex').read_text().replace('../manuscript/figures/assets','../figures/assets')
  z.writestr('figures_src/verification_architecture_paper.tex',arch)
@@ -16,6 +16,7 @@ with zipfile.ZipFile(opt.out,'w',zipfile.ZIP_DEFLATED) as z:
  for name in ['Box.sty','LICENSE']:z.write(ROOT/'figures_src/plotneuralnet'/name,'figures_src/plotneuralnet/'+name)
  z.write(ROOT/'docs/ARCHITECTURE_OVERLEAF.md','ARCHITECTURE_OVERLEAF.md')
  for name in ['evaluated_public_input.png','evaluated_public_preview.png','evaluated_public_fast.png','evaluated_public_rf.png','evaluated_public_provenance.json']:z.write(source/'figures/assets'/name,'figures/assets/'+name)
+ for i in range(1,5):z.write(source/f'figures/assets/audit_crop_{i}.png',f'figures/assets/audit_crop_{i}.png')
  for name in ['development_feature_ablation.csv','sensitivity_summary.json']:z.write(ROOT/'results/comparative_review'/name,'ANALYSIS/'+name)
  z.write(ROOT/'research/comparative_review_2026_11_17/additional_analysis_protocol.json','ANALYSIS/additional_analysis_protocol.json')
  for name in ['dense_curves.csv','compute_operating_points.csv','provenance.json','figure_specification.json']:z.write(ROOT/'results/dense_test_routing'/name,'ANALYSIS/dense_test_routing/'+name)
@@ -24,8 +25,8 @@ with zipfile.ZipFile(opt.out,'w',zipfile.ZIP_DEFLATED) as z:
  z.write(ROOT/'releases/AgriAI2027_Reviewer_Reproduction.zip','REVIEWER_REPRODUCTION.zip')
  for p in sorted((ROOT/'results/completion_review').glob('*')):
   if p.is_file() and not p.name.startswith('._'):z.write(p,'ANALYSIS/completion_review/'+p.name)
- z.writestr('README_OVERLEAF.txt','Import as a NEW Overleaf project. Main document main.tex; compiler pdfLaTeX. Current paper is six pages including 16 references, four figures, four tables and Algorithm 1. Supplied AAAI 2027 style files are unchanged. Table captions are below tables. Architecture illustrates the evaluated public 500x500 input. The acquisition embedding and local qualitative gallery are removed. The new calibration, area-prior and randomized-order timing analyses are post-hoc, with original model weights unchanged. Replace the three Professor fields in main.tex before submission. See PRESENTATION_REVIEW_RESPONSE.md for the latest comments, numerical checks and reviewer-sharing step. See LATEST_REVIEW_RESPONSE.md for earlier review points and remaining empirical limits. Full data/code remain in the repository; analysis summaries and editable architecture sources are included. AI-assisted author-review manuscript; no acceptance or human-only authorship certification.\n')
+ z.writestr('README_OVERLEAF.txt','Import as a NEW Overleaf project. Main document main.tex; compiler pdfLaTeX. Current paper is six pages including 16 references, five figures, four tables and Algorithm 1. Supplied AAAI 2027 style files are unchanged. Table captions are below tables. Architecture illustrates the evaluated public 500x500 input. The acquisition embedding and previous local mask gallery are removed; the new four-crop RGB acquisition strip is included. Its source selection notes are UAV_ACQUISITION_STRIP.md. The new calibration, area-prior and randomized-order timing analyses are post-hoc, with original model weights unchanged. Replace the three Professor fields in main.tex before submission. See FINAL_FIGURE_REVIEW.md for the latest exact figure requests and font-size exception; see PRESENTATION_REVIEW_RESPONSE.md for preceding comments, numerical checks and reviewer-sharing step. See LATEST_REVIEW_RESPONSE.md for earlier review points and remaining empirical limits. Full data/code remain in the repository; analysis summaries and editable architecture sources are included. AI-assisted author-review manuscript; no acceptance or human-only authorship certification.\n')
 with zipfile.ZipFile(opt.out) as z:
  assert z.testzip() is None and 'main.tex' in z.namelist();n=len(z.namelist())
-assert opt.out.stat().st_size<5_000_000
+assert opt.out.stat().st_size<49_000_000
 print(f'{opt.out}: {opt.out.stat().st_size:,} bytes; {n} files')

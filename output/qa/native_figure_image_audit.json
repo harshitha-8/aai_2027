@@ -1,7 +1,5 @@
 {
-  "figure": "public_test_cases",
-  "final_width_inches": 7,
-  "tiles": [
+  "public_test_cases": [
     {
       "width": 500,
       "height": 500,
@@ -73,6 +71,32 @@
       "height": 500,
       "x_ppi": 1020.0,
       "y_ppi": 1020.0
+    }
+  ],
+  "uav_acquisition_strip": [
+    {
+      "width": 512,
+      "height": 512,
+      "x_ppi": 703.0,
+      "y_ppi": 703.0
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "x_ppi": 703.0,
+      "y_ppi": 703.0
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "x_ppi": 703.0,
+      "y_ppi": 703.0
+    },
+    {
+      "width": 512,
+      "height": 512,
+      "x_ppi": 703.0,
+      "y_ppi": 703.0
     }
   ]
 }

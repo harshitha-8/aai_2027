@@ -1,10 +1,124 @@
 {
   "width_inches": 7,
-  "height_inches": 2.3,
-  "minimum_text_pdf_pt": 9.2,
+  "height_inches": 2.2,
+  "minimum_text_pdf_pt": 8,
   "font": "Helvetica",
   "text_outlined": true,
-  "min_stroke_pt": 0.75,
+  "font_size_note": "8 pt explicitly requested by author; author-kit guidance is 9 pt",
+  "main_line_pt": 1,
+  "other_control_line_pt": 0.6,
+  "same_y_limits": [
+    0,
+    12
+  ],
+  "same_y_ticks": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "text_box_count": 31,
+  "checked_plot_marker_count": 30,
   "manual_label_collisions": [],
-  "caption_scope": "Both panels fixed public test set; random central assignment range clipped at 12 pp; router conditional parent-bootstrap band; matched-selector priors; raw-pair oracle unattainable"
+  "one_shared_legend": true,
+  "point_encodings": {
+    "fast_only": {
+      "colour": "#555555",
+      "marker": "o",
+      "fill": "white"
+    },
+    "refine_all": {
+      "colour": "#93521F",
+      "marker": "s",
+      "fill": "white"
+    },
+    "random_routing": {
+      "colour": "#93521F",
+      "marker": "o",
+      "fill": "#93521F"
+    },
+    "clipping_rule": {
+      "colour": "#555555",
+      "marker": "v",
+      "fill": "#555555"
+    },
+    "disagreement_only": {
+      "colour": ".75",
+      "marker": "o",
+      "fill": ".75"
+    },
+    "error_router": {
+      "colour": "#006B70",
+      "marker": "s",
+      "fill": "#006B70"
+    },
+    "fast_error_only": {
+      "colour": ".75",
+      "marker": "o",
+      "fill": ".75"
+    },
+    "constant_refiner_joint": {
+      "colour": ".75",
+      "marker": "o",
+      "fill": ".75"
+    },
+    "median_prior": {
+      "colour": "#444444",
+      "marker": "D",
+      "fill": "#444444"
+    },
+    "calibrated_fast": {
+      "colour": "#222222",
+      "marker": "^",
+      "fill": "#222222"
+    }
+  },
+  "right_point_random_seed": 20261116,
+  "pareto_steps": [
+    {
+      "ms_input": 2.3262406248250045,
+      "mae_pp": 7.70207958984375
+    },
+    {
+      "ms_input": 4.589496874905308,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 4.616065625305055,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 8.498017699821503,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 31.289956249747775,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 34.24839167491882,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 35.53142394994211,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 40.28133437495853,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 42.75203645011061,
+      "mae_pp": 3.5249600000000005
+    },
+    {
+      "ms_input": 136.04257917504583,
+      "mae_pp": 3.5249600000000005
+    }
+  ],
+  "pareto_scope": "descriptive lower envelope across plotted points; coverage differs, no dominance claim across coverage",
+  "source_hashes": {
+    "dense_curves.csv": "9326b29c5f39a6e9593e60535cd3d830160d7d202ef5d983262126b5a8bc2372",
+    "compute_operating_points.csv": "9d105a0dd7f5f69febf135c82aa2da2ab1267d789a082fd507e080ec0411c885"
+  }
 }
