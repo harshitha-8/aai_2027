@@ -1,0 +1,7 @@
+target,variant,oof_error_prediction_mae_pp,images,parents
+a0,fold_mean,7.696389993383897,56,33
+a0,area_only,3.6951290046199015,56,33
+a0,all_nine,4.798133594011167,56,33
+a1,fold_mean,3.26063189033189,56,33
+a1,area_only,3.4630216354829617,56,33
+a1,all_nine,3.2457762660989222,56,33

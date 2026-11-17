@@ -1,0 +1,20 @@
+{
+  "status": "Post-hoc comparative-review analysis, specified before executing this script; not a new untouched test",
+  "frozen_data": "results/public_routing_v1 dev/test measurements and manifest; public segmenter and final error models unchanged",
+  "development_only_ablation": {
+    "splitter": "GroupKFold(n_splits=5), group_id from source manifest",
+    "models": ["training-fold mean error", "standard scaler + ridge alpha=1 using area0 only", "standard scaler + ridge alpha=1 using all nine preview features"],
+    "targets": ["absolute fast area error", "absolute RF area error"],
+    "metric": "pooled image-level OOF error-prediction MAE in percentage points",
+    "scope": "source-parent grouped development cross-validation, not independent fields or selection of the reported test model"
+  },
+  "random_assignment_sensitivity": {
+    "seeds": "0 through 999, plus original 20261116 recorded separately",
+    "coverage": 0.75,
+    "refinement_fraction_of_all_inputs": 0.25,
+    "policy": "same uniform-permutation routing convention as original code",
+    "metric": "accepted-case area MAE on frozen test estimates",
+    "scope": "Monte Carlo assignment variability conditional on this test batch; quantiles are not confidence intervals or a superiority test"
+  },
+  "prohibited_uses": ["do not tune features, lambda, or model on test results", "do not replace the original random row or timing", "do not present repeated routing as new images or independent test sets"]
+}

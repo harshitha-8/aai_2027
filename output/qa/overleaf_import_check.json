@@ -1,4 +1,5 @@
 {
+  "review_date": "2026-11-17",
   "pages": 6,
   "paper_size": "US Letter",
   "fresh_extracted_zip_compilation": "passed",
@@ -8,14 +9,17 @@
   "type3_fonts": false,
   "bibliography_entries": 26,
   "active_figures": 4,
+  "tables": 3,
   "figure_pages": {
     "architecture": 2,
     "acquisition_map": 3,
     "measured_plots": 4,
     "UAV_gallery": 5
   },
+  "ablation_table_page": 5,
   "reference_font": "standard 10 pt",
-  "zip_bytes": 2127529,
-  "zip_sha256": "45e5e0e2d50efd902f9643f64099dfce120f8de56ffdd27916f5861d2d46f501",
-  "visual_inspection": "All six page renders inspected; no overlap or clipped labels detected."
+  "zip_bytes": 2137080,
+  "zip_sha256": "d7629efbf7d56ed577dc4e5f19c77bcfa8ba8cf23c70271bdd1fd4c66ca8401b",
+  "visual_inspection": "All six final page renders inspected; no overlaps, clipped labels or empty result panels detected.",
+  "pdf_sha256": "517d4f2127615c5fcd5483741c12402880597164a08fbcd744f682913b62080f"
 }

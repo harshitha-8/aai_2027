@@ -1,0 +1,73 @@
+{
+  "status": "Post-hoc comparative-review analysis, specified before executing this script; not a new untouched test",
+  "protocol_sha256": "ac3f0961aa0b3b889be3420d64038b82e462012fb9ddacabaafb011a27a3ca01",
+  "public_models_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "source_hashes": {
+    "dev_measurements.csv": "11d35a0ac9848bdafd401124ed04028cce21090c7adccc076cabafe5ebd2a54e",
+    "test_measurements.csv": "4ff62cda4561daab327f0e7280dd3a0f5088a4fadb14be9512e806987e610a99",
+    "manifest.csv": "39ed0a75fd7703621c28a0b4d426e85f8d51d570f2d324cfc45dfc2d49358d0b"
+  },
+  "dev_ablation": [
+    {
+      "target": "a0",
+      "variant": "fold_mean",
+      "oof_error_prediction_mae_pp": 7.696389993383897,
+      "images": 56,
+      "parents": 33
+    },
+    {
+      "target": "a0",
+      "variant": "area_only",
+      "oof_error_prediction_mae_pp": 3.6951290046199015,
+      "images": 56,
+      "parents": 33
+    },
+    {
+      "target": "a0",
+      "variant": "all_nine",
+      "oof_error_prediction_mae_pp": 4.798133594011167,
+      "images": 56,
+      "parents": 33
+    },
+    {
+      "target": "a1",
+      "variant": "fold_mean",
+      "oof_error_prediction_mae_pp": 3.26063189033189,
+      "images": 56,
+      "parents": 33
+    },
+    {
+      "target": "a1",
+      "variant": "area_only",
+      "oof_error_prediction_mae_pp": 3.4630216354829617,
+      "images": 56,
+      "parents": 33
+    },
+    {
+      "target": "a1",
+      "variant": "all_nine",
+      "oof_error_prediction_mae_pp": 3.2457762660989222,
+      "images": 56,
+      "parents": 33
+    }
+  ],
+  "random_assignment": {
+    "seeds": 1000,
+    "mean_mae_pp": 7.3517092545442715,
+    "median_mae_pp": 7.328357994791667,
+    "central_95_percent_assignment_range_pp": [
+      5.4453855976562515,
+      9.29789406347656
+    ],
+    "minimum_maximum_pp": [
+      4.273598958333333,
+      10.123947096354165
+    ],
+    "analytical_expectation_mae_pp": 7.2905997265625,
+    "fraction_at_or_below_frozen_router": 0.0,
+    "frozen_router_mae_pp": 3.741914440104167,
+    "original_random_seed": 20261116,
+    "original_random_mae_pp": 4.5086845052083335,
+    "caveat": "Assignment quantiles conditional on this batch, not sampling confidence intervals; repeated routes do not add images."
+  }
+}

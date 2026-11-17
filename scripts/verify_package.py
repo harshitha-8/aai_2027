@@ -69,6 +69,21 @@ assert analysis['model_sha256']==hashlib.sha256((ROOT/'results/public_routing_v1
 assert analysis['refinement_headroom']['improves']==9 and analysis['refinement_headroom']['harms']==44
 assert 'ACCEPT' not in tex or 'TRUST' not in tex
 
-result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
+# Comparative-review analyses must match rendered rows and keep every source parent in one OOF fold.
+sensitivity=json.loads((ROOT/'results/comparative_review/sensitivity_summary.json').read_text())
+assert sensitivity['public_models_sha256']==hashlib.sha256((ROOT/'results/public_routing_v1/public_models.joblib').read_bytes()).hexdigest()
+for name,digest in sensitivity['source_hashes'].items():assert hashlib.sha256((ROOT/'results/public_routing_v1'/name).read_bytes()).hexdigest()==digest
+ablation=pd.read_csv(ROOT/'results/comparative_review/development_feature_ablation.csv').set_index(['target','variant'])
+for variant,label in [('fold_mean','Training-fold mean'),('area_only','Area-only ridge'),('all_nine','Nine-feature ridge')]:
+ expected=f'{label} & {ablation.loc[("a0",variant),"oof_error_prediction_mae_pp"]:.2f} & {ablation.loc[("a1",variant),"oof_error_prediction_mae_pp"]:.2f}'
+ assert expected in tex,expected
+folds=pd.read_csv(ROOT/'results/comparative_review/development_oof_predictions.csv')
+assert len(folds)==56*6 and folds.groupby('group_id').fold.nunique().max()==1
+assert set(folds.image)==set(pd.read_csv(ROOT/'results/public_routing_v1/dev_measurements.csv').image)
+random=pd.read_csv(ROOT/'results/comparative_review/random_assignment_seeds.csv')
+assert random.seed.tolist()==list(range(1000))
+assert '7.33' in tex and '5.45,9.30' in tex
+
+result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','development_ablation':'5 source-parent-grouped folds; six predictor/target combinations verified','random_sensitivity_seeds':len(random),'pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

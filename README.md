@@ -1,12 +1,12 @@
 # Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
 
-Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 26 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
+Current progress: November 17, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 26 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
 
 **The pending routing table and risk–coverage panel are now replaced with executed public whole-boll experiments.** The local UAV exposed-lint target still has no independent masks, and specialist usefulness has not been tested. Do not relabel the public whole-boll annotations as lint ground truth.
 
 Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation audit](docs/CITATION_AUDIT.md), and [full reproducibility details](docs/REPRODUCIBILITY.md). Added development headroom/cost profiles and two frozen-model controls are post-hoc; the constant-R control gives a competitive lower-compute trade-off. Local lint validation and specialist outcomes remain open.
 
-See [final review](docs/FINAL_REVIEW.md) and the [response to newly supplied prior-paper reviews](docs/PRIOR_REVIEWS_RESPONSE.md). Current Figure 3 is the full RGB/membership/Fast/RF layout; its shared/teal/orange memberships are checked from exact pixels. All active figure labels meet nominal 9 pt at final width; references use standard 10 pt text. Architecture, measured plots and UAV comparisons are distributed across pages 2, 4 and 5. This is an AI-assisted author-review artifact with explicit evidence limits.
+See [final review](docs/FINAL_REVIEW.md) and the [response to newly supplied prior-paper reviews](docs/PRIOR_REVIEWS_RESPONSE.md). Current Figure 4 is the full RGB/membership/Fast/RF layout; its shared/teal/orange memberships are checked from exact pixels. All active figure labels meet nominal 9 pt at final width; references use standard 10 pt text. Architecture, measured plots and UAV comparisons are distributed across pages 2, 4 and 5. This is an AI-assisted author-review artifact with explicit evidence limits.
 
 ## What is complete
 
@@ -90,3 +90,9 @@ Primary workshop theme: Applications and Real-World Deployment of AI, specifical
 ## Included acquisition feature map
 
 [Decision and interpretation](docs/FEATURE_VISUALIZATION_DECISION.md): real PCA/t-SNE visualizations of 1,346 saved frozen DINOv2 embeddings, with source-folder and stage colouring plus sensitivity checks. PNG/SVG outputs are under `output/exploration/`; coordinates and parameters under `results/feature_visualization/`. The highlighted-stage map is now Figure 2 on page 3 of the six-page paper, rendered from saved coordinates by `scripts/make_feature_map_figure.py`. Both panels share coordinates and distinguish acquisition folders; it is not measurement validation or a transfer result. Architecture, measured plots and full UAV comparisons remain on pages 2, 4 and 5.
+
+## Comparative scientific review and new ablations
+
+[Review against four supplied papers and the AGX discussion](docs/COMPARATIVE_SCIENTIFIC_REVIEW.md) explains source coverage, narrative changes and remaining evidence gaps. The six-page paper now includes a five-fold source-parent-grouped development feature ablation (Table 3) and a 1,000-seed post-hoc random-routing sensitivity check. Original final models, test estimates, policy table and timing measurements are unchanged. Area-only error regression outperformed the full diagnostic vector for the fast estimator on grouped development folds; this is reported rather than hidden. The test random-assignment quantile range is not a confidence interval or 1,000 independent test sets.
+
+Regenerate with `python experiments/comparative_review_sensitivity.py`; outputs are under `results/comparative_review/`. Full attached papers and the recording transcript are local review inputs and are not redistributed in Git/Overleaf.

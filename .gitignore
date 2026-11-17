@@ -27,3 +27,6 @@ research/public_dataset_audit/
 AgriAI2027_external_data/
 
 research/reviewer_revision/
+
+# Supplied PDF extracts and third-party recording captions are local review inputs.
+research/comparative_review_2026_11_17/*.txt

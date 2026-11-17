@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-17",
+  "attached_sources": [
+    {
+      "file": "02265-AAAI26.ChangG-CV.pdf",
+      "sha256": "0d5e36fc0b7f9db7180120ea5b64fcbbd6101096438ec5db75ea911e5e86e058",
+      "pages": 9,
+      "scope": "Full extracted main text reviewed; key figure/table pages rendered. No blanket certification of its claims/references."
+    },
+    {
+      "file": "19248-AAAI26.YanL-NLP.pdf",
+      "sha256": "4e75774281f090e0d6473aec54eb2e6f3dad9683f45f6ea532fb9d3728e483e3",
+      "pages": 9,
+      "scope": "Full extracted main text reviewed; key figure/table pages rendered. No blanket certification of its claims/references."
+    },
+    {
+      "file": "00052-GuptaM.pdf",
+      "sha256": "cacc125ccdffaa304aebfb41a6f905b561ba011c0f12a2e5cc81a23ec6a31a9c",
+      "pages": 9,
+      "scope": "Full extracted main text reviewed; key figure/table pages rendered. No blanket certification of its claims/references."
+    },
+    {
+      "file": "00069-IAAI26.CantonjosN-EA (1).pdf",
+      "sha256": "57e9e3c85b8591c00c488c10cb1aa7d02a24a0252fdd3dd36b1a7ab83fbdea0b",
+      "pages": 7,
+      "scope": "Full extracted main text reviewed; key figure/table pages rendered. No blanket certification of its claims/references."
+    }
+  ],
+  "recording": {
+    "url": "https://www.youtube.com/watch?v=BTxhFkbM1PE",
+    "transcript_kind": "English automatic captions",
+    "segments": 1940,
+    "sha256": "d4746dfd1c5d857cadceaa30b4ad0caa763b41396dd59a02f36fbb9d58f99700",
+    "direct_audio_verified": false
+  },
+  "redistribution": "Full PDFs, extracts and recording transcript excluded from Git and Overleaf; notes/protocol/results only."
+}
