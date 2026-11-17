@@ -46,21 +46,21 @@ The Acquisition-Label Validity section supplies motivation; all quantitative are
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Evaluated verification pipeline. A $500\times500$ public test image illustrates the input and its actual Fast/RF predictions \citep{adke2022}. Preview features drive allocation; native RF runs only when selected. Accept/refine/defer are alternatives, and deferral withholds a measurement.}
+\caption{Evaluated verification pipeline. Public test image \texttt{boll\_008\_005.jpg} ($500\times500$) and its actual Fast/RF outputs illustrate processing \citep{adke2022}. Preview features drive allocation; native RF runs only when selected. Accept/refine/defer are alternatives, and deferral withholds a measurement.}
 \label{fig:pipeline}
 \end{figure*}
 
 \section{Related Work}
 \paragraph{Agricultural measurement.}
-Cotton monitoring includes boll-index yield estimation \citep{shi2022}, before/after-defoliation extraction \citep{su2026}, attention-based detection \citep{bairi2024} and video counting \citep{tan2026}. AgriQFS classifies cotton defoliation using hybrid feature selection \citep{manjunatha2026agriqfs}. We instead evaluate whether measurement errors guide selective reprocessing.
+Cotton monitoring includes boll-index yield estimation \citep{shi2022}, before/after-defoliation extraction \citep{su2026}, attention-based detection \citep{bairi2024} and video counting \citep{tan2026}. UAV analysis also includes cotton defoliation classification with hybrid feature selection \citep{manjunatha2026agriqfs} and ornamental bloom monitoring \citep{sundaravadivel2026rosai}. We evaluate whether measurement errors guide selective reprocessing.
 
 Agricultural yield estimation \citep{li2026}, expert-referenced mapping \citep{soler2024}, BloomBench and apple counting \citep{vanbree2026,ramirez2026} illustrate task-specific evaluation. For area verification, labels and validation groups must match the measurement and generalization claim \citep{roberts2017}.
 
 \paragraph{Selective prediction and computation.}
-Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. The contribution here is the empirical verification comparison, rather than a new segmentation architecture.
+Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. The contribution here is the empirical verification comparison, rather than a new segmentation architecture. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone.
 
 \section{Acquisition-Label Validity}
-We first ask whether acquisition-folder labels in our UAV collection can stand in for a measurement reference. The collection contains 1,346 unique images in two ``pre'' and four ``post'' folders, all dated September 29, 2025. These labels identify acquisition batches, not a verified before-and-after sequence. Across eight holdouts, each excluding one pre and one post folder, logistic probes use four RGB statistics or frozen DINOv2 features \citep{oquab2024}. Both reach perfect balanced accuracy, as do depth-one trees using capture time alone or GPS alone (Table~\ref{tab:diagnostic}). Acquisition metadata can therefore recover the labels without supplying a foreground area reference. We evaluate measurement accuracy against polygon masks on a separate public benchmark.
+We re-examine the UAV collection used in our earlier AgriQFS study \citep{manjunatha2026agriqfs} to ask whether acquisition-folder labels can stand in for a measurement reference. The collection contains 1,346 unique images in two ``pre'' and four ``post'' folders, all dated September 29, 2025. These labels identify acquisition batches, not a verified before-and-after sequence. Across eight holdouts, each excluding one pre and one post folder, logistic probes use four RGB statistics or frozen DINOv2 features \citep{oquab2024}. Both reach perfect balanced accuracy, as do depth-one trees using capture time alone or GPS alone (Table~\ref{tab:diagnostic}). Acquisition metadata can therefore recover the labels without supplying a foreground area reference. We evaluate measurement accuracy against polygon masks on a separate public benchmark.
 
 \begin{figure}[t]
 \centering
@@ -181,14 +181,12 @@ On 56 development images, refinement helps nine, harms 44 and leaves three uncha
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/public_test_cases.pdf}
-\caption{Public test examples, grouped by router action and measured refinement outcome. Reference labels show whole-boll area (\%); Fast/RF labels show absolute area error (pp). Post-hoc selection uses median-ranked Fast error among direct-accept cases, largest refinement benefit among refined cases with under 5\% near-black pixels, and largest refinement harm among refined cases. Native release padding remains part of each grid and its area denominator. RF for the accepted case is an offline counterfactual.}
+\caption{Public test examples, grouped by router action and measured refinement outcome. Reference labels show whole-boll area (\%); Fast/RF labels show absolute area error (pp). Post-hoc selection uses median-ranked Fast error among direct-accept cases, largest refinement benefit among refined cases with under 5\% near-black pixels, and largest refinement harm among refined cases. Native release padding remains part of each grid and its area denominator. Here RF helps by predicting almost no foreground; lower area error does not imply accurate localization. RF for the accepted case is an offline counterfactual.}
 \label{fig:cases}
 \end{figure*}
 
 \subsection{Grouped Development Ablation}
-To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comparison holds out source parents within the 56 development images. Each fold fits its own scaler and ridge model, or training-fold mean. Table~\ref{tab:ablation} pools out-of-fold error-prediction MAE. Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity. 
-
-\begin{table}[t]
+\begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -202,6 +200,10 @@ Nine-feature ridge & 4.80 & 3.25\\
 \caption{Development-only feature ablation: out-of-fold error-prediction MAE (pp), 56 images/33 source parents. Columns concern predicting each estimator's error, not routing MAE. Lower is better.}
 \label{tab:ablation}
 \end{table}
+
+To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comparison holds out source parents within the 56 development images. Each fold fits its own scaler and ridge model, or training-fold mean. Table~\ref{tab:ablation} pools out-of-fold error-prediction MAE. Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity. 
+
+
 
 \begin{figure}[t]
 \centering
@@ -249,6 +251,9 @@ At 75\% coverage the 30 accepted images average 6.13\% reference foreground, com
 A selective pipeline can look effective against random routing while an area prior matches or improves its point error. In this benchmark, the development mean beats both raw estimators at full coverage, and the development median has lower point MAE on routing's accepted cases. Prior/calibration differences from routing remain uncertain under parent resampling. Area priors and deferral composition should therefore accompany routing comparisons; improved conditional risk alone is insufficient evidence that refinement is needed.
 
 The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The Acquisition-Label Validity section provides motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
+
+\section{Acknowledgments}
+We thank the creators of the public cotton-boll dataset for releasing the images and polygon annotations used in this study.
 
 \paragraph{Code and data availability.}
 Code, split manifests, cached public predictions and timing records are planned for public release after acceptance at \url{https://github.com/harshitha-8/aai_2027} (currently private). Public images/masks: \url{https://doi.org/10.6084/m9.figshare.19665096.v1}, CC BY 4.0 \citep{adke2022}. Local UAV images remain private.

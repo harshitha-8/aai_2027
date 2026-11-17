@@ -29,7 +29,7 @@ else:
 with (ROOT/'output/raw_pilot/annotation_manifest_TO_LABEL.csv').open() as f:annot=list(csv.DictReader(f))
 assert 1<=len(pages)<=6,len(pages)
 assert keys==cited,(keys-cited,cited-keys)
-assert rendered==len(keys)==16
+assert rendered==len(keys)==18
 assert not problems,problems
 assert all(v['matches_user_author_kit'] for k,v in style.items() if isinstance(v,dict))
 assert len(annot)==48 and all(not r['mask'] for r in annot)

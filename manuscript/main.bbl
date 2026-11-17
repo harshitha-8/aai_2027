@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -36,10 +36,15 @@ Li, H.~H.; Irgau, M.; Janmohamed, N.; Rieckmann, K.~S.; and Lobell, D.~B. 2026.
 \newblock Scalable Vision-Guided Crop Yield Estimation.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~40, 615--622.
 
-\bibitem[{Manjunatha et~al.(2026)Manjunatha, Sundaravadivel, Torbert, and Tamil}]{manjunatha2026agriqfs}
-Manjunatha, H.; Sundaravadivel, P.; Torbert, H.~A.; and Tamil, L.~S. 2026.
+\bibitem[{Manjunatha et~al.(2026{\natexlab{a}})Manjunatha, Sundaravadivel, Borah, Tamil, Knight, Torbert, and Kumpatla}]{manjunatha2026beyondgreen}
+Manjunatha, H.; Sundaravadivel, P.; Borah, S.~S.; Tamil, L.; Knight, P.~R.; Torbert, H.~A.; and Kumpatla, S.~P. 2026{\natexlab{a}}.
+\newblock Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics.
+\newblock Poster, CVPR Workshop on Vision for Agriculture (V4A).
+
+\bibitem[{Manjunatha et~al.(2026{\natexlab{b}})Manjunatha, Sundaravadivel, Torbert, and Tamil}]{manjunatha2026agriqfs}
+Manjunatha, H.; Sundaravadivel, P.; Torbert, H.~A.; and Tamil, L.~S. 2026{\natexlab{b}}.
 \newblock {AgriQFS}: Quantum-Classical Hybrid Feature Selection for Cotton Defoliation Detection from Temporal {UAV} Imagery.
-\newblock In \emph{Real-Time Image Processing and Deep Learning 2026}, volume 14028 of \emph{Proceedings of SPIE}.
+\newblock In \emph{Real-Time Image Processing and Deep Learning 2026}, volume 14028 of \emph{Proceedings of SPIE}, 140280J.
 
 \bibitem[{Mozannar and Sontag(2020)}]{mozannar2020}
 Mozannar, H.; and Sontag, D. 2020.
@@ -70,6 +75,11 @@ Shi, G.; Du, X.; Du, M.; Li, Q.; Tian, X.; Ren, Y.; Zhang, Y.; and Wang, H. 2022
 Su, N.; Chen, M.; Yin, C.; Wang, K.; Chen, S.; Wang, Z.; Liu, L.; Zhao, Y.; and Tang, Q. 2026.
 \newblock Cotton Boll Extraction and Boll Number Estimation from {UAV RGB} Imagery Before and After Defoliation.
 \newblock \emph{Agronomy}, 16(6): 617.
+
+\bibitem[{Sundaravadivel et~al.(2026)Sundaravadivel, Manjunatha, Narasimhamurthy, Borah, Anand, Torbert, Knight, Tamil, and Kumpatla}]{sundaravadivel2026rosai}
+Sundaravadivel, P.; Manjunatha, H.; Narasimhamurthy, K.; Borah, S.~S.; Anand, A.; Torbert, H.~A.; Knight, P.; Tamil, L.; and Kumpatla, S.~P. 2026.
+\newblock {Ros-AI}: An {LLM}-Enhanced Scalable Multimodal Framework for {UAV}-Based Rose Bloom Analysis in Precision Agriculture.
+\newblock \emph{Smart Agricultural Technology}, 14: 102267.
 
 \bibitem[{Tan, Li, and Sun(2026)}]{tan2026}
 Tan, C.; Li, C.; and Sun, J. 2026.

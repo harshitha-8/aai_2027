@@ -1,3 +1,5 @@
+> Latest citation status: see SELF_CITATION_AND_LAYOUT_REVIEW.md. Current paper has 18 references. AgriQFS CID 140280J is author-supplied; Beyond Green is conservatively identified as a V4A workshop poster; Ros-AI uses its publisher-deposited DOI export. Earlier audits below describe historical versions.
+
 > **Current final completion:** Six pages, four figures, four tables, Algorithm 1 and 20 references. See COMPLETION_REVIEW_RESPONSE.md. Added reference-backed scatter/cases, prior/calibration curves, deferral composition and reviewer reproduction bundle; earlier five-page/two-figure descriptions below are historical.
 
 > **Current revision:** Five pages, two figures, four tables and 20 references. See [LATEST_REVIEW_RESPONSE.md](LATEST_REVIEW_RESPONSE.md) for calibration/area-prior baselines, revised repeated timings, public 500×500 architecture and corrected table/font requirements. Descriptions of the UAV gallery, embedding figure, old timing session or 26 references below are historical.
