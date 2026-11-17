@@ -1,0 +1,16 @@
+{
+  "calibrated_minus_full_router": {
+    "difference_pp": 0.3613943235235717,
+    "paired_parent_bootstrap95_pp": [
+      -0.6424167693140906,
+      1.1704797332959012
+    ]
+  },
+  "development_median_minus_router_same_30": {
+    "difference_pp": -0.2169544401041667,
+    "paired_parent_bootstrap95_pp": [
+      -1.2275733926504628,
+      0.7912653226684427
+    ]
+  }
+}

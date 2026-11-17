@@ -1,3 +1,5 @@
+> **Current revision:** Five pages, two figures, four tables and 20 references. See [LATEST_REVIEW_RESPONSE.md](LATEST_REVIEW_RESPONSE.md) for calibration/area-prior baselines, revised repeated timings, public 500×500 architecture and corrected table/font requirements. Descriptions of the UAV gallery, embedding figure, old timing session or 26 references below are historical.
+
 > Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.
 
 # Citation and availability audit — November 16, 2026

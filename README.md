@@ -1,3 +1,5 @@
+> **Latest scientific revision:** The paper is now five pages within the six-page limit, with two figures, four tables and 20 references. [Point-by-point response](docs/LATEST_REVIEW_RESPONSE.md). Added development-only area calibration and constant priors, five randomized-order timing blocks, and per-image RF cost profiles. Removed the unannotated gallery and embedding map; corrected table captions and replaced the architecture input with the evaluated public 500×500 data. New simple baselines weaken the case that learned refinement is needed. Older status sections below are historical.
+
 # Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
 
 Current progress: November 17, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 26 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.

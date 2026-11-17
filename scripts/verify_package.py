@@ -27,9 +27,9 @@ if kit.exists():
 else:
  style={'local_author_kit':'Not available on this machine; bundled styles preserved.'}
 with (ROOT/'output/raw_pilot/annotation_manifest_TO_LABEL.csv').open() as f:annot=list(csv.DictReader(f))
-assert len(pages)==6,len(pages)
+assert 1<=len(pages)<=6,len(pages)
 assert keys==cited,(keys-cited,cited-keys)
-assert rendered==len(keys)==26
+assert rendered==len(keys)==20
 assert not problems,problems
 assert all(v['matches_user_author_kit'] for k,v in style.items() if isinstance(v,dict))
 assert len(annot)==48 and all(not r['mask'] for r in annot)
@@ -38,12 +38,14 @@ assert available_crops in (0,48), 'Partially reconstructed crop set'
 text='\n'.join(p.extract_text() for p in pages)
 assert 'harshitha.manjunatha@utdallas.edu' in text
 assert 'RESULTSPENDING' not in re.sub(r'\s+', '', text)
-assert '3.74' in text and '135.01' in text
-assert 'public_refinement_analysis.pdf' in tex and 'local_uav_predictions.pdf' in tex
+assert '3.74' in text and '136.04' in text
+assert 'public_refinement_analysis.pdf' in tex and 'local_uav_predictions.pdf' not in tex and 'acquisition_feature_map.pdf' not in tex
 assert not re.search(r'github\.com/harshitha-8/SC26',tex+bib,re.I)
 # Verify active measured rows and the public partition before accepting the paper.
 import pandas as pd
 summary=pd.concat([pd.read_csv(ROOT/'results/public_routing_v1/policy_summary.csv'),pd.read_csv(ROOT/'results/reviewer_revision/fast_error_only_policy.csv'),pd.read_csv(ROOT/'results/reviewer_revision/constant_refiner_joint_policy.csv')],ignore_index=True).set_index('policy')
+new_timing=pd.read_csv(ROOT/'results/area_calibration_review/timing_summary.csv').set_index('policy')
+for key in summary.index:summary.loc[key,'ms_per_input']=new_timing.loc[key,'median_ms']
 labels={'fast_only':'Fast only','refine_all':'RF refine all','random_routing':'Random','clipping_rule':'Clipping rule','disagreement_only':'Disagreement','fast_error_only':r'Fast-error priority$\dagger$','constant_refiner_joint':r'Constant-R joint$\dagger$','error_router':'Error router'}
 for key,label in labels.items():
  row=summary.loc[key];expected=f'{label} & {row.area_mae_pp:.2f} & {100*row.auto_coverage:.0f} & {100*row.refine_rate:g} & {row.ms_per_input:.2f}'
@@ -91,7 +93,15 @@ floor=dense[dense.policy=='oracle'].set_index('accepted').mae_pp
 for _,row in dense.iterrows():assert row.mae_pp>=floor.loc[row.accepted]-1e-9
 at100=dense[(dense.policy=='error_router')&(dense.accepted==40)].iloc[0]
 assert abs(at100.mae_pp-5.158502607421875)<1e-10 and at100.refinements==10
-assert '5.16' in tex and '40.48' in tex and '135.40' in tex
+assert '5.16' in tex and '5.52' in tex and '3.52' in tex
+for block in re.findall(r'\\begin\{table\}.*?\\end\{table\}',tex,re.S):assert block.index('\\caption')>block.index('\\end{tabular}')
+
+area=pd.read_csv(ROOT/'results/area_calibration_review/area_baselines.csv').set_index('estimator')
+for key,label in [('development_mean','Development mean'),('development_median','Development median'),('calibrated_fast_OLS','Calibrated Fast (OLS)'),('raw_fast','Raw Fast'),('RF_all','RF all'),('error_router','Error router')]:
+ expected=f'{label} & {area.loc[key,"full_MAE_pp"]:.2f} & {area.loc[key,"fixed_router_75_MAE_pp"]:.2f}'
+ assert expected in tex,expected
+coincidence=json.loads((ROOT/'results/area_calibration_review/provenance.json').read_text())['coincidence_audit'];assert coincidence['equal_before_rounding'] is False
+assert tex.count('\\begin{table}')==4 and tex.count('\\begin{figure*}')==2
 
 result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','development_ablation':'5 source-parent-grouped folds; six predictor/target combinations verified','random_sensitivity_seeds':len(random),'pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')

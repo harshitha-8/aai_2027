@@ -1,0 +1,21 @@
+{
+  "post_hoc": true,
+  "selection": "OLS y ~ a0 with intercept; fit only original 56 development images; predictions clipped to [0,1]; no test tuning",
+  "calibrator": {
+    "slope": 0.10873864571716978,
+    "intercept": 0.05404187540309118
+  },
+  "reference_area_pct": {
+    "development_mean": 6.352621428571428,
+    "development_median": 3.966,
+    "test_mean": 8.86992,
+    "test_median": 5.2505999999999995
+  },
+  "coincidence_audit": {
+    "development_OOF_fast_error_training_fold_mean_MAE_pp": 7.696389993383897,
+    "test_raw_fast_measurement_MAE_pp": 7.702079589843749,
+    "equal_before_rounding": false
+  },
+  "matched_coverage": "same 30 images selected by the frozen original router; no independent acceptance policy learned for calibration; not standalone calibrated routing",
+  "models_unchanged_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c"
+}

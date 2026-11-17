@@ -1,0 +1,13 @@
+{
+  "image": "images/boll_008_005.jpg",
+  "split": "test",
+  "selection": "first cached test row, for processing illustration only",
+  "source_sha256": "7c86354d24ad0d1da9bca8baa939f3d1686a04484146e3cc1e8358b89e229b19",
+  "native_size": [
+    500,
+    500
+  ],
+  "fast_fraction": 0.06878662109375,
+  "refined_fraction": 0.032392,
+  "license": "CC BY 4.0, Adke et al. 2022, Figshare 19665096.v1"
+}

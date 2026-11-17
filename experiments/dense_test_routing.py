@@ -24,7 +24,10 @@ df=pd.DataFrame(rows);df.to_csv(O/'dense_curves.csv',index=False)
 # Existing operating points must reproduce exactly (bootstrap RNG intentionally recorded separately).
 old=pd.read_csv(B/'risk_coverage.csv')
 for row in old[old.policy=='error_router'].itertuples():assert abs(df[(df.policy=='error_router')&(df.accepted==row.accepted)].mae_pp.iloc[0]-row.area_mae_pp)<1e-10
-s=pd.concat([pd.read_csv(B/'policy_summary.csv'),pd.read_csv(R/'results/reviewer_revision/fast_error_only_policy.csv'),pd.read_csv(R/'results/reviewer_revision/constant_refiner_joint_policy.csv')]);s.to_csv(O/'compute_operating_points.csv',index=False)
+s=pd.concat([pd.read_csv(B/'policy_summary.csv'),pd.read_csv(R/'results/reviewer_revision/fast_error_only_policy.csv'),pd.read_csv(R/'results/reviewer_revision/constant_refiner_joint_policy.csv')]);timing_file=R/'results/area_calibration_review/timing_summary.csv'
+if timing_file.exists():
+ timing=pd.read_csv(timing_file).set_index('policy');s['ms_per_input']=[timing.loc[k,'median_ms'] for k in s.policy]
+s.to_csv(O/'compute_operating_points.csv',index=False)
 a=actions[40];err=np.where(a=='R',e1,e0);paired={}
 for name,base in [('fast_only',e0),('refine_all',e1)]:
  d=base-err;boot=(weights@d)/weights.sum(1);paired[name]={'reference_minus_router_pp':float(d.mean()),'paired_parent_bootstrap_95':np.quantile(boot,[.025,.975]).tolist()}

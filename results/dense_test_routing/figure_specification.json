@@ -5,5 +5,5 @@
   "font": "Helvetica",
   "text_outlined": true,
   "min_stroke_pt": 0.5,
-  "caption_scope": "Both panels frozen 40-image test set; bands pointwise, assignment variability differs from parent-bootstrap uncertainty; compute markers use historical Table 2 timing; oracle unattainable"
+  "caption_scope": "Both panels frozen 40-image test set; bands pointwise, assignment variability differs from parent-bootstrap uncertainty; compute markers use five-block randomized-order timing medians/IQRs; oracle unattainable"
 }

@@ -1,26 +1,24 @@
 {
-  "review_date": "2026-11-17",
-  "pages": 6,
-  "paper_size": "US Letter",
+  "pages": 5,
+  "page_limit": 6,
+  "references": 20,
+  "figures": 2,
+  "tables": 4,
   "fresh_extracted_zip_compilation": "passed",
   "paper_text_matches_repository_pdf": true,
   "latex_warnings_or_overflows": [],
   "all_fonts_embedded": true,
-  "type3_fonts": false,
-  "bibliography_entries": 26,
-  "active_figures": 4,
-  "tables": 3,
-  "figure_pages": {
-    "architecture": 2,
-    "acquisition_map": 3,
-    "measured_plots": 4,
-    "UAV_gallery": 5
-  },
-  "ablation_table_page": 4,
-  "reference_font": "standard 10 pt",
-  "zip_bytes": 2156686,
-  "zip_sha256": "7258614c46b00a6a3cd775cf141d15b84205e59a3d2a497089f788954ea55759",
-  "visual_inspection": "All six final page renders inspected; no overlaps, clipped labels or empty result panels detected.",
-  "pdf_sha256": "377954980eace9d17b807af4d8bcd1fa6c5d0a9b6a58c45423640c718d04f486",
-  "figure3": "test-only, 40 coverage counts; outlined Helvetica; no figure font resources"
+  "CID_IdentityH_Type3_fonts": false,
+  "URI_annotations_or_bookmarks": false,
+  "paper_size": "US Letter",
+  "table_captions": "all below tables",
+  "pdf_header": "%PDF-1.7",
+  "zip_bytes": 1217131,
+  "zip_sha256": "883e1d42b17929d2de6840ab4d8d1c640ff64e34c0829e4b0bb353aba647e721",
+  "pdf_sha256": "bbf0f21a297148f441b5963a11aa19f2fed23bf8c8a14b1ea72a3a9e9769f37e",
+  "remaining_empirical_limits": [
+    "40 test images/22 source groups",
+    "weak fixed base estimators",
+    "no local lint reference masks or specialist outcomes"
+  ]
 }
