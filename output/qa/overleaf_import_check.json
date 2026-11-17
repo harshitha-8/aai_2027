@@ -13,9 +13,9 @@
   "CID_IdentityH_Type3_fonts": false,
   "URI_annotations_or_bookmarks": false,
   "table_captions": "below tables",
-  "zip_bytes": 2444226,
-  "zip_sha256": "741d281a6ee5c872f12c1cc869bfdf8b0c48b4fb50a5cc4d16cacb7efadaa5de",
-  "pdf_sha256": "4952d8209fc90f084d1f389319cd4def442f96259b514ae597adae81435b8c1e",
+  "zip_bytes": 2444170,
+  "zip_sha256": "e59caaf431f563347eb50b769d308eee547b3d088f687ac6fdcb0eaadc01884d",
+  "pdf_sha256": "1f62af1dee06d170cc8beeb9d275bc05569aa1e8d276aa2c122ac3f0dbf09fa3",
   "reviewer_bundle_cached_replay": "passed",
   "repository_visibility_changed": false,
   "unresolved_author_action": "Share reviewer reproduction bundle with submission or provide approved accessible code delivery; no conference upload performed."
