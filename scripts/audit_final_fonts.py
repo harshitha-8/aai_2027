@@ -19,7 +19,7 @@ for name in ['verification_pipeline','public_refinement_analysis','local_uav_pre
  path=ROOT/'manuscript/figures'/f'{name}.pdf';rm=PDFResourceManager();device=Collector(rm);interpreter=PDFPageInterpreter(rm,device)
  with path.open('rb') as f:
   for page in PDFPage.get_pages(f):interpreter.process_page(page)
- normal=[x for x in device.records if not x['math_script']];scale=504/float(PdfReader(path).pages[0].mediabox.width);bad=[x for x in normal if x['effective_pdf_pt']*scale<8.94]
+ normal=[x for x in device.records if not x['math_script']];scale=(243 if name=='public_refinement_analysis' else 504)/float(PdfReader(path).pages[0].mediabox.width);bad=[x for x in normal if x['effective_pdf_pt']*scale<8.94]
  results[name]={'minimum_normal_label_pdf_pt':round(min(x['effective_pdf_pt'] for x in normal),4),'paper_inclusion_scale':round(scale,6),'minimum_final_label_pdf_pt':round(min(x['effective_pdf_pt'] for x in normal)*scale,4),'nominal_kit_minimum_TeX_pt':9,'TeX_to_PDF_point_conversion':72/72.27,'normal_glyphs':len(normal),'mathematical_subscript_glyphs':len(device.records)-len(normal),'undersized_normal_glyphs':bad[:20]}
  assert not bad,(name,bad[:10])
 (ROOT/'output/qa/figure_font_audit.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results,indent=2))

@@ -6,7 +6,7 @@ Current progress: November 16, 2026. The six-page professor-review paper is [`ou
 
 Read the [point-by-point review response](docs/REVIEW_RESPONSE.md), [citation audit](docs/CITATION_AUDIT.md), and [full reproducibility details](docs/REPRODUCIBILITY.md). Added development headroom/cost profiles and two frozen-model controls are post-hoc; the constant-R control gives a competitive lower-compute trade-off. Local lint validation and specialist outcomes remain open.
 
-See [final review](docs/FINAL_REVIEW.md) and the [response to newly supplied prior-paper reviews](docs/PRIOR_REVIEWS_RESPONSE.md). Current Figure 3 is the full RGB/membership/Fast/RF layout; its shared/teal/orange memberships are checked from exact pixels. All active figure labels meet nominal 9 pt at final width. This is an AI-assisted author-review artifact with explicit evidence limits.
+See [final review](docs/FINAL_REVIEW.md) and the [response to newly supplied prior-paper reviews](docs/PRIOR_REVIEWS_RESPONSE.md). Current Figure 3 is the full RGB/membership/Fast/RF layout; its shared/teal/orange memberships are checked from exact pixels. All active figure labels meet nominal 9 pt at final width; references use standard 10 pt text. Architecture, measured plots and UAV comparisons are distributed across pages 2, 4 and 5. This is an AI-assisted author-review artifact with explicit evidence limits.
 
 ## What is complete
 
@@ -86,3 +86,7 @@ On the current machine, the working TeX binaries are under `/private/tmp/agriai-
 Independent local exposed-lint masks, physical plot/flight grouping, matched-target external transfer, specialist-backed error tolerances, and actual specialist task outcomes. The planned 48-crop local annotation set and two-specialist triage study remain unrun. Public whole-boll measurements cannot fill those gaps. No deployment gate or conference acceptance criterion is declared passed.
 
 Primary workshop theme: Applications and Real-World Deployment of AI, specifically reliability/benchmarking. Secondary theme: Decision Intelligence and Scalable AI Models. The [workshop call](https://agriai-workshop.github.io/aaai2027/) requires six pages including references and single-blind authorship. A repository push is not a conference submission; no external submission has been made.
+
+## Optional feature-map exploration
+
+[Decision and interpretation](docs/FEATURE_VISUALIZATION_DECISION.md): real PCA/t-SNE visualizations of 1,346 saved frozen DINOv2 embeddings, with source-folder and stage colouring plus sensitivity checks. PNG/SVG outputs are under `output/exploration/`; coordinates and parameters under `results/feature_visualization/`. This is an acquisition-audit exploration and is not inserted into the six-page submission or treated as measurement validation.

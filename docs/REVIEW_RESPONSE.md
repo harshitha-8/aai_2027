@@ -1,3 +1,5 @@
+> Latest presentation pass fixes uneven bibliography-entry spacing using standard 10 pt references and natural template flow. Figures are distributed across pages 2, 4 and 5. The measured plot is now a single-column figure with no in-panel count/sample-size headings; those facts remain in caption/prose. No detector-evasion or human-only-authorship claim is made.
+
 > Current final revision: active Figure 3 is the fuller RGB/membership/Fast/RF gallery, with explicit overlap counts and nominal 9 pt labels at final size. Main paper has 25 relevant references. New prior-paper reviews are mapped in PRIOR_REVIEWS_RESPONSE.md; FINAL_REVIEW.md records remaining evidence gaps. Earlier counts/layout descriptions below are historical.
 
 > Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.

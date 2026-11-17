@@ -21,5 +21,5 @@
   "completed_local_lint_masks": 0,
   "visual_inspection": "Manual page-render inspection is separate; this script checks structure and numerical consistency.",
   "research_status": "Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.",
-  "pdf_sha256": "3a2e7e7c7a912829431e4a9b0a9e2b05a5f65c788a0924cb1cfe41acda97d661"
+  "pdf_sha256": "273cc38f6a8bab288725fac8e213e169499a7975fa0067253d65468a7ee75a85"
 }

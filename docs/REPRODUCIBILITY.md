@@ -1,3 +1,5 @@
+> Latest layout: standard 10 pt references; architecture on page 2, single-column measurement plots beside the results on page 4, full UAV gallery on page 5. The plot source width is 3.375 inches and its native 9.2 pt labels are not reduced. Counts/sample sizes moved to prose/caption without changing measurements. Earlier 9 pt bibliography and wide plot descriptions below are historical.
+
 > Current final build: six pages, 25 cited references, final-width figure fonts at least nominal 9 pt, 9 pt references as permitted by the author kit. Figure 3 uses the full gallery, not the historical compact layout. Active architecture source is verification_architecture_paper.tex plus its matching paper_picture file. See FINAL_REVIEW.md for current checks.
 
 > Current architecture update: the active figure now follows the requested five-stage PlotNeuralNet-based layout with own UAV images, consistent colours and conditional dashed RF path. See ARCHITECTURE_OVERLEAF.md. Earlier no-PlotNeuralNet design descriptions below are historical; numerical results are unchanged.

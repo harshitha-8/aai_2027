@@ -1,0 +1,97 @@
+{
+  "scope": "Exploratory feature-space visualization of original local full-image embeddings, not the 512px tile masks or independent crop-state labels.",
+  "n": 1346,
+  "feature_shape": [
+    1346,
+    384
+  ],
+  "pre": 680,
+  "post": 666,
+  "encoder": {
+    "model": "facebook/dinov2-small",
+    "resolved_commit": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "torch": "2.15.0",
+    "transformers": "4.57.1",
+    "device": "cpu",
+    "fine_tuning": false,
+    "embedding_seconds_all_variants": 74.2386128750004
+  },
+  "features_sha256": "7cc66710ea2743697f1cf2a04ce3d14d29e7536135eb948ccbcf6e891fa78075",
+  "sample_ids_sha256": "538e3aa50eb7247093193485b7fbae1aa34b462aea7b10086b0b17bbefdeb66e",
+  "fit": "L2-normalize original frozen DINOv2 class tokens, unsupervised PCA to 50 components, then t-SNE. No folder/stage labels supplied to either fit.",
+  "PCA_first_two_variance_fraction": 0.5157047510147095,
+  "PCA_50_variance_fraction": 0.9511852264404297,
+  "tsne": {
+    "primary_perplexity": 30,
+    "primary_chosen_before_fitting": true,
+    "max_iter": 1500,
+    "learning_rate": "auto",
+    "initialization": "pca",
+    "seed": 20261116,
+    "method": "barnes_hut",
+    "angle": 0.5,
+    "runs": [
+      {
+        "perplexity": 15,
+        "seed": 20261116,
+        "KL_divergence": 0.8385490775108337,
+        "neighbour_preservation_at_10": 0.9883776613714247,
+        "seconds": 3.743395084005897
+      },
+      {
+        "perplexity": 30,
+        "seed": 20261116,
+        "KL_divergence": 0.7490378618240356,
+        "neighbour_preservation_at_10": 0.9885890690078973,
+        "seconds": 4.072418209005264
+      },
+      {
+        "perplexity": 50,
+        "seed": 20261116,
+        "KL_divergence": 0.6534050703048706,
+        "neighbour_preservation_at_10": 0.988288262632388,
+        "seconds": 5.031116208003368
+      }
+    ]
+  },
+  "folder_colour_key": {
+    "F1": {
+      "folder": "205_Post_Def_rgb",
+      "colour": "#345A80",
+      "n": 203
+    },
+    "F2": {
+      "folder": "Part_one_pre_def_rgb",
+      "colour": "#177D79",
+      "n": 340
+    },
+    "F3": {
+      "folder": "Post_def_rgb_part1",
+      "colour": "#B46732",
+      "n": 97
+    },
+    "F4": {
+      "folder": "part 2_pre_def_rgb",
+      "colour": "#79618E",
+      "n": 340
+    },
+    "F5": {
+      "folder": "part3_post_def_rgb",
+      "colour": "#C15C75",
+      "n": 340
+    },
+    "F6": {
+      "folder": "part4_post_def_rgb",
+      "colour": "#7A8A3A",
+      "n": 26
+    }
+  },
+  "sklearn": "1.9.1",
+  "limits": [
+    "Projection axes and orientation have arbitrary units.",
+    "t-SNE does not preserve all global distances or cluster sizes.",
+    "Source-folder association is not proof of crop recognition, defoliation causality or image-model shortcut mechanism.",
+    "The entire feature collection is visualized; this is not held-out predictive evaluation.",
+    "Selected public routing results and six-page manuscript are unchanged."
+  ]
+}

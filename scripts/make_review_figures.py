@@ -17,16 +17,23 @@ def save(fig,name):
    p=OUT/f'{name}.{ext}';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
  plt.close(fig)
 g=pd.read_csv(ROOT/'results/reviewer_revision/development_refinement_gain.csv');r=pd.read_csv(ROOT/'results/public_routing_v1/risk_coverage.csv')
-fig,axes=plt.subplots(1,2,figsize=(7,2.3));ax=axes[0]
-d=np.sort(g.delta_pp);ax.step(d,np.arange(1,len(d)+1)/len(d)*100,where='post',color='#177D79',lw=1.4);ax.axvline(0,color='#B46732',ls='--',lw=.8)
-ax.set(xlabel='Refinement benefit Δ (pp)',ylabel='Cumulative images (%)',title='(a) Development (n=56)',ylim=(0,102));ax.text(.36,.55,'44 harmed · 3 tied\n9 improved',transform=ax.transAxes,fontsize=9.2)
+# Single-column scientific figure: raw ECDF and four measured routing points.
+# Sample sizes/count summaries belong to the caption and results prose.
+fig,axes=plt.subplots(2,1,figsize=(3.375,3.7));ax=axes[0]
+d=np.sort(g.delta_pp)
+ax.step(d,np.arange(1,len(d)+1)/len(d)*100,where='post',color='#243648',lw=1.15)
+ax.axvline(0,color='#8A9299',ls=(0,(3,2)),lw=.7)
+ax.set(xlabel='Refinement benefit (pp)',ylabel='Cumulative (%)',ylim=(0,102),yticks=[0,25,50,75,100],xticks=[0,25,50,75])
 ax=axes[1]
 for pol,label,col,marker,ls in [('random_routing','Random','#345A80','o','--'),('clipping_rule','Clipping','#B46732','D',':'),('disagreement_only','Disagreement','#79618E','^','-.'),('error_router','Error router','#177D79','s','-')]:
- t=r[r.policy==pol].sort_values('auto_coverage');ax.plot(100*t.auto_coverage,t.area_mae_pp,label=label,color=col,marker=marker,ms=3,lw=.9,ls=ls)
+ t=r[r.policy==pol].sort_values('auto_coverage');ax.plot(100*t.auto_coverage,t.area_mae_pp,label=label,color=col,marker=marker,ms=3.7,mfc='white',mew=.8,lw=.9,ls=ls)
  if pol=='error_router':ax.errorbar(100*t.auto_coverage,t.area_mae_pp,yerr=[t.area_mae_pp-t.mae_parent_bootstrap_lo,t.mae_parent_bootstrap_hi-t.area_mae_pp],fmt='none',ecolor=col,lw=.6,capsize=2)
-ax.set(xlabel='Automated coverage (%)',ylabel='Accepted-area MAE (pp)',title='(b) Test (40 images; 22 parents)',xticks=[25,50,75,100],ylim=(0,10));handles,labels=ax.get_legend_handles_labels();fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.55,1.0),ncol=4,frameon=False,fontsize=9.2,handlelength=1.5,columnspacing=1.1)
-for ax in axes:ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',color='#EDF0F3',lw=.5);ax.tick_params(labelsize=9.2);ax.title.set_fontsize(9.2)
-fig.subplots_adjust(left=.095,right=.99,bottom=.26,top=.73,wspace=.39);save(fig,'public_refinement_analysis')
+ax.set(xlabel='Automated coverage (%)',ylabel='Area MAE (pp)',xticks=[25,50,75,100],yticks=[0,2,4,6,8,10],ylim=(0,10))
+ax.legend(frameon=False,ncol=2,fontsize=9.2,loc='upper center',bbox_to_anchor=(.5,1.37),handlelength=1.6,columnspacing=.9)
+for ax in axes:
+ ax.spines[['top','right']].set_visible(False);ax.tick_params(labelsize=9.2,length=3,width=.7);ax.grid(False)
+ ax.xaxis.label.set_size(9.2);ax.yaxis.label.set_size(9.2)
+fig.subplots_adjust(left=.20,right=.97,bottom=.13,top=.97,hspace=.92);save(fig,'public_refinement_analysis')
 # Every shown mask is a real model output; GT is released manual polygon union.
 manifest=pd.read_csv(ROOT/'results/public_routing_v1/manifest.csv').set_index('image');dev=pd.read_csv(ROOT/'results/public_routing_v1/dev_measurements.csv').set_index('image');info=json.loads((ROOT/'results/reviewer_revision/analysis.json').read_text());forest=joblib.load(ROOT/'results/public_routing_v1/public_models.joblib')['segmenter']
 fig,axes=plt.subplots(2,6,figsize=(7,2.7));provenance=[]

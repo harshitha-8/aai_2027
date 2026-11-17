@@ -25,26 +25,33 @@ harshitha.manjunatha@utdallas.edu
 \begin{document}
 \maketitle
 \begin{abstract}
-Cotton scouting requires deciding whether a fast image-derived area estimate should be retained, refined or withheld. We investigate action-specific error prediction for this decision. An audit of 1,346 UAV images finds that acquisition metadata alone predict supplied defoliation labels perfectly, motivating pixel-referenced evaluation. On a separate public whole-boll dataset, routing achieves 3.74 percentage-point area MAE on 40 held-out images at 75\% automated coverage and a 25\% refinement allowance, compared with 4.51 for fixed-seed random routing. The paired uncertainty interval includes zero, and a simpler post-hoc policy is competitive with much less computation. Refinement improves mean development error while harming most individual cases; lower area error also need not improve mask overlap. A local UAV gallery illustrates prediction differences without reference annotations. These exploratory findings support measurement-specific verification rather than treating acquisition-label accuracy or transformation agreement as evidence of reliable agricultural decisions.
+Cotton scouting requires deciding whether a fast image-derived area estimate should be retained, refined or withheld. We investigate action-specific error prediction for this decision. An audit of 1,346 UAV images finds that acquisition metadata alone predict supplied defoliation labels perfectly, motivating pixel-referenced evaluation. On a separate public whole-boll dataset, routing achieves 3.74 percentage-point area MAE on 40 held-out images at 75\% automated coverage and a 25\% refinement allowance, compared with 4.51 for fixed-seed random routing. The paired uncertainty interval includes zero, and a simpler post-hoc policy is competitive with much less computation. Refinement improves mean development error while harming most individual cases; lower area error also need not improve mask overlap. A local UAV gallery illustrates prediction differences without reference annotations. These findings show why acquisition classification, transformation agreement and agricultural measurement accuracy require separate evaluation.
 \end{abstract}
 
 \section{Introduction}
 UAV measurements of exposed cotton are affected by illumination, occlusion, resolution and background. Before including a measurement in a scouting report, a system needs evidence about its error and the value of further processing. We ask whether inexpensive diagnostics can allocate refinement and inspection better than simple policies under the same action allowances.
 
-The intended task is measurement-quality triage, rather than hidden-boll inventory, yield estimation or harvest advice. A local acquisition audit, motivated by shortcut learning \citep{geirhos2020} and leakage \citep{kapoor2023}, tests whether folder-label accuracy validates crop recognition. A separate public polygon-labelled experiment evaluates actual area errors and routing. Its whole-boll annotations include shells; they do not provide exposed-lint ground truth for local UAV images. We contribute an acquisition audit and an executable verification comparison with action-specific errors, resource measurements and negative controls.
+The intended task is measurement-quality triage, rather than hidden-boll inventory, yield estimation or harvest advice. A local acquisition audit, motivated by shortcut learning \citep{geirhos2020} and leakage \citep{kapoor2023}, tests whether folder-label accuracy validates crop recognition. A separate public polygon-labelled experiment evaluates actual area errors and routing. Its whole-boll annotations include shells; they do not provide exposed-lint ground truth for local UAV images. We contribute an acquisition audit and an executable verification comparison with action-specific errors, resource measurements and negative controls. Figure~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
+\caption{Budgeted verification pipeline. Our unpaired pre/post-defoliation UAV tiles illustrate the input; the post-defoliation tile supplies displayed predictions. Preview diagnostics drive error prediction and allocation. Native RF runs only if selected. Learned stages are evaluated on the separate public benchmark; these local illustrations have no reference masks.}
+\label{fig:pipeline}
+\end{figure*}
 
 \section{Related Work}
 \paragraph{Agricultural measurement.}
-Cotton yield estimation from a remotely sensed boll index \citep{shi2022}, extraction before/after defoliation \citep{su2026}, compact-attention detection \citep{bairi2024} and video tracking \citep{tan2026} already address cotton monitoring and counting. AgriQFS studies cotton defoliation classification through quantum-classical feature selection \citep{manjunatha2026agriqfs}. Our target is area-error verification, not another classifier or a claim that canopy removal reveals more cotton.
+Cotton yield estimation from a remotely sensed boll index \citep{shi2022}, extraction before/after defoliation \citep{su2026}, compact-attention detection \citep{bairi2024} and video tracking \citep{tan2026} already address cotton monitoring and counting. AgriQFS studies cotton defoliation classification through quantum-classical feature selection \citep{manjunatha2026agriqfs}. The present study evaluates whether predicted measurement errors can guide selective reprocessing.
 
-Agri-FM+ learns agricultural representations \citep{nahian2025}; AgroGPT supports vision-language interaction \citep{awais2025}; AgMMU benchmarks multimodal understanding \citep{gauba2025}. None supplies reference cotton pixels merely by generating a description. Agricultural vision studies evaluate yield \citep{li2026} or expert-referenced mapping \citep{soler2024}; BloomBench and apple counting provide workshop precedents for task-relevant evaluation \citep{vanbree2026,ramirez2026}. Their scores are not comparable to ours; validation groups must match the generalization claim \citep{roberts2017}.
+Agri-FM+ learns agricultural representations \citep{nahian2025}; AgroGPT supports vision-language interaction \citep{awais2025}; AgMMU benchmarks multimodal understanding \citep{gauba2025}. Their outputs cannot substitute for independently annotated foreground masks. Agricultural vision studies evaluate yield \citep{li2026} or expert-referenced mapping \citep{soler2024}; BloomBench and apple counting provide workshop precedents for task-relevant evaluation \citep{vanbree2026,ramirez2026}. Their scores are not comparable to ours; validation groups must match the generalization claim \citep{roberts2017}.
 
 \paragraph{Selective prediction and computation.}
-Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. The three actions are not new. We test action-specific measurement errors against a single unreliability score, without inheriting a risk guarantee. Slicing-aided inference preserves detail for small objects \citep{akyon2022}, but does not establish that our refiner helps. Beyond Green uses annotation-free counting robustness metrics \citep{manjunatha2026beyondgreen}; here consistency is only an error-prediction feature. Frozen DINOv2 \citep{oquab2024} supplies acquisition probes, not methodological novelty.
+Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. Slicing-aided inference preserves detail for small objects \citep{akyon2022}, but does not establish that our refiner helps. Beyond Green uses annotation-free counting robustness metrics \citep{manjunatha2026beyondgreen}; here consistency is only an error-prediction feature. Frozen DINOv2 \citep{oquab2024} supplies acquisition probes, not methodological novelty.
 
 \section{Data and Completed Diagnostic Study}
 \subsection{Collection and Provenance}
-The local UAV collection has 1,549 paths and 1,346 SHA256-unique images: 680 from pre-defoliation and 666 from post-defoliation folders. Unique counts are 340 in each pre folder and 203, 97, 340, and 26 in the four post folders. Lexicographically sorted paths assign each hash to its first folder; all 203 repeated hashes share the post label. Headers report $5280\times3956$ pixels and September 29, 2025 capture dates. These supplied defoliation labels describe directories, not independently adjudicated crop states. Physical plot identities, overlap, and mappings to previously reported AgriQFS annotations remain unavailable. Exact deduplication cannot remove overlapping views.
+The local UAV collection has 1,549 paths and 1,346 SHA256-unique images: 680 from pre-defoliation and 666 from post-defoliation folders. Unique counts are 340 in each pre folder and 203, 97, 340, and 26 in the four post folders. Lexicographically sorted paths assign each hash to its first folder; all 203 repeated hashes share the post label. Headers report $5280\times3956$ pixels and September 29, 2025 capture dates. The pre/post categories are directory labels; treatment states have not been independently verified. Physical plot identities, overlap, and mappings to previously reported AgriQFS annotations remain unavailable. Exact deduplication cannot remove overlapping views.
 
 \subsection{Probe Protocol and Findings}
 Each of eight splits withholds one of two pre folders and one of four post folders. Table~\ref{tab:diagnostic} reports the unweighted mean of split-level balanced accuracies, not pooled predictions. The accompanying reproducibility note lists all eight pairs. Four RGB features are excess-green standard deviation, log-transformed mean red/blue ratio, mean blue, and positive-excess-green fraction. DINOv2-small class-token features use frozen checkpoint revision \texttt{ed25f3a}, after JPEG draft decoding and a $256\times256$ RGB resize.
@@ -83,12 +90,7 @@ where $v=(r+g+b)/3$, $s=(\max(r,g,b)-\min(r,g,b))/(\max(r,g,b)+10^{-6})$, and $e
 
 The public refiner $F_1$ is a random-forest pixel classifier \citep{breiman2001} on native $500\times500$ images. It has 32 trees, maximum depth 12, minimum leaf size 10, square-root feature subsampling, one worker, and fixed seed 20261116. Training uniformly samples at most 1,024 pixels per training image, without class reweighting. Ten features comprise normalized RGB, $9\times9$ local RGB means, local grayscale standard deviation, normalized coordinates, and excess green. A fixed 0.5 probability threshold produces the mask and fraction $a_1$. This is a supervised whole-boll refiner, not a trained local lint model or a new architecture.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Budgeted verification pipeline. Our unpaired pre/post-defoliation UAV tiles illustrate the input; the post-defoliation tile supplies displayed predictions. Preview diagnostics drive error prediction and allocation. Native RF runs only if selected. Learned stages are evaluated on the separate public benchmark; these local illustrations have no reference masks.}
-\label{fig:pipeline}
-\end{figure*}
+
 
 \subsection{Error Prediction and Batch Allocation}
 Nine preview features $q(I)$ comprise $a_0$, mean RGB, excess-green variability, grayscale Laplacian variance, clipped-pixel fraction, threshold sensitivity, and intensity disagreement. Sensitivity varies the fixed intensity cutoff between 150 and 170; disagreement compares $a_0$ with intensity multipliers 0.8 and 1.2. These are diagnostics, not calibrated confidence intervals.
@@ -101,7 +103,7 @@ Separate standard-scaled ridge regressors ($\alpha=1$) predict $e_k=|a_k-y|$, fo
 \end{equation}
 subject to exactly $Q$ automated outputs and at most $K$ refinements. At the main operating point, $Q=\lceil0.75n\rceil$, $K=\lfloor0.25n\rfloor$, and the fixed refinement penalty is $\lambda=0.001$ area-fraction units. A minimum-cost assignment over fast, refinement-capacity, and defer slots solves this finite batch problem. Unused refinement capacity can return a fast estimate when predicted benefit does not exceed the penalty.
 
-The call budget is hard; runtime and error are not bounded. All routing features precede refinement. The zero defer term excludes withheld measurements at fixed $Q$; it does not assume error-free inspection. Ridge predicts absolute error, not tolerance-violation probability. The penalty is fixed and its sensitivity untested; no optimality or operational reliability guarantee is claimed. Specialist outcomes remain unmeasured.
+The assignment enforces output and refinement counts; runtime and prediction error remain unconstrained. All routing features precede refinement. The zero defer term excludes withheld measurements at fixed $Q$; it does not assume error-free inspection. Ridge predicts absolute error, not tolerance-violation probability. The penalty is fixed and its sensitivity untested; no optimality or operational reliability guarantee is claimed. Specialist outcomes remain unmeasured.
 
 \section{Public Routing Experiment}
 \subsection{Data Separation and Reference Scope}
@@ -137,16 +139,16 @@ Error router & 3.74 & 75 & 25 & 31.45 \\
 \end{table}
 
 \subsection{Refinement Benefit and Cost}
-A review-triggered analysis of the 56 development images measures $\Delta_i=|a_{0i}-y_i|-|a_{1i}-y_i|$. Refinement improves nine images, harms 44, and ties on three (Figure~\ref{fig:benefit}). Mean benefit is $+2.32$ pp, but median benefit is $-1.08$ pp: a few large improvements dominate the mean. Development fast/refine-all MAEs are 7.05/4.73 pp. An unattainable oracle choosing the lower true error gives 3.06 pp at full coverage using at most 25\% refinement, establishing headroom without demonstrating learnability.
+A review-triggered analysis of the 56 development images measures $\Delta_i=|a_{0i}-y_i|-|a_{1i}-y_i|$. Refinement reduces area error in nine cases, increases it in 44, and leaves three unchanged (Figure~\ref{fig:benefit}). Mean benefit is $+2.32$ pp, but median benefit is $-1.08$ pp: a few large improvements dominate the mean. Development fast/refine-all MAEs are 7.05/4.73 pp. An unattainable oracle choosing the lower true error gives 3.06 pp at full coverage using at most 25\% refinement, establishing headroom without demonstrating learnability.
 
-Post-hoc warmed development profiles, including decoding, take 2.28 ms/input for fast estimation, 2.39 with clipping, 3.79 with intensity disagreement, and 4.58 with all preview features; native RF takes 129.19 ms. Thus diagnostics are cheaper than this refiner, which differs from the earlier threshold-only proposal. These measurements were not a pre-controller screening step. On test data, absolute-error prediction MAEs are 2.76/3.31 pp for fast/refined errors, versus 6.35/4.19 for constant development-mean predictions. This evaluates error regression, not calibrated failure probability.
+Post-hoc warmed development profiles, including decoding, take 2.28 ms/input for fast estimation, 2.39 with clipping, 3.79 with intensity disagreement, and 4.58 with all preview features; native RF takes 129.19 ms. Full preview diagnostics therefore cost substantially less than a native RF pass. This cost profile is post-hoc. On test data, absolute-error prediction MAEs are 2.76/3.31 pp for fast/refined errors, versus 6.35/4.19 for constant development-mean predictions. This evaluates error regression, not calibrated failure probability.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/public_refinement_analysis.pdf}
-\caption{Public refinement analysis. (a) Development-only refinement benefit; positive $\Delta$ favours RF. Most images are harmed despite positive mean benefit. (b) Test risk--coverage with refinement capped at 25\% of all inputs. Bars are source-parent bootstrap intervals for the error router; curves need not be monotone. Development headroom and test performance are separate analyses.}
+\includegraphics[width=\columnwidth]{figures/public_refinement_analysis.pdf}
+\caption{Public measurement verification. Top: empirical refinement benefit on 56 development images; positive values favour RF. Bottom: measured risk--coverage on 40 test images from 22 source-image groups, with refinement capped at 25\%. Bars show parent-bootstrap intervals for error routing; lines connect measured operating points.}
 \label{fig:benefit}
-\end{figure*}
+\end{figure}
 
 \subsection{Held-Out Results and Failure Modes}
 At 75\% coverage, error routing attains 3.74 pp MAE versus 4.51 for fixed-seed random, 5.43 for disagreement, and 7.94 for clipping (Table~\ref{tab:routing}). The random-minus-router difference is 0.77 pp, with paired parent-bootstrap 95\% interval $[-0.63,1.81]$. The router interval is $[2.53,5.49]$ pp. A single random seed and 22 test parents preclude a confirmed superiority claim.
@@ -165,14 +167,10 @@ At 50\% coverage, disagreement attains 2.73 pp versus 2.80 for error routing. Lo
 \section{Limitations and Agricultural Scope}
 This exploratory, single-collection whole-boll benchmark does not establish cross-dataset lint transfer, counting, yield, treatment effects or field readiness. Source-image IDs may not identify repeated plants. Small samples, correlated pixels and warmed single-thread timing limit generalization; cold-start, tail latency, energy and human labour are unmeasured.
 
-Local lint masks and physical plot groups remain missing. The 48 centre crops and proposed double annotations are feasibility materials, not a powered benchmark or public-router training data. Centre crops can omit difficult boundaries. Independent lint references and specialist comparisons of decision correctness and time are needed before assessing agronomic tolerances or deployment gates. Mean refinement benefit conceals frequent harm, and simpler policies remain competitive.
+Local lint masks and physical plot groups remain missing. The 48 centre crops and proposed double annotations are feasibility materials, not a powered benchmark or public-router training data. Centre crops can omit difficult boundaries. Independent lint references and specialist comparisons of decision correctness and time are needed before assessing agronomic tolerances or deployment gates. A lower mean error can coexist with worse estimates in most cases, and simpler policies remain competitive.
 
 \paragraph{Code and data availability.}
 Experiment code, split manifests, and numerical results are maintained at \url{https://github.com/harshitha-8/aai_2027}; public access is planned after acceptance. Public images and annotations are available at \url{https://doi.org/10.6084/m9.figshare.19665096.v1} (CC BY 4.0) \citep{adke2022}. Full local UAV images are not redistributed; selected crop illustrations appear in Figures~\ref{fig:pipeline} and~\ref{fig:failures}.
 
-% Author kit permits 9pt references when required by the page limit.
-\begingroup
-\small
 \bibliography{references}
-\endgroup
 \end{document}

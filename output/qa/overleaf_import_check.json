@@ -1,18 +1,16 @@
 {
   "status": "passed",
-  "fresh_compile": "passed",
   "pages": 6,
-  "zip_bytes": 1961755,
-  "zip_sha256": "8d8fbac7d13e3b89d4faf514d7ef65851bead285f77c2ee0ca860e8abe25779f",
   "references": 25,
+  "reference_font": "standard template 10 pt, natural entry spacing",
+  "zip_bytes": 1961027,
+  "zip_sha256": "a1b19a975ba91ce838bcfb26613166bede69444d798399807d063f4b4b8904b0",
   "fresh_archive_pdf_text_matches_repository_pdf": true,
-  "editable_architecture_in_paper_archive_compiles": true,
   "official_style_files_match_supplied_kit": true,
   "all_fonts_embedded": true,
   "letter_pages": true,
-  "annotation_objects": 0,
   "latex_undefined_or_overflow_warnings": [],
-  "visual_review": "All six current pages and active figure exports inspected; full RGB/membership/Fast/RF gallery, no clipped/overlapping labels.",
+  "visual_review": "All six final page renders inspected: architecture page 2; measured plots page 4 alongside results; UAV gallery page 5; uniform reference-entry spacing on pages 5\u20136. No clipped/overlapping plot labels.",
   "figure_font_audit": {
     "verification_pipeline": {
       "minimum_normal_label_pdf_pt": 8.9664,
@@ -30,7 +28,7 @@
       "minimum_final_label_pdf_pt": 9.2,
       "nominal_kit_minimum_TeX_pt": 9,
       "TeX_to_PDF_point_conversion": 0.9962640099626402,
-      "normal_glyphs": 226,
+      "normal_glyphs": 133,
       "mathematical_subscript_glyphs": 0,
       "undersized_normal_glyphs": []
     },
@@ -45,7 +43,6 @@
       "undersized_normal_glyphs": []
     }
   },
-  "figure_3_RF_only_pixels": 2206,
-  "figure_3_RF_only_pct": 0.14025370279947916,
-  "research_evidence_gaps": "Independent local lint masks, verified plots, cross-crop accuracy, calibrated fixed risk, specialist outcomes and field operational costs remain unmeasured."
+  "data_changes": "None. Same empirical development distribution, risk\u2013coverage points, masks and measured metrics.",
+  "authorship": "AI-assisted; no human-only certification or detector-evasion claim."
 }

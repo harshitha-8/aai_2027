@@ -21,7 +21,7 @@ The draft reports an exploratory public whole-boll verification experiment and a
 
 - Six US Letter pages including all figures, tables and references; author name, affiliation and email included for single-blind review.
 - Supplied aaai2027.sty and aaai2027.bst remain byte-identical. No prohibited layout packages or manual compression tricks.
-- Main text and captions retain 10 pt template formatting. Figure labels were rebuilt at final width and audited to meet nominal 9 pt (standard math subscripts excepted). References use the author kit's permitted 9 pt size because larger gallery/labels otherwise exceed six pages.
+- Main text and captions retain 10 pt template formatting. Figure labels were rebuilt at final width and audited to meet nominal 9 pt (standard math subscripts excepted). References now use the standard 10 pt size; improved float placement keeps the full gallery and measured plots within six pages.
 - Twenty-five cited bibliography records; all keys resolve and every entry is used. Four broad contextual references were removed (GNN yield, climate-transformer forecasting, WILDS, biodiversity DivShift) in favour of directly relevant cotton, agricultural-vision, selective-prediction and adaptive-inference context. Bibliography is alphabetic author–year via the provided BST.
 - Figure captions use descriptive sentence-case names: Budgeted verification pipeline; Public refinement analysis; UAV mask comparisons. Colours, rates, pp units and masks are defined consistently.
 - Citation metadata caveats remain documented: Agri-FM+ cites the explicitly identified CVF PDF edition because records disagree; Beyond Green is a poster, not an asserted archival proceedings paper; AgriQFS has verified DOI/publisher record, with its separate CID not independently confirmed. No missing fields are guessed.
@@ -34,3 +34,9 @@ See output/qa/ for the final font, source consistency, fresh-project compilation
 Review the PDF and confirm every author/affiliation/contact, original-publication overlap and ability to share selected crop derivatives. Determine whether the bounded exploratory contribution meets the intended submission strategy despite missing local annotations and stakeholder evidence. Follow any subsequent organizer-specific instructions; the current workshop website has submission/camera-ready details still TBA and specifies six pages including references.
 
 The manuscript is AI-assisted. It cannot truthfully be certified as 100% human-generated. Formatting/compilation success does not certify acceptance, oral selection, novelty over all literature, agronomic correctness or deployment readiness. No conference submission has been made.
+
+## Current presentation revision
+
+Architecture is queued alongside the conceptual overview and renders on page 2. The public measurement plots are a single-column figure beside the results on page 4. The full UAV gallery is on page 5 with references following in normal reading order. References use standard 10 pt text and natural entry spacing; no balancing package, manual page/column break, margin change, spacing override or style edit was introduced. The final column may end earlier under the template’s natural flow.
+
+The measured plot contains an empirical step distribution and four actual risk–coverage operating points per policy, with no fitted smoothing. In-panel count summaries, panel letters and sample-size headings were removed. Development/test sizes and the 22 source-image groups remain in the caption; 44 increased-error cases, nine decreased-error cases and three ties remain in the results. The prose was edited for clarity and academic flow, not to evade authorship detectors. AI assistance remains disclosed.
