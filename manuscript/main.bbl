@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{26}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -128,5 +128,10 @@ Tan, C.; Li, C.; and Sun, J. 2026.
 van Bree, R.; Marcos, D.; and Athanasiadis, I.~N. 2026.
 \newblock {BloomBench}: A Multi-Species Benchmark for Evaluating the Generalization of Fruit Tree Phenology Models.
 \newblock In \emph{First International Workshop on AI in Agriculture at AAAI}.
+
+\bibitem[{van~der Maaten and Hinton(2008)}]{vandermaaten2008}
+van~der Maaten, L.; and Hinton, G. 2008.
+\newblock Visualizing Data using {t-SNE}.
+\newblock \emph{Journal of Machine Learning Research}, 9(86): 2579--2605.
 
 \end{thebibliography}

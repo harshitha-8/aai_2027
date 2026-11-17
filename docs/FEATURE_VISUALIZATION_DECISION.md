@@ -4,7 +4,7 @@
 
 A plot similar in visual style to the supplied example is possible with our existing data. Actual figures have been generated from 1,346 SHA256-unique local-image DINOv2 feature vectors. No synthetic points, hand-drawn clusters, invented trajectories or supervised separation are used.
 
-Use these as **exploratory acquisition-audit visuals** or professor-review material. They do not replace mask-based error evaluation, matched-budget baselines or risk–coverage analysis. The six-page manuscript remains unchanged by this exploration; the preceding layout/reference-spacing revision is preserved.
+At the author's request, the highlighted-stage map is now included as Figure 2 on page 3 of the six-page paper. It remains an **exploratory acquisition-audit visual** and does not replace mask-based error evaluation, matched-budget baselines or risk–coverage analysis. All measured routing results remain unchanged.
 
 ## Files
 
@@ -29,7 +29,7 @@ The displayed pre/post-labelled images occupy distinct regions in the main map. 
 
 All 1,346 images are visualized together; this is not a held-out test or an unseen-farm evaluation. t-SNE axes/orientation are arbitrary, distant-cluster spacing is not a reliable physical/semantic distance, and different layouts are not before/after model-training results. The exploratory neighbour-preservation metric in provenance is not model confidence, crop-state accuracy or a calibrated reliability score. KL values across different perplexities are not a basis for declaring one agricultural model better.
 
-The current paper's stronger evidence remains the independent public masks, measured policies and explicit limits. If a feature map is incorporated later, use it to illustrate acquisition structure and disclose its scope. Do not label these blobs as correct/incorrect cotton detections, ground-truth boll classes, treatment effects or proof of oral-presentation merit.
+The current paper's stronger evidence remains the independent public masks, measured policies and explicit limits. The included map illustrates acquisition structure and discloses its scope. Do not label these blobs as correct/incorrect cotton detections, ground-truth boll classes, treatment effects or proof of oral-presentation merit.
 
 ## Suggested caption
 
@@ -47,3 +47,7 @@ The current paper's stronger evidence remains the independent public masks, meas
 | F6 | part4_post_def_rgb | 26 |
 
 Pre-defoliation: 680 images; post-defoliation: 666. These are supplied directory labels, not independently verified treatment states.
+
+## Paper export
+
+`scripts/make_feature_map_figure.py` redraws the saved perplexity-30 coordinates, without refitting, as `manuscript/figures/acquisition_feature_map.pdf` (7 × 2.15 inches). Both panels have identical limits, aspect and coordinates. Labels are 9.2 PDF points at final inclusion; F1–F6 are the folder colours above. Full source paths are not exposed in the figure. Paper figure provenance records the coordinate CSV hash. The source pipeline and all sensitivity projections remain available in the repository; fitting uses the full collection and is not held-out evaluation.

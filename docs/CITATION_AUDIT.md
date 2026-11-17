@@ -2,7 +2,7 @@
 
 # Citation and availability audit — November 16, 2026
 
-The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. The current paper has 25 cited records; older versions had 29. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
+The manuscript uses the provided aaai2027.bst: alphabetic author–year bibliography, not chronological order of first citation. The current paper has 26 cited records; older versions had 29. Compilation checks citation structure; it does not independently prove every publication claim. Unrelated self-citations were removed, not replaced with padding.
 
 ## Records specifically rechecked in this revision
 
@@ -31,3 +31,7 @@ Remaining references retain the earlier citation audit; no fresh independent cer
 ## Own-image architecture update
 
 Active Figure 1 now uses the author's own pre/post-labelled UAV crop derivatives, and is drawn in original TikZ without the PlotNeuralNet primitive. Its caption no longer cites Adke et al. for images. Figure 3 also uses own local crops. This does not remove the Adke et al. citation from the public quantitative benchmark, whose images, annotations and training target still originate from that release. Historical public figure files remain credited and are excluded from the active Overleaf dependencies. The legacy MIT source remains licensed in repository history; it is not required for the current architecture.
+
+## Added visualization reference
+
+Original publisher record checked: [van der Maaten and Hinton (2008), Visualizing Data using t-SNE](https://jmlr.org/papers/v9/vandermaaten08a.html), Journal of Machine Learning Research 9(86):2579–2605. Cited for the projection method, not for the cotton data, validation or original architecture. Coordinates are fitted unsupervised and folder colours are added afterward.

@@ -1,0 +1,43 @@
+{
+  "coordinates_sha256": "6ff62cb861ef5ab3d6f8de4e8304b5650a0f810035a9e0fa4ebfa9e80ae1d274",
+  "render_only": true,
+  "figure_inches": [
+    7,
+    2.15
+  ],
+  "font_pdf_pt": 9.2,
+  "folder_key": {
+    "F1": {
+      "folder": "205_Post_Def_rgb",
+      "colour": "#345A80",
+      "n": 203
+    },
+    "F2": {
+      "folder": "Part_one_pre_def_rgb",
+      "colour": "#177D79",
+      "n": 340
+    },
+    "F3": {
+      "folder": "Post_def_rgb_part1",
+      "colour": "#B46732",
+      "n": 97
+    },
+    "F4": {
+      "folder": "part 2_pre_def_rgb",
+      "colour": "#79618E",
+      "n": 340
+    },
+    "F5": {
+      "folder": "part3_post_def_rgb",
+      "colour": "#C15C75",
+      "n": 340
+    },
+    "F6": {
+      "folder": "part4_post_def_rgb",
+      "colour": "#7A8A3A",
+      "n": 26
+    }
+  },
+  "coordinates": "tsne_30_1, tsne_30_2",
+  "limits": "Exploratory full-collection acquisition view, not held-out prediction or measurement accuracy."
+}

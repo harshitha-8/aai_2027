@@ -1,6 +1,6 @@
 # Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
 
-Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 25 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
+Current progress: November 16, 2026. The six-page professor-review paper is [`output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf`](output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf). It has 26 cited sources and uses the supplied AAAI 2027 style. The manuscript is AI-assisted and requires author review; it is not certified human-generated or an accepted submission.
 
 **The pending routing table and risk–coverage panel are now replaced with executed public whole-boll experiments.** The local UAV exposed-lint target still has no independent masks, and specialist usefulness has not been tested. Do not relabel the public whole-boll annotations as lint ground truth.
 
@@ -45,7 +45,7 @@ The latest architecture matches the requested five-stage diagram, with consisten
 
 - [Overleaf source ZIP](releases/AgriAI2027_Overleaf_Source.zip): manuscript dependencies only, main.tex at the root, pdfLaTeX/BibTeX; far below 50 MB.
 - Editable figures: vector PDF, SVG and PNG under `manuscript/figures/`; active PlotNeuralNet-based architecture TikZ source under `figures_src/`.
-- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The five-stage PlotNeuralNet-based architecture and Figure 3 use own local pre/post-defoliation UAV crops. Public development failure examples remain in the repository; numerical benchmark results are unchanged.
+- [`docs/FIGURE_REDESIGN.md`](docs/FIGURE_REDESIGN.md): original artwork and provenance. The five-stage PlotNeuralNet-based architecture and Figure 4 use own local pre/post-defoliation UAV crops. Public development failure examples remain in the repository; numerical benchmark results are unchanged.
 - [`docs/TITLE_OPTIONS.md`](docs/TITLE_OPTIONS.md): historical title alternatives; the revised title above is current.
 
 The older editable-figure ZIP and historical planning notes describe earlier versions. The active manuscript, scripts and CSVs are authoritative. Raw private/public dataset images and masks, exact GPS inputs, reviews and download caches stay outside Git and Overleaf. Small illustrative thumbnails are embedded in the architecture figure and have source provenance.
@@ -87,6 +87,6 @@ Independent local exposed-lint masks, physical plot/flight grouping, matched-tar
 
 Primary workshop theme: Applications and Real-World Deployment of AI, specifically reliability/benchmarking. Secondary theme: Decision Intelligence and Scalable AI Models. The [workshop call](https://agriai-workshop.github.io/aaai2027/) requires six pages including references and single-blind authorship. A repository push is not a conference submission; no external submission has been made.
 
-## Optional feature-map exploration
+## Included acquisition feature map
 
-[Decision and interpretation](docs/FEATURE_VISUALIZATION_DECISION.md): real PCA/t-SNE visualizations of 1,346 saved frozen DINOv2 embeddings, with source-folder and stage colouring plus sensitivity checks. PNG/SVG outputs are under `output/exploration/`; coordinates and parameters under `results/feature_visualization/`. This is an acquisition-audit exploration and is not inserted into the six-page submission or treated as measurement validation.
+[Decision and interpretation](docs/FEATURE_VISUALIZATION_DECISION.md): real PCA/t-SNE visualizations of 1,346 saved frozen DINOv2 embeddings, with source-folder and stage colouring plus sensitivity checks. PNG/SVG outputs are under `output/exploration/`; coordinates and parameters under `results/feature_visualization/`. The highlighted-stage map is now Figure 2 on page 3 of the six-page paper, rendered from saved coordinates by `scripts/make_feature_map_figure.py`. Both panels share coordinates and distinguish acquisition folders; it is not measurement validation or a transfer result. Architecture, measured plots and full UAV comparisons remain on pages 2, 4 and 5.

@@ -1,48 +1,21 @@
 {
-  "status": "passed",
   "pages": 6,
-  "references": 25,
-  "reference_font": "standard template 10 pt, natural entry spacing",
-  "zip_bytes": 1961027,
-  "zip_sha256": "a1b19a975ba91ce838bcfb26613166bede69444d798399807d063f4b4b8904b0",
-  "fresh_archive_pdf_text_matches_repository_pdf": true,
-  "official_style_files_match_supplied_kit": true,
+  "paper_size": "US Letter",
+  "fresh_extracted_zip_compilation": "passed",
+  "paper_text_matches_repository_pdf": true,
+  "latex_warnings_or_overflows": [],
   "all_fonts_embedded": true,
-  "letter_pages": true,
-  "latex_undefined_or_overflow_warnings": [],
-  "visual_review": "All six final page renders inspected: architecture page 2; measured plots page 4 alongside results; UAV gallery page 5; uniform reference-entry spacing on pages 5\u20136. No clipped/overlapping plot labels.",
-  "figure_font_audit": {
-    "verification_pipeline": {
-      "minimum_normal_label_pdf_pt": 8.9664,
-      "paper_inclusion_scale": 0.999935,
-      "minimum_final_label_pdf_pt": 8.9658,
-      "nominal_kit_minimum_TeX_pt": 9,
-      "TeX_to_PDF_point_conversion": 0.9962640099626402,
-      "normal_glyphs": 482,
-      "mathematical_subscript_glyphs": 8,
-      "undersized_normal_glyphs": []
-    },
-    "public_refinement_analysis": {
-      "minimum_normal_label_pdf_pt": 9.2,
-      "paper_inclusion_scale": 1.0,
-      "minimum_final_label_pdf_pt": 9.2,
-      "nominal_kit_minimum_TeX_pt": 9,
-      "TeX_to_PDF_point_conversion": 0.9962640099626402,
-      "normal_glyphs": 133,
-      "mathematical_subscript_glyphs": 0,
-      "undersized_normal_glyphs": []
-    },
-    "local_uav_predictions": {
-      "minimum_normal_label_pdf_pt": 9.2,
-      "paper_inclusion_scale": 1.0,
-      "minimum_final_label_pdf_pt": 9.2,
-      "nominal_kit_minimum_TeX_pt": 9,
-      "TeX_to_PDF_point_conversion": 0.9962640099626402,
-      "normal_glyphs": 320,
-      "mathematical_subscript_glyphs": 0,
-      "undersized_normal_glyphs": []
-    }
+  "type3_fonts": false,
+  "bibliography_entries": 26,
+  "active_figures": 4,
+  "figure_pages": {
+    "architecture": 2,
+    "acquisition_map": 3,
+    "measured_plots": 4,
+    "UAV_gallery": 5
   },
-  "data_changes": "None. Same empirical development distribution, risk\u2013coverage points, masks and measured metrics.",
-  "authorship": "AI-assisted; no human-only certification or detector-evasion claim."
+  "reference_font": "standard 10 pt",
+  "zip_bytes": 2127529,
+  "zip_sha256": "45e5e0e2d50efd902f9643f64099dfce120f8de56ffdd27916f5861d2d46f501",
+  "visual_inspection": "All six page renders inspected; no overlap or clipped labels detected."
 }
