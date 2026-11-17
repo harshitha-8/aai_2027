@@ -31,6 +31,7 @@ bx.set_xscale('log');bx.set(xlim=(1.9,175),ylim=(2,9.3),xticks=[3,10,30,100],xla
 for a in [ax,bx]:a.spines[['top','right']].set_visible(False);a.tick_params(labelsize=9.2,length=2.5)
 fig.savefig(O/'public_refinement_analysis.png',dpi=300)
 fig.savefig(O/'public_refinement_analysis.svg')
+svg=O/'public_refinement_analysis.svg';svg.write_text('\n'.join(x.rstrip() for x in svg.read_text().splitlines())+'\n')
 plt.close(fig)
 drawing=svg2rlg(str(O/'public_refinement_analysis.svg'));renderPDF.drawToFile(drawing,str(O/'public_refinement_analysis.pdf'))
 # svg2rlg adds an unused default font; remove it after asserting every glyph is a path.
