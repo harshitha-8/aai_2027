@@ -19,9 +19,9 @@ class Collector(PDFPageAggregator):
   if text.strip():self.records.append({'text':text,'font':name,'effective_pdf_pt':size,'math_script':bool(re.search(r'CM(?:R|MI|SY)[567](?:\b|$)',name))})
   return super().render_char(matrix,font,fontsize,scaling,rise,cid,ncs,graphicstate)
 results={}
-for name in ['verification_pipeline','public_refinement_analysis','reference_estimate_scatter','public_test_cases','uav_acquisition_strip']:
- if name in ['public_refinement_analysis','reference_estimate_scatter','public_test_cases','uav_acquisition_strip']:
-  spec=json.loads((ROOT/('results/dense_test_routing/figure_specification.json' if name=='public_refinement_analysis' else 'results/private_uav_strip/acquisition_strip_selection.json' if name=='uav_acquisition_strip' else 'results/completion_review/figure_specifications.json')).read_text());assert spec['text_outlined'] and spec.get('minimum_text_pdf_pt',9.2)>=(8 if name=='public_refinement_analysis' else 9)
+for name in ['verification_pipeline','public_refinement_analysis','reference_estimate_scatter','public_test_cases']:
+ if name in ['public_refinement_analysis','reference_estimate_scatter','public_test_cases']:
+  spec=json.loads((ROOT/('results/dense_test_routing/figure_specification.json' if name=='public_refinement_analysis' else 'results/private_uav_strip/acquisition_strip_selection.json' if name=='uav_acquisition_strip' else 'results/completion_review/figure_specifications.json')).read_text());assert spec['text_outlined'] and spec.get('minimum_text_pdf_pt',9.2)>=(7 if name=='public_refinement_analysis' else 9)
   results[name]={'text_outlined':True,'source_font':spec['font'],'minimum_final_label_pdf_pt':spec.get('minimum_text_pdf_pt',9.2),'paper_inclusion_scale':1,'font_size_exception':spec.get('font_size_note'),'undersized_normal_glyphs':[]};continue
  path=ROOT/'manuscript/figures'/f'{name}.pdf';rm=PDFResourceManager();device=Collector(rm);interpreter=PDFPageInterpreter(rm,device)
  with path.open('rb') as f:

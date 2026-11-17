@@ -22,7 +22,7 @@ Author action: attach this archive as reviewer supplementary material if the sub
 '''
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  z.writestr('reproduce_cached.py',entry);z.writestr('README_REVIEWER.md',readme);z.writestr('requirements_recorded.txt','numpy==2.3.5\npandas==2.2.3\nscikit-learn==1.9.1\nscipy==1.18.1\nPillow==13.0.0\njoblib==1.6.0\n')
- for directory in ['results/public_routing_v1','results/reviewer_revision','results/comparative_review','results/area_calibration_review','results/completion_review','results/dense_test_routing','results/final_figure_review']:
+ for directory in ['results/public_routing_v1','results/reviewer_revision','results/comparative_review','results/area_calibration_review','results/completion_review','results/dense_test_routing','results/final_figure_review','results/interval_review']:
   for p in (R/directory).iterdir():
    if directory=='results/reviewer_revision' and p.name not in ['analysis.json','development_refinement_gain.csv','fast_error_only_policy.csv','fast_error_only_predictions.csv','constant_refiner_joint_policy.csv','constant_refiner_joint_predictions.csv','diagnostic_costs.csv']:continue
    if p.is_file() and not p.name.startswith('._') and p.suffix in ['.csv','.json','.joblib']:z.write(p,p.relative_to(R).as_posix())

@@ -7,4 +7,4 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$arch_tmp" v
 cp "$arch_tmp/verification_architecture_paper.pdf" ../manuscript/figures/verification_pipeline.pdf
 pdftoppm -scale-to 1800 -png -singlefile ../manuscript/figures/verification_pipeline.pdf ../manuscript/figures/verification_pipeline
 pdftocairo -svg ../manuscript/figures/verification_pipeline.pdf ../manuscript/figures/verification_pipeline.svg
-printf '%s\n' 'Built PlotNeuralNet-based TikZ architecture with evaluated public 500x500 input.'
+printf '%s\n' 'Built three-panel TikZ architecture with evaluated public 500x500 input.'

@@ -101,7 +101,7 @@ for key,label in [('development_mean','Development mean'),('development_median',
  expected=f'{label} & {area.loc[key,"full_MAE_pp"]:.2f} & {area.loc[key,"fixed_router_75_MAE_pp"]:.2f}'
  assert expected in tex,expected
 coincidence=json.loads((ROOT/'results/area_calibration_review/provenance.json').read_text())['coincidence_audit'];assert coincidence['equal_before_rounding'] is False
-assert tex.count('\\begin{table}')==4 and tex.count('\\begin{figure*}')==3 and tex.count('\\begin{figure}')==2
+assert tex.count('\\begin{table}')==3 and tex.count('\\begin{figure*}')==3 and tex.count('\\begin{figure}')==1
 assert 'public_test_cases.pdf' in tex and 'reference_estimate_scatter.pdf' in tex
 assert '\\label{alg:allocation}' in tex and r'\sum_i\mathbf{1}' in tex
 

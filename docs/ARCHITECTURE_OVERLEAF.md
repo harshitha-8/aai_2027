@@ -1,3 +1,5 @@
+> Current active architecture: the three-panel public-data drawing in `figures_src/verification_architecture_paper.tex`, with one real 500×500 public test image, Return a0 in A, native RF output in R, and text-only abstention in D. Preview tiles are displayed at 342 dpi or higher. See INTERVAL_AND_SCOPE_REVIEW.md; earlier drawing descriptions below are historical.
+
 > **Current final completion:** Six pages, four figures, four tables, Algorithm 1 and 20 references. See COMPLETION_REVIEW_RESPONSE.md. Added reference-backed scatter/cases, prior/calibration curves, deferral composition and reviewer reproduction bundle; earlier five-page/two-figure descriptions below are historical.
 
 > **Current revision:** Five pages, two figures, four tables and 20 references. See [LATEST_REVIEW_RESPONSE.md](LATEST_REVIEW_RESPONSE.md) for calibration/area-prior baselines, revised repeated timings, public 500×500 architecture and corrected table/font requirements. Descriptions of the UAV gallery, embedding figure, old timing session or 26 references below are historical.

@@ -5,16 +5,16 @@
     "minimum_final_label_pdf_pt": 8.9658,
     "nominal_kit_minimum_TeX_pt": 9,
     "TeX_to_PDF_point_conversion": 0.9962640099626402,
-    "normal_glyphs": 465,
-    "mathematical_subscript_glyphs": 8,
+    "normal_glyphs": 435,
+    "mathematical_subscript_glyphs": 11,
     "undersized_normal_glyphs": []
   },
   "public_refinement_analysis": {
     "text_outlined": true,
     "source_font": "Helvetica",
-    "minimum_final_label_pdf_pt": 8,
+    "minimum_final_label_pdf_pt": 7,
     "paper_inclusion_scale": 1,
-    "font_size_exception": "8 pt explicitly requested by author; author-kit guidance is 9 pt",
+    "font_size_exception": "8 pt labels and explicitly requested 7 pt operating-point annotations; author-kit guidance is 9 pt",
     "undersized_normal_glyphs": []
   },
   "reference_estimate_scatter": {
@@ -26,14 +26,6 @@
     "undersized_normal_glyphs": []
   },
   "public_test_cases": {
-    "text_outlined": true,
-    "source_font": "Helvetica",
-    "minimum_final_label_pdf_pt": 9.2,
-    "paper_inclusion_scale": 1,
-    "font_size_exception": null,
-    "undersized_normal_glyphs": []
-  },
-  "uav_acquisition_strip": {
     "text_outlined": true,
     "source_font": "Helvetica",
     "minimum_final_label_pdf_pt": 9.2,

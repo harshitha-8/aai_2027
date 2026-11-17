@@ -1,8 +1,8 @@
 {
   "pages": 6,
   "references": 18,
-  "figures": 5,
-  "tables": 4,
+  "figures": 4,
+  "tables": 3,
   "algorithms": 1,
   "page_limit": 6,
   "paper_size": "US Letter",
@@ -13,20 +13,28 @@
   "CID_IdentityH_Type3_fonts": false,
   "URI_annotations_or_bookmarks": false,
   "table_captions": "below tables",
-  "zip_bytes": 9576072,
-  "zip_sha256": "048e9788334744bfc8a6625d31c1d65fa4416ccf9b05b93d53d3ce7abb0fde3a",
-  "pdf_sha256": "9a651a11e8b5fd97a8e86a4bc89bb50d2ae944498cbcd8ab57eeef4fc9cd71a7",
+  "zip_bytes": 4027832,
+  "zip_sha256": "05a8920a075f51161a5dcf130d67a4e28b8c337a25b5c4178f0a99a23dee4a20",
+  "pdf_sha256": "3e841c9639055443e5bbb3096174b13609c5a9737c86f52cea47bb0810041260",
   "reviewer_bundle_cached_replay": "passed",
   "repository_visibility_changed": false,
   "routing_caption_lines": 3,
   "routing_text_box_collision_count": 0,
-  "routing_font_size_pt": 8,
-  "font_size_exception": "8 pt explicitly requested; below author-kit general 9 pt guidance",
+  "paired_intervals_reused": 6,
+  "new_paired_statistics_computed": false,
+  "routing_normal_font_size_pt": 8,
+  "routing_annotation_font_size_pt": 7,
+  "font_size_exception": "Author-requested 8 pt labels and 7 pt numerical annotations; general kit guidance is 9 pt",
   "author_block_untouched": true,
-  "professor_placeholders_requested_by_author": [
+  "professor_placeholders": [
     "ProfessorName",
     "ProfessorAffiliation",
     "ProfessorEmail"
   ],
-  "unresolved_author_action": "Complete professor fields before upload; reviewer ZIP requires a permitted delivery route."
+  "unresolved_items": [
+    "Fill professor fields before upload",
+    "Arrange a permitted reviewer ZIP access route",
+    "No completed 227-image end-to-end CV result found or claimed",
+    "Publisher proceedings record for Beyond Green remains unverified"
+  ]
 }

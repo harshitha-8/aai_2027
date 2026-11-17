@@ -1,102 +1,108 @@
 {
-  "public_test_cases": [
+  "verification_pipeline": [
     {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 907.0,
+      "y_ppi": 907.0
     },
     {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
+      "width_px": 128,
+      "height_px": 128,
+      "x_ppi": 342.0,
+      "y_ppi": 342.0
     },
     {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
+      "width_px": 128,
+      "height_px": 128,
+      "x_ppi": 342.0,
+      "y_ppi": 342.0
     },
     {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
+      "width_px": 128,
+      "height_px": 128,
+      "x_ppi": 361.0,
+      "y_ppi": 361.0
     },
     {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
-    },
-    {
-      "width": 500,
-      "height": 500,
-      "x_ppi": 1020.0,
-      "y_ppi": 1020.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1411.0,
+      "y_ppi": 1411.0
     }
   ],
-  "uav_acquisition_strip": [
+  "public_test_cases": [
     {
-      "width": 512,
-      "height": 512,
-      "x_ppi": 703.0,
-      "y_ppi": 703.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
     },
     {
-      "width": 512,
-      "height": 512,
-      "x_ppi": 703.0,
-      "y_ppi": 703.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
     },
     {
-      "width": 512,
-      "height": 512,
-      "x_ppi": 703.0,
-      "y_ppi": 703.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
     },
     {
-      "width": 512,
-      "height": 512,
-      "x_ppi": 703.0,
-      "y_ppi": 703.0
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
+    },
+    {
+      "width_px": 500,
+      "height_px": 500,
+      "x_ppi": 1020.0,
+      "y_ppi": 1020.0
     }
   ]
 }

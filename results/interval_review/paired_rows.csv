@@ -1,0 +1,7 @@
+key,label,y,difference_pp,lo,hi,time_ms_input,scope,interval_includes_zero
+random75,Random (seed 20261116),7.2,0.7667700651041667,-0.6290333564039311,1.8139878328366534,34.24839167491882,"75% coverage, policy-specific accepted sets; common parent resampling",True
+median75,Median prior (same cases),6.2,-0.2169544401041667,-1.2275733926504628,0.7912653226684427,4.589496874905308,"75% coverage, same router-accepted images",True
+calibrated100,Calibrated Fast,4.2,0.3613943235235717,-0.6424167693140906,1.1704797332959012,,Full coverage; no matched full-coverage time recorded,True
+mean100,Development mean,3.2,0.7255306068638377,-0.2926529767117366,1.5564581387653251,,Full coverage; no matched full-coverage time recorded,True
+refine_all,RF-all,2.2,1.309137392578125,0.7535439905894887,1.742974675044578,136.04257917504583,Full coverage; cached paired interval,False
+fast_only,Fast-only,1.2,2.5435769824218752,0.3647324625728546,5.534693165165066,2.3262406248250045,Full coverage; cached paired interval,False

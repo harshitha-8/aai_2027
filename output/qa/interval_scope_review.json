@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "d059e60",
+  "all_original_numerical_tables_and_cached_statistics_unchanged": true,
+  "author_block_unchanged": true,
+  "public_reference_figures_unchanged": true,
+  "no_new_plot_statistics_computed": true,
+  "paired_rows_reused": 6,
+  "unchanged_sha256": {
+    "results/public_routing_v1/test_predictions.csv": "fa3985f8cc0d5d94d3b4bbd977fd416327524b1d6da40ba2aad33ba8d3049ec0",
+    "results/public_routing_v1/test_measurements.csv": "4ff62cda4561daab327f0e7280dd3a0f5088a4fadb14be9512e806987e610a99",
+    "results/public_routing_v1/dev_measurements.csv": "11d35a0ac9848bdafd401124ed04028cce21090c7adccc076cabafe5ebd2a54e",
+    "results/public_routing_v1/public_models.joblib": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+    "results/public_routing_v1/paired_comparison.json": "348686ea508a51cfb6e8a3d289a62f0917596ae5a23a498683d75842f1384f7c",
+    "results/dense_test_routing/dense_curves.csv": "9326b29c5f39a6e9593e60535cd3d830160d7d202ef5d983262126b5a8bc2372",
+    "results/dense_test_routing/compute_operating_points.csv": "9d105a0dd7f5f69febf135c82aa2da2ab1267d789a082fd507e080ec0411c885",
+    "results/dense_test_routing/provenance.json": "c6c0fea70eb63899226983cf3653570dfc7ac2f9394ddd36f24b7ca5025a233c",
+    "results/area_calibration_review/paired_area_comparisons.json": "2637e67d5970b3707a9dc705d45d44d7c8036048cd9683621115d4edf5bb765f",
+    "results/area_calibration_review/timing_summary.csv": "80091febee5d11ade91337c6acea6290796f7f40bc2ae4cafc2443e23d9b22dc",
+    "results/completion_review/prior_timing_summary.csv": "6698031eb7063dfa0e848c2d67597a4ee51bb2372d7da703e353f1fb462084c5",
+    "manuscript/references.bib": "3db1e579720e8b38475cb33cd73952a367347c3b680d6674f264b1b1b9888bc7",
+    "manuscript/figures/public_test_cases.pdf": "353dadd6e91d6bd5cda1f55110e5953a1567569d29fe37a0eabbc6d3172e4434",
+    "manuscript/figures/reference_estimate_scatter.pdf": "13095b84e9742d828e963100a5169bcb882835963cdb129135fede3cfe9878da"
+  }
+}

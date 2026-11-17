@@ -1,0 +1,12 @@
+{
+  "statistics": "all differences and intervals copied from existing cached records; no re-bootstrap or refit",
+  "source_hashes": {
+    "results/dense_test_routing/dense_curves.csv": "9326b29c5f39a6e9593e60535cd3d830160d7d202ef5d983262126b5a8bc2372",
+    "results/dense_test_routing/provenance.json": "c6c0fea70eb63899226983cf3653570dfc7ac2f9394ddd36f24b7ca5025a233c",
+    "results/public_routing_v1/paired_comparison.json": "348686ea508a51cfb6e8a3d289a62f0917596ae5a23a498683d75842f1384f7c",
+    "results/area_calibration_review/paired_area_comparisons.json": "2637e67d5970b3707a9dc705d45d44d7c8036048cd9683621115d4edf5bb765f"
+  },
+  "text_box_collisions": [],
+  "missing_times": "No full-coverage calibrated-Fast or mean-prior timing is cached; the existing 4.62 ms calibration timing concerns 75% coverage and is not substituted.",
+  "right_group_label_correction": "Random and router use different accepted sets at 75%; only the median-prior row is case-matched."
+}

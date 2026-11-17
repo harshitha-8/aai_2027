@@ -36,7 +36,7 @@ A selective pipeline can improve reported error by changing either its estimates
 
 We ask: under fixed output and refinement allowances, does predicting both estimators' errors improve area measurement beyond simple routing? We also ask whether these gains persist against development-fitted area priors on the same accepted cases. The workflow accepts a preview estimate, selectively recomputes it, or withholds it for inspection (Figure~\ref{fig:pipeline}). Here a preview is a reduced-resolution image, native processing uses the released $500\times500$ grid, and MAE is reported in percentage points (pp) of image area.
 
-The Acquisition-Label Validity section supplies motivation; all quantitative area and routing claims use a separate, public whole-boll benchmark. The targets and data roles remain distinct. Our contributions are:
+As motivation, we re-examine the UAV collection used in our earlier AgriQFS study \citep{manjunatha2026agriqfs}. Its 1,346 unique images come from two ``pre'' and four ``post'' folders dated September 29, 2025; folder names do not establish a verified before-and-after sequence. Logistic probes on RGB statistics or DINOv2 features \citep{oquab2024}, and depth-one trees on capture time or GPS alone, all reach 100\% balanced accuracy over eight folder-pair holdouts. These labels supply no pixel-area reference; all quantitative area and routing claims below use a separate public whole-boll benchmark. The targets and data roles remain distinct. Our contributions are:
 \begin{enumerate}
 \item A source-image-grouped whole-boll area evaluation with fixed output and refinement allowances.
 \item Evidence that area priors can match selective estimates despite large gains over random routing.
@@ -46,7 +46,7 @@ The Acquisition-Label Validity section supplies motivation; all quantitative are
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Evaluated verification pipeline. Public test image \texttt{boll\_008\_005.jpg} ($500\times500$) and its actual Fast/RF outputs illustrate processing \citep{adke2022}. Preview features drive allocation; native RF runs only when selected. Accept/refine/defer are alternatives, and deferral withholds a measurement.}
+\caption{Budgeted verification using public test image \texttt{boll\_008\_005.jpg} ($500\times500$) and its actual Fast/RF masks \citep{adke2022}. (a) Preview measurement and diagnostics. (b) Error prediction and allocation of $Q$ automated outputs with at most $K$ refinements. (c) Accept returns $a_0$, refinement returns $a_1$, and abstention withholds the estimate. Native RF runs only when selected.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -57,33 +57,7 @@ Cotton monitoring includes boll-index yield estimation \citep{shi2022}, before/a
 Agricultural yield estimation \citep{li2026}, expert-referenced mapping \citep{soler2024}, BloomBench and apple counting \citep{vanbree2026,ramirez2026} illustrate task-specific evaluation. For area verification, labels and validation groups must match the measurement and generalization claim \citep{roberts2017}.
 
 \paragraph{Selective prediction and computation.}
-Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. The contribution here is the empirical verification comparison, rather than a new segmentation architecture. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone.
-
-\section{Acquisition-Label Validity}
-We re-examine the UAV collection used in our earlier AgriQFS study \citep{manjunatha2026agriqfs} to ask whether acquisition-folder labels can stand in for a measurement reference. The collection contains 1,346 unique images in two ``pre'' and four ``post'' folders, all dated September 29, 2025. These labels identify acquisition batches, not a verified before-and-after sequence. Across eight holdouts, each excluding one pre and one post folder, logistic probes use four RGB statistics or frozen DINOv2 features \citep{oquab2024}. Both reach perfect balanced accuracy, as do depth-one trees using capture time alone or GPS alone (Table~\ref{tab:diagnostic}). Acquisition metadata can therefore recover the labels without supplying a foreground area reference. We evaluate measurement accuracy against polygon masks on a separate public benchmark.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/uav_acquisition_strip.pdf}
-\caption{Example UAV crops by acquisition folder. Folder names are acquisition labels, not verified treatment states; no reference masks exist for these images.}
-\label{fig:acquisition-strip}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\begin{tabular}{@{}lr@{}}
-\toprule
-Features / probe & Original\\
-\midrule
-4 RGB features + LR & 100.00\\
-Frozen DINOv2 + LR & 100.00\\
-Capture-time tree & 100.00\\
-GPS tree & 100.00\\
-\bottomrule
-\end{tabular}
-\caption{Acquisition-label predictability: unweighted mean balanced accuracy (\%) over eight overlapping folder-pair holdouts, using original images. LR denotes logistic regression; these scores do not measure cotton area.}
-\label{tab:diagnostic}
-\end{table}
+Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone. The contribution here is the empirical verification comparison, rather than a new segmentation architecture.
 
 \section{Budgeted Whole-Boll Verification}
 \subsection{Measurements and Processing Options}
@@ -138,7 +112,7 @@ Algorithm~\ref{alg:allocation} implements this problem using replicated assignme
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/public_refinement_analysis.pdf}
-\caption{Test verification on 40 images/22 parents. (a) Random-assignment and conditional router parent-bootstrap bands (95\%); random band clipped at 12 pp. Priors reuse router acceptance. (b) Timing medians/IQRs and descriptive Pareto steps across differing coverage: filled markers denote 75\% coverage, hollow markers full coverage.}
+\caption{(a) Test risk--coverage with 95\% bands; the random band is clipped at 12 pp. (b) Paired comparator-minus-router MAE differences and 95\% source-parent intervals; positive favours routing, open dots include zero. Random uses its own accepted set; the median uses the router's. Dashes mark unavailable matched-coverage timings.}
 \label{fig:benefit}
 \end{figure*}
 
@@ -176,7 +150,7 @@ Error router & 3.74 & 75 & 25 & 31.29 \\
 \end{table}
 
 \subsection{Refinement Benefit and Cost}
-On 56 development images, refinement helps nine, harms 44 and leaves three unchanged; mean benefit is $+2.32$ pp, median $-1.08$ pp. Test MAEs for predicting Fast/RF absolute error are 2.76/3.31 pp; constant development-mean absolute errors give 6.35/4.19 pp. Figure~\ref{fig:cases} illustrates test cases with independent reference masks.
+On 56 development images, refinement helps nine, harms 44 and leaves three unchanged (mean benefit $+2.32$ pp; median $-1.08$ pp). Test MAEs for Fast/RF absolute-error prediction are 2.76/3.31 pp, versus 6.35/4.19 pp for constant development-mean forecasts. Figure~\ref{fig:cases} shows test examples.
 
 \begin{figure*}[t]
 \centering
@@ -186,6 +160,10 @@ On 56 development images, refinement helps nine, harms 44 and leaves three uncha
 \end{figure*}
 
 \subsection{Grouped Development Ablation}
+
+
+To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comparison holds out source parents within the 56 development images. Each fold fits its own scaler and ridge model, or training-fold mean. Table~\ref{tab:ablation} pools out-of-fold error-prediction MAE. Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity.
+
 \begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrr@{}}
@@ -199,10 +177,7 @@ Nine-feature ridge & 4.80 & 3.25\\
 \end{tabular}
 \caption{Development-only feature ablation: out-of-fold error-prediction MAE (pp), 56 images/33 source parents. Columns concern predicting each estimator's error, not routing MAE. Lower is better.}
 \label{tab:ablation}
-\end{table}
-
-To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comparison holds out source parents within the 56 development images. Each fold fits its own scaler and ridge model, or training-fold mean. Table~\ref{tab:ablation} pools out-of-fold error-prediction MAE. Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity. 
-
+\end{table} 
 
 
 \begin{figure}[t]
@@ -213,7 +188,7 @@ To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comp
 \end{figure}
 
 \subsection{Area Priors and Calibration}
-The mean reference foreground is 6.35\% on development and 8.87\% on test. We add three post-hoc zero-refinement baselines: the development mean, development median, and clipped ordinary least-squares calibration $\widetilde a_0=\operatorname{clip}(\beta_0+\beta_1a_0,0,1)$. Only the 56 development references fit these quantities; $\beta_0=0.05404$, $\beta_1=0.10874$. No test hyperparameters are selected. Table~\ref{tab:area-priors} evaluates all test images and the fixed 30 accepted by the router. The latter isolates estimator quality on the same cases, rather than defining an independent calibrated selection policy. Matched-selector median/calibration take 4.59/4.62 ms/input, including selection computation, over five warmed blocks.
+The mean reference foreground is 6.35\% on development and 8.87\% on test. We add three post-hoc zero-refinement baselines: the development mean, development median, and clipped ordinary least-squares calibration $\widetilde a_0=\operatorname{clip}(\beta_0+\beta_1a_0,0,1)$. Only the 56 development references fit these quantities; $\beta_0=0.05404$, $\beta_1=0.10874$. No test hyperparameters are selected. Table~\ref{tab:area-priors} evaluates all test images and the fixed 30 accepted by the router. The latter isolates estimator quality on the same cases, rather than defining an independent calibrated selection policy. Matched-selector median/calibration take 4.59/4.62 ms/input, including selection computation, over five warmed blocks. Full-coverage timings for these calibrated/prior outputs were not measured.
 
 \begin{table}[t]
 \centering
@@ -238,7 +213,7 @@ At 75\% coverage, routing gives 3.74 pp (parent-bootstrap interval $[2.53,5.49]$
 
 Fast-error priority gives 4.99 pp. Holding the assignment solver fixed, constant-R gives 4.11 pp using one RF call instead of ten. A constant development-median prediction gives 3.52 on the same accepted cases, below routing's 3.74; calibrated Fast gives 3.88 with zero refinements. The paired median-minus-router interval on these same cases is $[-1.23,0.79]$ pp; calibrated-minus-router at full coverage is $[-0.64,1.17]$ pp. Thus the observed random-routing gain does not establish a need for native refinement or learned action-specific refined error.
 
-At full coverage, routing achieves 5.16 versus Fast-only 7.70 and RF-all 6.47, using ten refinements. Constant-R and fast-error priority coincide at this point; calibration gives 5.52. The development-mean-minus-router difference is 0.73 pp, paired 95\% interval $[-0.29,1.56]$. The exploratory RF-all-minus-router paired interval is $[0.75,1.74]$ pp. At 50\% coverage, disagreement gives 2.73 versus routing's 2.80. Figure~\ref{fig:benefit} reports every accepted count and distinguishes assignment ranges from conditional bootstrap intervals.
+At full coverage, routing achieves 5.16 versus Fast-only 7.70 and RF-all 6.47, using ten refinements. Constant-R and fast-error priority coincide at this point; calibration gives 5.52. The development-mean-minus-router difference is 0.73 pp, paired 95\% interval $[-0.29,1.56]$. The exploratory RF-all-minus-router paired interval is $[0.75,1.74]$ pp. The cached Fast-only-minus-router difference is 2.54 pp, paired interval $[0.36,5.53]$. At 50\% coverage, disagreement gives 2.73 versus routing's 2.80. Figure~\ref{fig:benefit} reports every accepted count and distinguishes assignment ranges from conditional bootstrap intervals.
 
 \subsection{Estimator Quality and Timing}
 Mean IoU is only 0.270 for Fast and 0.178 for RF-all. Lower area MAE therefore does not imply better localization. Raw Fast's signed area bias is only $+0.17$ pp despite 7.70 pp MAE: over- and underestimation cancel in aggregate. The calibration benefit cannot be interpreted as proof of uniform over-segmentation. This is a study of a fixed, weak estimator pair; modern segmenters and additional annotated collections are needed before extending its conclusions to stronger systems.
@@ -250,7 +225,7 @@ At 75\% coverage the 30 accepted images average 6.13\% reference foreground, com
 \section{Conclusion and Limitations}
 A selective pipeline can look effective against random routing while an area prior matches or improves its point error. In this benchmark, the development mean beats both raw estimators at full coverage, and the development median has lower point MAE on routing's accepted cases. Prior/calibration differences from routing remain uncertain under parent resampling. Area priors and deferral composition should therefore accompany routing comparisons; improved conditional risk alone is insufficient evidence that refinement is needed.
 
-The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The Acquisition-Label Validity section provides motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
+The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The local acquisition-label audit provides motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
 
 \section{Acknowledgments}
 We thank the creators of the public cotton-boll dataset for releasing the images and polygon annotations used in this study.
