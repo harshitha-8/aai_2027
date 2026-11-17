@@ -15,5 +15,19 @@
     "minimum_final_label_pdf_pt": 9.2,
     "paper_inclusion_scale": 1,
     "undersized_normal_glyphs": []
+  },
+  "reference_estimate_scatter": {
+    "text_outlined": true,
+    "source_font": "Helvetica",
+    "minimum_final_label_pdf_pt": 9.2,
+    "paper_inclusion_scale": 1,
+    "undersized_normal_glyphs": []
+  },
+  "public_test_cases": {
+    "text_outlined": true,
+    "source_font": "Helvetica",
+    "minimum_final_label_pdf_pt": 9.2,
+    "paper_inclusion_scale": 1,
+    "undersized_normal_glyphs": []
   }
 }

@@ -1,4 +1,11 @@
 {
+  "development_mean_minus_full_router": {
+    "difference_pp": 0.7255306068638377,
+    "paired_parent_bootstrap95_pp": [
+      -0.2926529767117366,
+      1.5564581387653251
+    ]
+  },
   "calibrated_minus_full_router": {
     "difference_pp": 0.3613943235235717,
     "paired_parent_bootstrap95_pp": [

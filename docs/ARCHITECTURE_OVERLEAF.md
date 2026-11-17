@@ -1,3 +1,5 @@
+> **Current final completion:** Six pages, four figures, four tables, Algorithm 1 and 20 references. See COMPLETION_REVIEW_RESPONSE.md. Added reference-backed scatter/cases, prior/calibration curves, deferral composition and reviewer reproduction bundle; earlier five-page/two-figure descriptions below are historical.
+
 > **Current revision:** Five pages, two figures, four tables and 20 references. See [LATEST_REVIEW_RESPONSE.md](LATEST_REVIEW_RESPONSE.md) for calibration/area-prior baselines, revised repeated timings, public 500×500 architecture and corrected table/font requirements. Descriptions of the UAV gallery, embedding figure, old timing session or 26 references below are historical.
 
 > Current export uses the paper-size wrapper verification_architecture_paper.tex and verification_architecture_paper_picture.tex, with nominal 9 pt labels at final inclusion width. The standalone ZIP renames these to main.tex / architecture.tex. The older detailed wrapper remains historical source. Methods retain details condensed from the drawing.

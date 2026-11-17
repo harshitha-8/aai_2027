@@ -1,0 +1,10 @@
+{
+  "font": "Helvetica",
+  "minimum_text_pdf_pt": 9.2,
+  "text_outlined": true,
+  "source": "frozen 40-image public test set",
+  "scatter_width_inches": 3.3125,
+  "strip_width_inches": 7,
+  "no_ground_truth_in_router": true,
+  "strip_selection": "post-hoc reference-based examples; see qualitative_cases.json"
+}

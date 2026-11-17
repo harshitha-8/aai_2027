@@ -1,0 +1,12 @@
+{
+  "accepted_n": 30,
+  "deferred_n": 10,
+  "accepted_mean_area_pct": 6.129973333333334,
+  "deferred_mean_area_pct": 17.089760000000002,
+  "deferred_share_of_summed_reference_foreground_pct": 48.167739957068385,
+  "scope": "image-grid fractions on fixed test cases, not physical field area or management value",
+  "six35_audit": {
+    "development_mean_reference_pct": 6.352621428571428,
+    "test_fast_error_constant_prediction_MAE_pp": 6.35172997907366
+  }
+}

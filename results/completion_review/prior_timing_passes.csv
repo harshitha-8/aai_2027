@@ -1,0 +1,11 @@
+policy,block,ms_input
+median_prior,0,4.589332300020033
+calibrated_fast,0,4.597253125029965
+median_prior,1,4.590456249934505
+calibrated_fast,1,4.616065625305055
+calibrated_fast,2,4.622186474807677
+median_prior,2,4.629818749890546
+calibrated_fast,3,4.609741675085388
+median_prior,3,4.589313549877261
+median_prior,4,4.589496874905308
+calibrated_fast,4,4.650034375299583

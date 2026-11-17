@@ -88,5 +88,6 @@
       ]
     }
   },
-  "timing_scope": "same-session warmed full-inference runs; separate from historical Table 2 timing session; one CPU thread"
+  "timing_scope": "same-session warmed full-inference runs; separate from historical Table 2 timing session; one CPU thread",
+  "oracle_scope": "Raw Fast/RF action space only; not a universal bound for calibrated or prior estimators."
 }

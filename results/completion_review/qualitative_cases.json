@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "role": "Accept",
+      "image": "images/boll_074_026.jpg",
+      "group_id": "parent_074",
+      "policy": "error_router",
+      "action": "T",
+      "a0": 0.06024169921875,
+      "a1": 0.042352,
+      "reference": 0.0871,
+      "predicted_e0": 0.0378308255547155,
+      "predicted_e1": 0.0479626323400393,
+      "e0_pp": 2.6858300781249995,
+      "e1_pp": 4.474799999999999,
+      "gain_pp": -1.7889699218749997
+    },
+    {
+      "role": "RF helps",
+      "image": "images/boll_025_009.jpg",
+      "group_id": "parent_025",
+      "policy": "error_router",
+      "action": "R",
+      "a0": 0.3740234375,
+      "a1": 0.00408,
+      "reference": 0.04232,
+      "predicted_e0": 0.3990671540705214,
+      "predicted_e1": 0.0,
+      "e0_pp": 33.17034375,
+      "e1_pp": 3.8240000000000003,
+      "gain_pp": 29.34634375
+    },
+    {
+      "role": "RF harms",
+      "image": "images/boll_072_029.jpg",
+      "group_id": "parent_072",
+      "policy": "error_router",
+      "action": "R",
+      "a0": 0.02398681640625,
+      "a1": 0.012648,
+      "reference": 0.049444,
+      "predicted_e0": 0.0432661987864105,
+      "predicted_e1": 0.0262799616312617,
+      "e0_pp": 2.5457183593750004,
+      "e1_pp": 3.6796,
+      "gain_pp": -1.1338816406249999
+    }
+  ],
+  "selection": "post-hoc: median-ranked fast error among A; greatest measured RF benefit/harm among R; reference labels used for selection; RF output on A is offline counterfactual"
+}

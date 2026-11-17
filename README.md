@@ -1,3 +1,5 @@
+> **Current completion revision:** Six pages, four figures, four tables, Algorithm 1 and 20 references. [Latest response](docs/COMPLETION_REVIEW_RESPONSE.md). New deferral audit: accepted/deferred mean foreground 6.13%/17.09%; deferred images contain 48.17% of summed test foreground. Area priors are central to the thesis. Reviewer reproduction ZIP is provided and its cached replay tested; repository visibility is unchanged. Earlier status notes below are historical.
+
 > **Latest scientific revision:** The paper is now five pages within the six-page limit, with two figures, four tables and 20 references. [Point-by-point response](docs/LATEST_REVIEW_RESPONSE.md). Added development-only area calibration and constant priors, five randomized-order timing blocks, and per-image RF cost profiles. Removed the unannotated gallery and embedding map; corrected table captions and replaced the architecture input with the evaluated public 500×500 data. New simple baselines weaken the case that learned refinement is needed. Older status sections below are historical.
 
 # Accept, Refine, or Defer: Budgeted Verification of Cotton-Area Measurements
