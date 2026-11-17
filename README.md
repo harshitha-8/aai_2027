@@ -96,3 +96,7 @@ Primary workshop theme: Applications and Real-World Deployment of AI, specifical
 [Review against four supplied papers and the AGX discussion](docs/COMPARATIVE_SCIENTIFIC_REVIEW.md) explains source coverage, narrative changes and remaining evidence gaps. The six-page paper now includes a five-fold source-parent-grouped development feature ablation (Table 3) and a 1,000-seed post-hoc random-routing sensitivity check. Original final models, test estimates, policy table and timing measurements are unchanged. Area-only error regression outperformed the full diagnostic vector for the fast estimator on grouped development folds; this is reported rather than hidden. The test random-assignment quantile range is not a confidence interval or 1,000 independent test sets.
 
 Regenerate with `python experiments/comparative_review_sensitivity.py`; outputs are under `results/comparative_review/`. Full attached papers and the recording transcript are local review inputs and are not redistributed in Git/Overleaf.
+
+## Current test-only figure
+
+[Figure revision and verified full-coverage result](docs/TEST_FIGURE_REVISION.md): dense test risk–coverage and Table 2 error–compute plots replace the development ECDF. Rebuild numeric curves/timings with `python experiments/dense_test_routing.py`, and render with `python scripts/make_dense_test_figure.py` (svglib/reportlab; Helvetica font). Figure text is vector outlines. Historical descriptions of a stacked single-column plot are superseded.

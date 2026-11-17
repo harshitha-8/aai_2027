@@ -1,0 +1,92 @@
+{
+  "post_hoc": true,
+  "n": 40,
+  "source_groups": 22,
+  "accepted_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "random_seeds": "0..999",
+  "random_band": "pointwise central assignment range, not sampling confidence",
+  "router_band": "pointwise 2000 parent resamples, fixed predictions and routing decisions; no re-routing or refitting; replicates with zero accepted weight omitted",
+  "bootstrap_seed": 20261116,
+  "oracle": "test-reference-label minimum MAE at exact output count, <=10 refinements, zero processing penalty; unattainable",
+  "full_coverage": {
+    "mae_pp": 5.158502607421875,
+    "refinements": 10,
+    "paired_comparisons": {
+      "fast_only": {
+        "reference_minus_router_pp": 2.5435769824218752,
+        "paired_parent_bootstrap_95": [
+          0.3647324625728546,
+          5.534693165165066
+        ]
+      },
+      "refine_all": {
+        "reference_minus_router_pp": 1.309137392578125,
+        "paired_parent_bootstrap_95": [
+          0.7535439905894887,
+          1.742974675044578
+        ]
+      }
+    }
+  },
+  "model_sha256": "462d643c43ad37a8228d57fa06f210080296ab74969209684820640c5091220c",
+  "fresh_full_coverage_timing": {
+    "error_router": {
+      "median_ms_input": 40.47819999977946,
+      "three_passes_ms_input": [
+        40.39906147518195,
+        40.47819999977946,
+        42.959288525162265
+      ]
+    },
+    "refine_all": {
+      "median_ms_input": 135.40205417484685,
+      "three_passes_ms_input": [
+        142.72976977481449,
+        135.40205417484685,
+        133.65292397502344
+      ]
+    }
+  },
+  "timing_scope": "same-session warmed full-inference runs; separate from historical Table 2 timing session; one CPU thread"
+}

@@ -84,6 +84,15 @@ random=pd.read_csv(ROOT/'results/comparative_review/random_assignment_seeds.csv'
 assert random.seed.tolist()==list(range(1000))
 assert '7.33' in tex and '5.45,9.30' in tex
 
+dense=pd.read_csv(ROOT/'results/dense_test_routing/dense_curves.csv')
+assert len(dense)==240
+assert dense.groupby('policy').accepted.apply(list).apply(lambda x:x==list(range(1,41))).all()
+floor=dense[dense.policy=='oracle'].set_index('accepted').mae_pp
+for _,row in dense.iterrows():assert row.mae_pp>=floor.loc[row.accepted]-1e-9
+at100=dense[(dense.policy=='error_router')&(dense.accepted==40)].iloc[0]
+assert abs(at100.mae_pp-5.158502607421875)<1e-10 and at100.refinements==10
+assert '5.16' in tex and '40.48' in tex and '135.40' in tex
+
 result={'pages':len(pages),'bibliography_entries':len(keys),'cited_keys':len(cited),'rendered_references':rendered,'missing_or_unused_citations':[],'latex_warnings_or_overflows':problems,'latex_log_available':log_path.exists(),'style_files':style,'prepared_crops_in_manifest':len(annot),'crop_images_available_locally':available_crops,'completed_local_lint_masks':0,'visual_inspection':'Manual page-render inspection is separate; this script checks structure and numerical consistency.','research_status':'Folder-label diagnostics and public whole-boll routing/timing experiment completed. Public target differs from exposed lint; local lint accuracy and specialist outcomes remain unmeasured.','development_ablation':'5 source-parent-grouped folds; six predictor/target combinations verified','random_sensitivity_seeds':len(random),'pdf_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest()}
 (ROOT/'output/qa/repository_verification.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

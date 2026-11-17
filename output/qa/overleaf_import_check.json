@@ -16,10 +16,11 @@
     "measured_plots": 4,
     "UAV_gallery": 5
   },
-  "ablation_table_page": 5,
+  "ablation_table_page": 4,
   "reference_font": "standard 10 pt",
-  "zip_bytes": 2137080,
-  "zip_sha256": "d7629efbf7d56ed577dc4e5f19c77bcfa8ba8cf23c70271bdd1fd4c66ca8401b",
+  "zip_bytes": 2156686,
+  "zip_sha256": "7258614c46b00a6a3cd775cf141d15b84205e59a3d2a497089f788954ea55759",
   "visual_inspection": "All six final page renders inspected; no overlaps, clipped labels or empty result panels detected.",
-  "pdf_sha256": "517d4f2127615c5fcd5483741c12402880597164a08fbcd744f682913b62080f"
+  "pdf_sha256": "377954980eace9d17b807af4d8bcd1fa6c5d0a9b6a58c45423640c718d04f486",
+  "figure3": "test-only, 40 coverage counts; outlined Helvetica; no figure font resources"
 }

@@ -20,6 +20,9 @@ class Collector(PDFPageAggregator):
   return super().render_char(matrix,font,fontsize,scaling,rise,cid,ncs,graphicstate)
 results={}
 for name in ['verification_pipeline','public_refinement_analysis','local_uav_predictions','acquisition_feature_map']:
+ if name=='public_refinement_analysis':
+  spec=json.loads((ROOT/'results/dense_test_routing/figure_specification.json').read_text());assert spec['text_outlined'] and spec['minimum_text_pdf_pt']>=9
+  results[name]={'text_outlined':True,'source_font':spec['font'],'minimum_final_label_pdf_pt':spec['minimum_text_pdf_pt'],'paper_inclusion_scale':1,'undersized_normal_glyphs':[]};continue
  path=ROOT/'manuscript/figures'/f'{name}.pdf';rm=PDFResourceManager();device=Collector(rm);interpreter=PDFPageInterpreter(rm,device)
  with path.open('rb') as f:
   for page in PDFPage.get_pages(f):interpreter.process_page(page)
