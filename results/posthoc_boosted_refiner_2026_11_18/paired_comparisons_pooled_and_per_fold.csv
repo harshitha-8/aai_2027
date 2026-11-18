@@ -1,0 +1,109 @@
+scope,coverage_group,comparator,router,comparator_minus_router_pp,paired_parent_bootstrap_lo_pp,paired_parent_bootstrap_hi_pp,bootstrap_valid,acceptance_match
+pooled,75,calibrated_fast_75,error_router_75,0.021266517294938225,-0.6277850342186209,0.6564338937643928,2000,same router-accepted images
+pooled,75,clipping_rule_75,error_router_75,5.751631690880847,3.347597549678718,8.29188205873608,2000,each policy own accepted images
+pooled,75,constant_refiner_75,error_router_75,0.3739586371527768,-0.46537732712718227,1.634443458631452,2000,each policy own accepted images
+pooled,75,development_mean_75,error_router_75,0.3482006672006719,-0.33782183951903794,1.0072878495071604,2000,same router-accepted images
+pooled,75,development_median_75,error_router_75,-0.23514014528508742,-0.8397591736393277,0.35335742631185624,2000,same router-accepted images
+pooled,75,disagreement_only_75,error_router_75,3.2553238806652054,1.9622549506517288,4.780799899056495,2000,each policy own accepted images
+pooled,75,fast_priority_75,error_router_75,3.18081630802266,1.7069320740424805,4.905221171029349,2000,each policy own accepted images
+pooled,75,random_routing_75,error_router_75,4.538703595577484,2.966001005319087,6.316744287894662,2000,each policy own accepted images
+pooled,100,calibrated_fast_100,error_router_100,-2.473465597500434,-4.404609133926071,-0.8520515649158941,2000,same router-accepted images
+pooled,100,clipping_rule_100,error_router_100,2.3317545515556173,1.300067900215455,3.602572819912222,2000,same router-accepted images
+pooled,100,constant_refiner_100,error_router_100,0.593909405974669,-0.43000726568473013,1.6219960869081969,2000,same router-accepted images
+pooled,100,development_mean_100,error_router_100,-2.33561748790662,-4.427049941505305,-0.5839377816916306,2000,same router-accepted images
+pooled,100,development_median_100,error_router_100,-2.640484239055617,-4.730272193019545,-0.8991103979692414,2000,same router-accepted images
+pooled,100,disagreement_only_100,error_router_100,1.6240034037720257,-0.27256579823540716,3.4778075958751065,2000,same router-accepted images
+pooled,100,fast_only_100,error_router_100,1.1647574734994492,0.28589893912453535,2.276383709672129,2000,same router-accepted images
+pooled,100,fast_priority_100,error_router_100,1.6383998657764298,0.20844801991363712,3.187913939839082,2000,same router-accepted images
+pooled,100,random_routing_100,error_router_100,2.2696161446861254,1.2651721942414713,3.2572250605916686,2000,same router-accepted images
+pooled,100,refine_all_100,error_router_100,6.210239990019275,3.4111464412006343,8.969481136041551,2000,same router-accepted images
+fold_0,75,calibrated_fast_75,error_router_75,0.2747649277684241,-0.8117000332343279,0.9789837266750437,2000,same router-accepted images
+fold_0,75,clipping_rule_75,error_router_75,5.783602630208332,2.105497039063712,9.626595096763527,2000,each policy own accepted images
+fold_0,75,constant_refiner_75,error_router_75,0.0,0.0,0.0,2000,each policy own accepted images
+fold_0,75,development_mean_75,error_router_75,0.6036274758184526,-0.6394787224469852,1.3905163102293725,2000,same router-accepted images
+fold_0,75,development_median_75,error_router_75,0.6746765234375003,-0.5612776124331822,1.5992965072631842,2000,same router-accepted images
+fold_0,75,disagreement_only_75,error_router_75,1.1171540755208351,-0.8570333938632173,2.923666144490811,2000,each policy own accepted images
+fold_0,75,fast_priority_75,error_router_75,1.3872147786458342,0.16288654551630416,2.1984268335802795,2000,each policy own accepted images
+fold_0,75,random_routing_75,error_router_75,3.3287343619791674,1.3097213416066351,6.0748396595137075,2000,each policy own accepted images
+fold_0,100,calibrated_fast_100,error_router_100,-0.9470279909295529,-3.419051119799598,1.0772887907532334,2000,same router-accepted images
+fold_0,100,clipping_rule_100,error_router_100,1.3597530664062498,-0.08534778523762922,2.9702830428279863,2000,same router-accepted images
+fold_0,100,constant_refiner_100,error_router_100,0.3037624609374996,-0.029912911184211154,0.8271018453303112,2000,same router-accepted images
+fold_0,100,development_mean_100,error_router_100,-0.5828917075892859,-3.2882413218661233,1.541828231348205,2000,same router-accepted images
+fold_0,100,development_median_100,error_router_100,-0.45614492187500044,-3.1734609067182933,1.5591348611009332,2000,same router-accepted images
+fold_0,100,disagreement_only_100,error_router_100,1.5542331445312492,-0.015360684121621837,3.825582889751232,2000,same router-accepted images
+fold_0,100,fast_only_100,error_router_100,1.2351546679687502,-0.016309771560968498,2.8620628288504477,2000,same router-accepted images
+fold_0,100,fast_priority_100,error_router_100,0.9553776855468747,-0.5998279818892048,3.5048924681154965,2000,same router-accepted images
+fold_0,100,random_routing_100,error_router_100,1.8619526269531264,0.2757270340983067,3.6566473197195877,2000,same router-accepted images
+fold_0,100,refine_all_100,error_router_100,4.523085078125002,0.9262266700060606,7.85063134628906,2000,same router-accepted images
+fold_1,75,calibrated_fast_75,error_router_75,1.7173210573530255,0.6206119936833291,2.857742872065138,2000,same router-accepted images
+fold_1,75,clipping_rule_75,error_router_75,7.65610420386905,2.137586093738354,13.08697054988496,2000,each policy own accepted images
+fold_1,75,constant_refiner_75,error_router_75,-0.253567550223214,-1.1656969017269736,0.2746506744260203,2000,each policy own accepted images
+fold_1,75,development_mean_75,error_router_75,1.6543513619791677,0.5709348233295636,2.783937652648258,2000,same router-accepted images
+fold_1,75,development_median_75,error_router_75,0.6964222191220246,-0.2597282283100328,1.6370622136761208,2000,same router-accepted images
+fold_1,75,disagreement_only_75,error_router_75,4.764283863467262,2.1171388496347996,7.463342705021556,2000,each policy own accepted images
+fold_1,75,fast_priority_75,error_router_75,6.158019010416667,1.7708308010137648,11.29872605257215,2000,each policy own accepted images
+fold_1,75,random_routing_75,error_router_75,4.649008742559525,2.017867089393425,7.510271428308081,2000,each policy own accepted images
+fold_1,100,calibrated_fast_100,error_router_100,-0.07654982381693554,-2.5661361023501397,2.116821916959292,2000,same router-accepted images
+fold_1,100,clipping_rule_100,error_router_100,4.828856152343751,1.582224163422683,8.443120466175422,2000,same router-accepted images
+fold_1,100,constant_refiner_100,error_router_100,0.7987083217075899,-0.613908480132729,2.5246794222962605,2000,same router-accepted images
+fold_1,100,development_mean_100,error_router_100,-0.1152202594866063,-2.588228089760444,2.0641579403177523,2000,same router-accepted images
+fold_1,100,development_median_100,error_router_100,-0.7668874023437491,-3.2529230582253956,1.4436334947381448,2000,same router-accepted images
+fold_1,100,disagreement_only_100,error_router_100,1.7863450055803574,0.09227890827777273,3.5051874619188057,2000,same router-accepted images
+fold_1,100,fast_only_100,error_router_100,1.6808581752232152,-0.3309464437331533,4.9966790245817565,2000,same router-accepted images
+fold_1,100,fast_priority_100,error_router_100,1.9640631277901797,0.27469521445945416,3.848297585790491,2000,same router-accepted images
+fold_1,100,random_routing_100,error_router_100,2.770270284598216,0.41968832573182346,5.3184479168632075,2000,same router-accepted images
+fold_1,100,refine_all_100,error_router_100,11.346755454799109,6.706090905712768,16.086399540690103,2000,same router-accepted images
+fold_2,75,calibrated_fast_75,error_router_75,-1.3460967980157132,-3.3882638573054322,0.5755477952962644,2000,same router-accepted images
+fold_2,75,clipping_rule_75,error_router_75,7.609205509868423,0.6199358753915256,15.068199604345102,2000,each policy own accepted images
+fold_2,75,constant_refiner_75,error_router_75,2.0238959395559206,-1.5976322988748508,6.359022540820681,2000,each policy own accepted images
+fold_2,75,development_mean_75,error_router_75,-1.3141082535885165,-3.3693806640695048,0.6468799025729131,2000,same router-accepted images
+fold_2,75,development_median_75,error_router_75,-1.317572368421052,-3.3195192169976315,0.5755789152088998,2000,same router-accepted images
+fold_2,75,disagreement_only_75,error_router_75,3.7082535567434194,0.7036829905251893,8.857830350600763,2000,each policy own accepted images
+fold_2,75,fast_priority_75,error_router_75,1.9262980777138168,-1.1243768042372646,5.563259647546304,2000,each policy own accepted images
+fold_2,75,random_routing_75,error_router_75,4.250015172697368,-0.052821573290112236,9.439690584639479,2000,each policy own accepted images
+fold_2,100,calibrated_fast_100,error_router_100,-6.953970326780139,-12.613810897645497,-1.2083535433132477,2000,same router-accepted images
+fold_2,100,clipping_rule_100,error_router_100,1.0015134531250016,-0.315544902994791,2.2008961234654008,2000,same router-accepted images
+fold_2,100,constant_refiner_100,error_router_100,-0.5280967343749996,-3.65003914533944,3.3057565978256522,2000,same router-accepted images
+fold_2,100,development_mean_100,error_router_100,-7.185141438920452,-13.091030953831105,-1.2185506143998595,2000,same router-accepted images
+fold_2,100,development_median_100,error_router_100,-7.218611984374997,-13.215657270356697,-1.1953580330395026,2000,same router-accepted images
+fold_2,100,disagreement_only_100,error_router_100,-0.903102257812499,-6.741450695014567,4.601148700338224,2000,same router-accepted images
+fold_2,100,fast_only_100,error_router_100,0.420677070312502,-1.0664749923635093,1.6635469594272732,2000,same router-accepted images
+fold_2,100,fast_priority_100,error_router_100,-0.46402407031249915,-4.139536304962616,3.6544238552557244,2000,same router-accepted images
+fold_2,100,random_routing_100,error_router_100,0.979686648437502,-0.483366728328885,2.495764269321988,2000,same router-accepted images
+fold_2,100,refine_all_100,error_router_100,0.060820015625003165,-7.383180942169879,7.885492762525472,2000,same router-accepted images
+fold_3,75,calibrated_fast_75,error_router_75,-0.9689680997503212,-2.174434776152841,0.2509497910464574,2000,same router-accepted images
+fold_3,75,clipping_rule_75,error_router_75,0.6508650468750004,-0.8245474467350676,2.508929728715767,2000,each policy own accepted images
+fold_3,75,constant_refiner_75,error_router_75,0.0,0.0,0.0,2000,each policy own accepted images
+fold_3,75,development_mean_75,error_router_75,-0.573142265625,-2.102069503180046,0.9092632928302513,2000,same router-accepted images
+fold_3,75,development_median_75,error_router_75,-0.9048642656249997,-1.864494681865986,0.0990440225497161,2000,same router-accepted images
+fold_3,75,disagreement_only_75,error_router_75,0.34364284375000054,-2.333238089566234,3.752342581216651,2000,each policy own accepted images
+fold_3,75,fast_priority_75,error_router_75,0.38045378124999996,-0.8163398869628917,2.10018009483623,2000,each policy own accepted images
+fold_3,75,random_routing_75,error_router_75,2.7511142343750006,0.49056634939414384,6.4763888780164445,2000,each policy own accepted images
+fold_3,100,calibrated_fast_100,error_router_100,-2.663449835406038,-5.7304502640318375,-0.4236317138118208,2000,same router-accepted images
+fold_3,100,clipping_rule_100,error_router_100,1.055397383996211,-0.011208274321684586,2.504468498815774,2000,same router-accepted images
+fold_3,100,constant_refiner_100,error_router_100,1.0742955610795457,0.0,3.430814856350806,2000,same router-accepted images
+fold_3,100,development_mean_100,error_router_100,-2.576016528566919,-6.167227936474434,0.11497703544326629,2000,same router-accepted images
+fold_3,100,development_median_100,error_router_100,-2.847320063920454,-6.251089905857395,-0.47444934065755395,2000,same router-accepted images
+fold_3,100,disagreement_only_100,error_router_100,2.810307457386366,-1.0300572875976561,9.315441915322575,2000,same router-accepted images
+fold_3,100,fast_only_100,error_router_100,0.7820718868371213,0.0,2.0120147608901497,2000,same router-accepted images
+fold_3,100,fast_priority_100,error_router_100,4.025746803977273,0.27655504823383675,10.818238569641116,2000,same router-accepted images
+fold_3,100,random_routing_100,error_router_100,1.646828432765152,-0.0028962633241596306,3.953325796908673,2000,same router-accepted images
+fold_3,100,refine_all_100,error_router_100,4.403795087594697,-0.35275845532842043,11.293939715454098,2000,same router-accepted images
+fold_4,75,calibrated_fast_75,error_router_75,-0.037721582391391895,-0.884882836288405,0.8883843385216396,2000,same router-accepted images
+fold_4,75,clipping_rule_75,error_router_75,5.084531336805556,2.339914498869196,8.492213437651214,2000,each policy own accepted images
+fold_4,75,constant_refiner_75,error_router_75,-0.06420226779513927,-0.2077643638335479,0.06508317635538559,2000,each policy own accepted images
+fold_4,75,development_mean_75,error_router_75,1.005983413628472,0.04441347756273662,2.0853472164242386,2000,same router-accepted images
+fold_4,75,development_median_75,error_router_75,-0.47248991970486065,-1.135661542672821,0.26041769549851185,2000,same router-accepted images
+fold_4,75,disagreement_only_75,error_router_75,4.820587022569445,2.0756016414107408,8.172231348066637,2000,each policy own accepted images
+fold_4,75,fast_priority_75,error_router_75,4.470990983072916,1.5253270141989368,7.7392514869530045,2000,each policy own accepted images
+fold_4,75,random_routing_75,error_router_75,6.964430121527776,3.4690378699746662,11.747597738991459,2000,each policy own accepted images
+fold_4,100,calibrated_fast_100,error_router_100,-1.744092082380451,-3.9936164385238646,0.2003890055051143,2000,same router-accepted images
+fold_4,100,clipping_rule_100,error_router_100,2.491633951822915,0.7141125985979345,4.638569765878181,2000,same router-accepted images
+fold_4,100,constant_refiner_100,error_router_100,1.4352573730468743,0.14994311265898908,3.2378035247488812,2000,same router-accepted images
+fold_4,100,development_mean_100,error_router_100,-1.1698239485677089,-4.0091328978396055,1.211101218607402,2000,same router-accepted images
+fold_4,100,development_median_100,error_router_100,-1.7355472819010416,-4.3354537874348935,0.5341425640040025,2000,same router-accepted images
+fold_4,100,disagreement_only_100,error_router_100,3.309564444986978,0.8937892578408885,5.906540022499102,2000,same router-accepted images
+fold_4,100,fast_only_100,error_router_100,1.5421557535807278,-0.03562209230580234,4.162390298326279,2000,same router-accepted images
+fold_4,100,fast_priority_100,error_router_100,2.3763684570312504,0.6097787338402175,4.417171561279296,2000,same router-accepted images
+fold_4,100,random_routing_100,error_router_100,3.797082356770834,1.2177073250657697,6.7714925813252735,2000,same router-accepted images
+fold_4,100,refine_all_100,error_router_100,9.271177718098958,6.04024642417838,12.976006536846187,2000,same router-accepted images

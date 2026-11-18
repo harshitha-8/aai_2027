@@ -28,7 +28,7 @@ harshitha.manjunatha@utdallas.edu, \ProfessorEmail
 \begin{document}
 \maketitle
 \begin{abstract}
-Selective verification can lower reported error by improving estimates or withholding difficult cases. We study this distinction for cotton-boll foreground area using public whole-boll polygon masks. Under a fixed refinement allowance, error-guided routing achieves 3.74 percentage-point MAE at three-quarter coverage, compared with a random-assignment median of 7.33. A development-median area prior gives 3.52 on the same accepted cases, with paired uncertainty insufficient to establish a difference from routing. Deferred images average 17.09\% reference foreground, compared with 6.13\% among accepted images. Lower conditional error therefore accompanies a substantial change in which observations remain available. Source-grouped splits, area calibration, feature ablations and repeated timings expose the roles of estimator quality, case selection and computation. The evidence supports an evaluation requirement for this setting: report simple area priors and deferral composition before attributing gains over random routing to selective refinement.
+Selective verification can lower reported error by improving estimates or withholding difficult cases. We study this distinction for cotton-boll foreground area using public whole-boll polygon masks. A frozen 40-image experiment gives 3.74 percentage-point MAE at three-quarter coverage, versus 3.52 for a development-median prior on the same accepted images. In a post-hoc five-fold source-parent evaluation of all 227 eligible images, these values become 4.44 and 3.52; the paired median-minus-router interval is $[-1.86,-0.15]$ pp. A 200-stage boosted refiner increases mean mask IoU from 0.171 to 0.290 but gives 13.61 pp when applied to every image. Its router gives 4.09 pp, compared with 3.85 for the matched median prior. Estimator quality, area calibration and deferral composition therefore require separate evaluation. This evidence supports reporting simple area priors and which observations are withheld before attributing gains over random routing to selective refinement.
 \end{abstract}
 
 \section{Introduction}
@@ -39,14 +39,14 @@ We ask: under fixed output and refinement allowances, does predicting both estim
 As motivation, we re-examine the UAV collection used in our earlier AgriQFS study \citep{manjunatha2026agriqfs}. Its 1,346 unique images come from two ``pre'' and four ``post'' folders dated September 29, 2025; folder names do not establish a verified before-and-after sequence. Logistic probes on RGB statistics or DINOv2 features \citep{oquab2024}, and depth-one trees on capture time or GPS alone, all reach 100\% balanced accuracy over eight folder-pair holdouts. These labels supply no pixel-area reference; all quantitative area and routing claims below use a separate public whole-boll benchmark. The targets and data roles remain distinct. Our contributions are:
 \begin{enumerate}
 \item A source-image-grouped whole-boll area evaluation with fixed output and refinement allowances.
-\item Evidence that area priors can match selective estimates despite large gains over random routing.
+\item Matched-case area-prior tests across two classical refiner families and five outer source-parent folds.
 \item Analysis of who is deferred, refinement failures, feature ablations and repeated computation costs.
 \end{enumerate}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/verification_pipeline.pdf}
-\caption{Budgeted verification using public test image \texttt{boll\_008\_005.jpg} ($500\times500$) and its actual Fast/RF masks \citep{adke2022}. (a) Preview measurement and diagnostics. (b) Error prediction and allocation of $Q$ automated outputs with at most $K$ refinements. (c) Accept returns $a_0$, refinement returns $a_1$, and abstention withholds the estimate. Native RF runs only when selected.}
+\caption{Baseline RF verification using public test image \texttt{boll\_008\_005.jpg} ($500\times500$) and its actual Fast/RF masks \citep{adke2022}. (a) Preview measurement and diagnostics. (b) Error prediction and allocation of $Q$ automated outputs with at most $K$ refinements. (c) Accept returns $a_0$, refinement returns $a_1$, and abstention withholds the estimate. Native RF runs only when selected.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -57,7 +57,7 @@ Cotton monitoring includes boll-index yield estimation \citep{shi2022}, before/a
 Agricultural yield estimation \citep{li2026}, expert-referenced mapping \citep{soler2024}, BloomBench and apple counting \citep{vanbree2026,ramirez2026} illustrate task-specific evaluation. For area verification, labels and validation groups must match the measurement and generalization claim \citep{roberts2017}.
 
 \paragraph{Selective prediction and computation.}
-Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone. The contribution here is the empirical verification comparison, rather than a new segmentation architecture.
+Selective prediction trades coverage for risk \citep{geifman2017}; learning to defer models expert referral \citep{mozannar2020}; adaptive inference allocates computation \citep{bolukbasi2017}. We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone. The contribution is an empirical test of area priors and deferral composition within this decision structure.
 
 \section{Budgeted Whole-Boll Verification}
 \subsection{Measurements and Processing Options}
@@ -104,7 +104,7 @@ Algorithm~\ref{alg:allocation} implements this problem using replicated assignme
 \STATE Solve minimum-cost image-to-slot assignment.
 \FOR{each image $i$}
 \STATE Defer slot: withhold; accept slot: return $a_{0i}$.
-\STATE Refine-capacity slot: use RF only if $\widehat e_{1i}+\lambda<\widehat e_{0i}$; otherwise return $a_{0i}$.
+\STATE Refine-capacity slot: call $F_1$ only if $\widehat e_{1i}+\lambda<\widehat e_{0i}$; otherwise return $a_{0i}$.
 \ENDFOR
 \end{algorithmic}
 \end{algorithm}
@@ -112,7 +112,7 @@ Algorithm~\ref{alg:allocation} implements this problem using replicated assignme
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/public_refinement_analysis.pdf}
-\caption{(a) Test risk--coverage with 95\% bands; the random band is clipped at 12 pp. (b) Paired comparator-minus-router MAE differences and 95\% source-parent intervals; positive favours routing, open dots include zero. Random uses its own accepted set; the median uses the router's. Dashes mark unavailable matched-coverage timings.}
+\caption{Frozen 40-image RF experiment. (a) Accepted-case risk--coverage with 95\% bands; the random band is clipped at 12 pp. (b) Comparator-minus-router MAE and paired 95\% parent intervals; positive favours routing, open dots include zero. Random uses its own accepted set; the median uses the router's. Dashes: unmeasured timings.}
 \label{fig:benefit}
 \end{figure*}
 
@@ -123,7 +123,7 @@ The dataset of \citet{adke2022} provides manual whole-boll polygons. Before part
 The protocol preceded extraction and model outcomes for these images, but dataset and method choices followed earlier diagnostics. The forest fits training labels and error regressors fit development labels; test data do not select hyperparameters. Filename parents control known crop dependence without establishing independent plants/sites. Polygon unions use Pillow rasterization; area covers the entire released $500\times500$ grid, including padding, rather than physical field area.
 
 \subsection{Policies, Metrics, and Timing}
-Fast-only and refine-all are full-coverage references. Random, clipping, disagreement and error routing share 75\% coverage and a 25\% refinement cap. Random uses a fixed permutation; clipping/disagreement reject the highest diagnostic values, then refine the highest remaining ones. Error routing uses predicted errors. Each refines ten and defers ten of 40 inputs, potentially selecting different cases. Two additional post-hoc controls reuse frozen models: fast-error priority rejects/refines by predicted fast error; constant-R substitutes development-mean refined error in the same solver. All additional controls and qualitative selections are post-hoc; the segmenter and error-regression models remain fixed.
+Fast-only and refine-all are full-coverage references. Random, clipping, disagreement and error routing share 75\% coverage and a 25\% refinement cap. Random uses a fixed permutation; clipping/disagreement reject the highest diagnostic values, then refine the highest remaining ones. Error routing uses predicted errors. Each refines ten and defers ten of 40 inputs, potentially selecting different cases. Two additional post-hoc controls reuse frozen models: fast-error priority rejects/refines by predicted fast error; constant-R substitutes development-mean refined error in the same solver. These controls and qualitative selections are post-hoc; the frozen segmenter and error models remain fixed. The outer evaluation below fits separate models.
 
 Metrics comprise accepted-case area MAE (percentage points), coverage, refinement fraction, IoU and mean batch latency. Intervals use 2,000 source-parent bootstrap resamples. Timings use five randomized-order warmed blocks on macOS ARM64, one worker/thread; Table~\ref{tab:routing} reports medians; the timing analysis below gives IQRs. Passes include decoding, required diagnostics, assignment, selected RF inference and record generation. Curves use cached predictions; timings rerun inference. Labour and export costs are excluded.
 
@@ -149,9 +149,6 @@ Error router & 3.74 & 75 & 25 & 31.29 \\
 \label{tab:routing}
 \end{table}
 
-\subsection{Refinement Benefit and Cost}
-On 56 development images, refinement helps nine, harms 44 and leaves three unchanged (mean benefit $+2.32$ pp; median $-1.08$ pp). Test MAEs for Fast/RF absolute-error prediction are 2.76/3.31 pp, versus 6.35/4.19 pp for constant development-mean forecasts. Figure~\ref{fig:cases} shows test examples.
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/public_test_cases.pdf}
@@ -159,12 +156,16 @@ On 56 development images, refinement helps nine, harms 44 and leaves three uncha
 \label{fig:cases}
 \end{figure*}
 
+\subsection{Refinement Benefit and Cost}
+RF helps 9/56 development images, harms 44 and ties three (mean benefit $+2.32$ pp; median $-1.08$ pp). Test Fast/RF error-forecast MAEs are 2.76/3.31 pp, versus 6.35/4.19 for development-mean constants. Figure~\ref{fig:cases} shows test masks.
+
+
 \subsection{Grouped Development Ablation}
 
 
 To test whether all diagnostics are needed, a post-hoc five-fold GroupKFold comparison holds out source parents within the 56 development images. Each fold fits its own scaler and ridge model, or training-fold mean. Table~\ref{tab:ablation} pools out-of-fold error-prediction MAE. Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity.
 
-\begin{table}[ht]
+\begin{table}[t]
 \centering
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -179,13 +180,6 @@ Nine-feature ridge & 4.80 & 3.25\\
 \label{tab:ablation}
 \end{table} 
 
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/reference_estimate_scatter.pdf}
-\caption{Reference versus estimated whole-boll area for all 40 test images. Panels share square-root scales and limits; dashed lines indicate equality. Shapes identify the router's action at 75\% coverage; deferred cases are filled. Each image supplies both estimates; RF for unrefined cases is an offline counterfactual.}
-\label{fig:scatter}
-\end{figure}
 
 \subsection{Area Priors and Calibration}
 The mean reference foreground is 6.35\% on development and 8.87\% on test. We add three post-hoc zero-refinement baselines: the development mean, development median, and clipped ordinary least-squares calibration $\widetilde a_0=\operatorname{clip}(\beta_0+\beta_1a_0,0,1)$. Only the 56 development references fit these quantities; $\beta_0=0.05404$, $\beta_1=0.10874$. No test hyperparameters are selected. Table~\ref{tab:area-priors} evaluates all test images and the fixed 30 accepted by the router. The latter isolates estimator quality on the same cases, rather than defining an independent calibrated selection policy. Matched-selector median/calibration take 4.59/4.62 ms/input, including selection computation, over five warmed blocks. Full-coverage timings for these calibrated/prior outputs were not measured.
@@ -208,30 +202,59 @@ Error router & 5.16 & 3.74\\
 \label{tab:area-priors}
 \end{table}
 
+\begin{table*}[t]
+\centering
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Mean IoU} & \multicolumn{3}{c}{75\%-coverage MAE (pp)} & \multicolumn{2}{c}{Full-coverage MAE (pp)}\\
+Images & Refiner & Fast & Refiner & Router & Median & Random & Router & Refine all\\
+\midrule
+40 & RF & 0.270 & 0.178 & 3.74 & 3.52 & 4.51 & 5.16 & 6.47 \\
+40 & HGB & 0.270 & 0.346 & 4.20 & 4.88 & 7.53 & 6.47 & 10.99 \\
+227 OOF & RF & 0.219 & 0.171 & 4.44 & 3.52 & 6.01 & 5.09 & 5.60 \\
+227 OOF & HGB & 0.219 & 0.290 & 4.09 & 3.85 & 8.63 & 7.40 & 13.61 \\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc refiner comparison on the frozen 40-image split and five-fold outer predictions for 227 images/133 source parents. Median uses each router's accepted set; Random uses seed 20261116 and its own set. IoU covers all images. OOF values pool held-out images with per-fold output/refinement capacities; full-coverage MAEs use all cases.}
+\label{tab:outer}
+\end{table*}
+
 \subsection{Routing Results and Interpretation}
-At 75\% coverage, routing gives 3.74 pp (parent-bootstrap interval $[2.53,5.49]$), versus random-assignment median 7.33, central range $[5.45,9.30]$ across seeds 0--999. This is conditional assignment variability, not sampling uncertainty. Seed 20261116 gives 4.51 pp; its paired random-minus-router interval $[-0.63,1.81]$ concerns that single unusually favourable assignment and does not describe the 1,000-seed comparison. Figure~\ref{fig:benefit} uses seed 20261116 for the Random compute point and an unattainable test-label oracle over raw Fast/RF actions; this oracle is not a bound for calibrated estimators.
+At 75\% coverage, routing gives 3.74 pp (parent-bootstrap interval $[2.53,5.49]$), versus random-assignment median 7.33, central range $[5.45,9.30]$ across seeds 0--999. This is conditional assignment variability, not sampling uncertainty. Seed 20261116 gives 4.51 pp; its paired random-minus-router interval $[-0.63,1.81]$ concerns that single unusually favourable assignment and does not describe the 1,000-seed comparison. Figure~\ref{fig:benefit} uses that seed for the paired Random comparison and plots an unattainable test-label oracle over raw Fast/RF actions; it does not bound calibrated estimators.
 
 Fast-error priority gives 4.99 pp. Holding the assignment solver fixed, constant-R gives 4.11 pp using one RF call instead of ten. A constant development-median prediction gives 3.52 on the same accepted cases, below routing's 3.74; calibrated Fast gives 3.88 with zero refinements. The paired median-minus-router interval on these same cases is $[-1.23,0.79]$ pp; calibrated-minus-router at full coverage is $[-0.64,1.17]$ pp. Thus the observed random-routing gain does not establish a need for native refinement or learned action-specific refined error.
 
-At full coverage, routing achieves 5.16 versus Fast-only 7.70 and RF-all 6.47, using ten refinements. Constant-R and fast-error priority coincide at this point; calibration gives 5.52. The development-mean-minus-router difference is 0.73 pp, paired 95\% interval $[-0.29,1.56]$. The exploratory RF-all-minus-router paired interval is $[0.75,1.74]$ pp. The cached Fast-only-minus-router difference is 2.54 pp, paired interval $[0.36,5.53]$. At 50\% coverage, disagreement gives 2.73 versus routing's 2.80. Figure~\ref{fig:benefit} reports every accepted count and distinguishes assignment ranges from conditional bootstrap intervals.
+At full coverage, routing achieves 5.16 versus Fast-only 7.70 and RF-all 6.47, using ten refinements. Constant-R and fast-error priority coincide at this point; calibration gives 5.52. The development-mean-minus-router difference is 0.73 pp, paired 95\% interval $[-0.29,1.56]$. The exploratory RF-all-minus-router paired interval is $[0.75,1.74]$ pp. The cached Fast-only-minus-router difference is 2.54 pp, paired interval $[0.36,5.53]$. At 50\% coverage, disagreement gives 2.73 versus routing's 2.80.
 
 \subsection{Estimator Quality and Timing}
-Mean IoU is only 0.270 for Fast and 0.178 for RF-all. Lower area MAE therefore does not imply better localization. Raw Fast's signed area bias is only $+0.17$ pp despite 7.70 pp MAE: over- and underestimation cancel in aggregate. The calibration benefit cannot be interpreted as proof of uniform over-segmentation. This is a study of a fixed, weak estimator pair; modern segmenters and additional annotated collections are needed before extending its conclusions to stronger systems.
+Mean IoU is only 0.270 for Fast and 0.178 for RF-all. Lower area MAE therefore does not imply better localization. Raw Fast's signed area bias is only $+0.17$ pp despite 7.70 pp MAE: over- and underestimation cancel in aggregate. The calibration benefit cannot be interpreted as proof of uniform over-segmentation. The boosted-refiner analysis below tests sensitivity to this estimator choice; modern segmenters and independent collections remain untested.
 
 Timing depends on diagnostics, selected images and measurement variability. Equal RF-call counts do not imply equal runtime; image-dependent tree paths and run conditions can affect inference. Separate per-image RF-only profiles charge 26.42 ms/input for the router's selected set, 31.23 for random and 38.01 for clipping. These profiles support input-dependent processing cost, but are not an exact decomposition of the complete runs. Repeated-run IQRs are 31.17--31.57 for routing and 33.57--34.93 for random. This ordering does not establish a general latency advantage beyond these selected cases. 
+\subsection{Post-hoc Outer Evaluation and Refiner Check}
+Five outer source-parent folds rotate the original hash bucket by $20f$ modulo 100, retaining cutoffs 60/80 for inner training/development/outer test (Table~\ref{tab:outer}). Each eligible image is tested once; fold sizes are 40, 56, 50, 33 and 48. The 44 previously inspected validation parents remain excluded. Fold 0 reproduces the frozen partition; this post-hoc check is internal.
+
+We also replace RF with a histogram gradient-boosted pixel classifier \citep{friedman2001}: 200 stages, learning rate 0.1, 31 leaves, minimum leaf size 20, $L_2=1$, training-only class balancing, no early stopping, and threshold 0.5. Its 21 features add $3\times3$ and $21\times21$ RGB means and grayscale standard deviations, intensity, saturation and absolute Laplacian to the original ten. Each fold retains the pixel sampling, seed, preview, error regressors, priors and routing settings, without tuning. Figure~\ref{fig:pipeline} shows the RF configuration.
+
+Pooled MAE weights accepted images. Three-quarter coverage accepts 171/227 images; RF routing uses 52 of 56 allowed refinements. RF median-minus-router MAE is $-0.92$ pp, paired 95\% interval $[-1.86,-0.15]$; unlike the frozen comparison, this interval excludes zero. Random-minus-router is $1.57$ pp, $[0.79,2.46]$. RF router MAE ranges from 3.12 to 7.02 across folds, and the matched median has lower point error in four of five folds.
+
+Boosting raises pooled refiner IoU from 0.171 to 0.290, but refine-all area MAE is 13.61 pp. HGB routing gives 4.09 pp and uses 22 refinements; its matched median gives 3.85. Median minus router is $-0.24$ pp, interval $[-0.84,0.35]$. Better localization alone therefore does not establish better area measurement.
+
+A further post-hoc check calibrates native area by clipped inner-development OLS. It gives 4.35/4.63 pp at full coverage for RF/HGB, without changing masks or routing. Outer intervals use 2,000 source-parent resamples of fixed predictions/actions; training variability and multiplicity correction are excluded. Timings concern the frozen RF experiment.
+
+
 \subsection{Who Is Deferred?}
-At 75\% coverage the 30 accepted images average 6.13\% reference foreground, compared with 17.09\% in the ten deferred images. Those ten contain 48.17\% of the summed reference foreground across these equal-sized grids. Thus withholding higher-foreground cases contributes to the reported risk reduction (Figure~\ref{fig:scatter}). This concerns image composition, not physical field area or grower utility; those would require plot-level evaluation. Coverage alone does not describe which agricultural observations remain available.
+In the frozen RF split, the 30 accepted images average 6.13\% reference foreground, compared with 17.09\% in the ten deferred images. Those ten contain 48.17\% of the summed reference foreground across these equal-sized grids. Thus withholding higher-foreground cases contributes to the reported risk reduction. This concerns image composition, not physical field area or grower utility; those would require plot-level evaluation. Across outer folds, RF/HGB deferral withholds 41.66\%/36.58\% of reference foreground while withholding 56/227 images. Coverage alone does not describe which agricultural observations remain available.
 
 \section{Conclusion and Limitations}
-A selective pipeline can look effective against random routing while an area prior matches or improves its point error. In this benchmark, the development mean beats both raw estimators at full coverage, and the development median has lower point MAE on routing's accepted cases. Prior/calibration differences from routing remain uncertain under parent resampling. Area priors and deferral composition should therefore accompany routing comparisons; improved conditional risk alone is insufficient evidence that refinement is needed.
+The frozen experiment and post-hoc outer evaluation show that gains over random routing do not establish a need for native refinement. With RF, the matched median prior has lower pooled MAE than routing, with a conditional paired interval excluding zero. The boosted refiner improves mask IoU but exposes a separate area-calibration problem. Refiner quality, simple area priors and the foreground withheld by deferral should therefore be evaluated together.
 
-The evidence covers one dataset, 40 test images from 22 source groups and a weak estimator pair. Filename groups may contain repeated plants. Local lint masks, physical plot groups, specialist decision/time outcomes, agronomic tolerances, cold-start/tail latency and energy are unmeasured. The local acquisition-label audit provides motivation, not a transfer test. Generalization to stronger segmenters and independent fields remains open.
+Evidence remains limited to one proximal-image dataset and two classical refiners. Filename groups do not verify independent plants or sites. Modern pretrained segmentation, a second dataset, field validation, UAV lint masks and specialist outcomes remain untested; no harvest, yield or grower benefit is established.
 
 \section{Acknowledgments}
 We thank the creators of the public cotton-boll dataset for releasing the images and polygon annotations used in this study.
 
 \paragraph{Code and data availability.}
-Code, split manifests, cached public predictions and timing records are planned for public release after acceptance at \url{https://github.com/harshitha-8/aai_2027} (currently private). Public images/masks: \url{https://doi.org/10.6084/m9.figshare.19665096.v1}, CC BY 4.0 \citep{adke2022}. Local UAV images remain private.
+A reviewer reproduction ZIP is supplied separately; code and data records are planned for release after acceptance at \url{https://github.com/harshitha-8/aai_2027} (currently private). Public images/masks: \url{https://doi.org/10.6084/m9.figshare.19665096.v1}, CC BY 4.0 \citep{adke2022}. Local UAV images remain private.
 
 \bibliography{references}
 \end{document}

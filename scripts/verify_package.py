@@ -1,4 +1,11 @@
 """Structural checks, not certification of research validity or acceptance."""
+# Dispatch the active expanded manuscript to its data-aware verification suite.
+from pathlib import Path as _Path
+if r"\label{tab:outer}" in (_Path(__file__).resolve().parents[1]/'manuscript/main.tex').read_text():
+ import runpy
+ runpy.run_path(str(_Path(__file__).with_name('verify_expanded_submission.py')),run_name='__main__')
+ raise SystemExit(0)
+
 from pathlib import Path
 import hashlib,json,re,csv,zipfile
 from pypdf import PdfReader

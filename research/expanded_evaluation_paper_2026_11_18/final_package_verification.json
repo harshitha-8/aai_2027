@@ -1,0 +1,11 @@
+{
+  "overleaf_sha256": "e75657a6523b8849c91010792ca32910c33cddab2116be25864b469feac6a4bc",
+  "overleaf_bytes": 11748086,
+  "fresh_import_source_matches_active": true,
+  "fresh_import_compiled_pages": 6,
+  "fresh_import_no_warnings": true,
+  "reviewer_both_refiners_and_calibration_replay": "Passed from earlier clean extraction; reviewer ZIP unchanged",
+  "reviewer_sha256": "ecb41e4902936f1ce9d80a2fea12c0efb3d6ef3963c29c044f4f6a0f491d5621",
+  "reviewer_bytes": 8998367,
+  "manual_final_page_inspection": "All six final pages rendered and reviewed; architecture, risk plot and public gallery checked separately; captions and table bodies legible."
+}

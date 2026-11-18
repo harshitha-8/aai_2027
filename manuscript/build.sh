@@ -1,11 +1,17 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-# One more pass ensures cross-references converge in a fresh project.
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
+repo_dir=$(CDPATH= cd -- .. && pwd)
+tex_engine=${PDFLATEX:-pdflatex}
+bib_engine=${BIBTEX:-bibtex}
+build_dir="$repo_dir/output/build_expanded"
+mkdir -p "$build_dir"
+"$tex_engine" -interaction=nonstopmode -halt-on-error -output-directory="$build_dir" main.tex
+(cd "$build_dir" && BIBINPUTS="$repo_dir/manuscript:" BSTINPUTS="$repo_dir/manuscript:" "$bib_engine" main)
+"$tex_engine" -interaction=nonstopmode -halt-on-error -output-directory="$build_dir" main.tex
+"$tex_engine" -interaction=nonstopmode -halt-on-error -output-directory="$build_dir" main.tex
+"$tex_engine" -interaction=nonstopmode -halt-on-error -output-directory="$build_dir" main.tex
+cp "$build_dir/main.pdf" main.pdf
+cp "$build_dir/main.bbl" main.bbl
 mkdir -p ../output/pdf
-cp main.pdf ../output/pdf/AgriAI2027_Trust_Refine_Defer_Draft.pdf
+cp main.pdf ../output/pdf/AgriAI2027_Expanded_Evaluation_Draft.pdf

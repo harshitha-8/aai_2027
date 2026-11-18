@@ -1,0 +1,72 @@
+[
+  {
+    "outer_fold": 0,
+    "train_images": 131,
+    "dev_images": 56,
+    "test_images": 40,
+    "elapsed_seconds": 133.00155666700448,
+    "mean_reference_dev": 0.06352621428571428,
+    "median_reference_dev": 0.03966,
+    "constant_refiner_error_dev": 0.1700495,
+    "calibration_intercept": 0.05404187540309118,
+    "calibration_slope": 0.10873864571716978,
+    "pre_score_predictions_sha256": "989350c3faec232c90c85b0bb5b6ead98789d27750cd47efc07240f2f5b2d682",
+    "pre_score_actions_sha256": "82c5e97aed138bf1b1f5f4a471d2e28dc40cdb43c5c7b191bbb6199094c7768f"
+  },
+  {
+    "outer_fold": 1,
+    "train_images": 121,
+    "dev_images": 50,
+    "test_images": 56,
+    "elapsed_seconds": 118.29914625000674,
+    "mean_reference_dev": 0.08253432,
+    "median_reference_dev": 0.066984,
+    "constant_refiner_error_dev": 0.14778424,
+    "calibration_intercept": 0.0834944094030932,
+    "calibration_slope": -0.00816257837179141,
+    "pre_score_predictions_sha256": "75586f1e6c983cb79e1c201614536df51f4d44fbccf5e728ae7359aaa7dea926",
+    "pre_score_actions_sha256": "718294da7f33e38390bd0660d764ad381e0df6f554db4f68a0ff3c9930fa4243"
+  },
+  {
+    "outer_fold": 2,
+    "train_images": 144,
+    "dev_images": 33,
+    "test_images": 50,
+    "elapsed_seconds": 91.63629137499083,
+    "mean_reference_dev": 0.07252872727272727,
+    "median_reference_dev": 0.065716,
+    "constant_refiner_error_dev": 0.10384193939393939,
+    "calibration_intercept": 0.069000460574438,
+    "calibration_slope": 0.05081606319385887,
+    "pre_score_predictions_sha256": "5b7629551ba636ee34f5fa8533cd3d0aeb53fcc79e36b28599e2c384f013c204",
+    "pre_score_actions_sha256": "362f927bd7ce2bb3c05e94e44b147844b004d6be259b5a72c5c5aaa3517d304e"
+  },
+  {
+    "outer_fold": 3,
+    "train_images": 146,
+    "dev_images": 48,
+    "test_images": 33,
+    "elapsed_seconds": 90.59041274999618,
+    "mean_reference_dev": 0.07815183333333332,
+    "median_reference_dev": 0.059516,
+    "constant_refiner_error_dev": 0.1418785,
+    "calibration_intercept": 0.06549709666090996,
+    "calibration_slope": 0.129384025673335,
+    "pre_score_predictions_sha256": "8a13e95e9d8567286a518ef8c0554323a4218e5cc4823e98d7bb9d2d5ceae975",
+    "pre_score_actions_sha256": "0651cb5a0ca46601734cb3f900d73b22a3ac23ce82b3cc34e86aa9a57541736e"
+  },
+  {
+    "outer_fold": 4,
+    "train_images": 139,
+    "dev_images": 40,
+    "test_images": 48,
+    "elapsed_seconds": 92.70157679100521,
+    "mean_reference_dev": 0.0886992,
+    "median_reference_dev": 0.052506,
+    "constant_refiner_error_dev": 0.11602960000000002,
+    "calibration_intercept": 0.06817056524308872,
+    "calibration_slope": 0.22705042822913865,
+    "pre_score_predictions_sha256": "eb74b532195f132bbae690327c1a800242e89ea6d4bdf2cb515280a6a35e60da",
+    "pre_score_actions_sha256": "7961ecbe99560a074e72a4c4752ff8abd7a0fa47d727c71a1feb64f62c1511a9"
+  }
+]

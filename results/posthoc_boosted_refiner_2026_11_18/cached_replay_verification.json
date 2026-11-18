@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "images": 227,
+  "parents": 133,
+  "folds": 5,
+  "policies_per_fold": 20,
+  "policy_metric_rows": 120,
+  "paired_rows": 108,
+  "checked": "Disjoint parent roles; complete OOF coverage; cached actions/estimates from dev-only controls; per-fold budgets; all pooled/per-fold MAEs and 2000-parent-bootstrap intervals; all 6000 random-seed results."
+}

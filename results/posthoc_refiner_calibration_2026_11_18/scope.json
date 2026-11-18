@@ -1,0 +1,7 @@
+{
+  "status": "Additional post-hoc control, defined after boosted fold0 area bias was inspected",
+  "protocol": "research/posthoc_boosted_refiner_2026_11_18/calibration_addendum_protocol.json",
+  "training": "Inner-development scalar area OLS only, no mask or routing changes",
+  "point_intervals": "2000 common-parent fixed-prediction percentile bootstrap, seed20261116",
+  "no_mask_iou_change": true
+}

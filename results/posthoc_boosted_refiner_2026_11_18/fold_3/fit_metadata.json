@@ -1,0 +1,14 @@
+{
+  "outer_fold": 3,
+  "train_images": 146,
+  "dev_images": 48,
+  "test_images": 33,
+  "elapsed_seconds": 90.59041274999618,
+  "mean_reference_dev": 0.07815183333333332,
+  "median_reference_dev": 0.059516,
+  "constant_refiner_error_dev": 0.1418785,
+  "calibration_intercept": 0.06549709666090996,
+  "calibration_slope": 0.129384025673335,
+  "pre_score_predictions_sha256": "8a13e95e9d8567286a518ef8c0554323a4218e5cc4823e98d7bb9d2d5ceae975",
+  "pre_score_actions_sha256": "0651cb5a0ca46601734cb3f900d73b22a3ac23ce82b3cc34e86aa9a57541736e"
+}

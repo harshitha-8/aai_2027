@@ -1,0 +1,13 @@
+{
+  "status": "Complete; explicitly post-hoc; paper unchanged",
+  "timestamp_utc": "2026-11-18T15:20:50.762383+00:00",
+  "all_227_images_outer_test_once": true,
+  "parents": 133,
+  "excluded_validation_overlap": [],
+  "fold0_frozen_fast_reproduces": true,
+  "refiner": "HistGradientBoostingClassifier",
+  "existing_tracked_files_checked": 335,
+  "existing_tracked_files_changed": [],
+  "protocol_sha256": "6645d3427e3d1d7fcc2c2e123e900a0d7fccd6683f1d9909a379714e56466649",
+  "code_sha256": "1b120760ff89c15aadac5520a006ad73ff895d18c56bfa39d13240e90185d6cf"
+}

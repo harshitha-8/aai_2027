@@ -1,0 +1,112 @@
+{
+  "width_inches": 7,
+  "height_inches": 2.2,
+  "minimum_text_pdf_pt": 9.2,
+  "normal_text_pdf_pt": 9.2,
+  "font": "Helvetica",
+  "text_outlined": true,
+  "font_size_note": "All labels 9.2 PDF points at source width 7 inches; final inclusion at kit text width remains at least 9 TeX points.",
+  "manual_label_collisions": [],
+  "text_box_count": 38,
+  "checked_plot_marker_count": 14,
+  "no_legend": true,
+  "paired_statistics_reused_without_recomputation": true,
+  "right_group_label_correction": "Random and router use different accepted sets at 75%; only the median-prior row is case-matched.",
+  "missing_times": "No full-coverage calibrated-Fast or mean-prior timing is cached; the existing 4.62 ms calibration timing concerns 75% coverage and is not substituted.",
+  "paired_rows": [
+    {
+      "key": "random75",
+      "label": "Random",
+      "y": 7.2,
+      "difference_pp": 0.7667700651041667,
+      "lo": -0.6290333564039311,
+      "hi": 1.8139878328366534,
+      "time_ms_input": 34.24839167491882,
+      "scope": "75% coverage, policy-specific accepted sets; common parent resampling",
+      "interval_includes_zero": true
+    },
+    {
+      "key": "median75",
+      "label": "Median prior",
+      "y": 6.2,
+      "difference_pp": -0.2169544401041667,
+      "lo": -1.2275733926504628,
+      "hi": 0.7912653226684427,
+      "time_ms_input": 4.589496874905308,
+      "scope": "75% coverage, same router-accepted images",
+      "interval_includes_zero": true
+    },
+    {
+      "key": "calibrated100",
+      "label": "Calibrated Fast",
+      "y": 4.2,
+      "difference_pp": 0.3613943235235717,
+      "lo": -0.6424167693140906,
+      "hi": 1.1704797332959012,
+      "time_ms_input": null,
+      "scope": "Full coverage; no matched full-coverage time recorded",
+      "interval_includes_zero": true
+    },
+    {
+      "key": "mean100",
+      "label": "Mean prior",
+      "y": 3.2,
+      "difference_pp": 0.7255306068638377,
+      "lo": -0.2926529767117366,
+      "hi": 1.5564581387653251,
+      "time_ms_input": null,
+      "scope": "Full coverage; no matched full-coverage time recorded",
+      "interval_includes_zero": true
+    },
+    {
+      "key": "refine_all",
+      "label": "RF-all",
+      "y": 2.2,
+      "difference_pp": 1.309137392578125,
+      "lo": 0.7535439905894887,
+      "hi": 1.742974675044578,
+      "time_ms_input": 136.04257917504583,
+      "scope": "Full coverage; cached paired interval",
+      "interval_includes_zero": false
+    },
+    {
+      "key": "fast_only",
+      "label": "Fast-only",
+      "y": 1.2,
+      "difference_pp": 2.5435769824218752,
+      "lo": 0.3647324625728546,
+      "hi": 5.534693165165066,
+      "time_ms_input": 2.3262406248250045,
+      "scope": "Full coverage; cached paired interval",
+      "interval_includes_zero": false
+    }
+  ],
+  "end_labels": [
+    {
+      "policy": "random_median",
+      "endpoint_mae_pp": 7.476402202148437,
+      "label_y_pp": 7.65
+    },
+    {
+      "policy": "error_router",
+      "endpoint_mae_pp": 5.158502607421875,
+      "label_y_pp": 5.05
+    },
+    {
+      "policy": "median_prior",
+      "endpoint_mae_pp": 6.0107800000000005,
+      "label_y_pp": 6.35
+    },
+    {
+      "policy": "oracle",
+      "endpoint_mae_pp": 4.53589806640625,
+      "label_y_pp": 3.85
+    }
+  ],
+  "source_hashes": {
+    "results/dense_test_routing/dense_curves.csv": "9326b29c5f39a6e9593e60535cd3d830160d7d202ef5d983262126b5a8bc2372",
+    "results/dense_test_routing/provenance.json": "c6c0fea70eb63899226983cf3653570dfc7ac2f9394ddd36f24b7ca5025a233c",
+    "results/public_routing_v1/paired_comparison.json": "348686ea508a51cfb6e8a3d289a62f0917596ae5a23a498683d75842f1384f7c",
+    "results/area_calibration_review/paired_area_comparisons.json": "2637e67d5970b3707a9dc705d45d44d7c8036048cd9683621115d4edf5bb765f"
+  }
+}

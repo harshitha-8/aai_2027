@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-18T15:16:41.806794+00:00",
+  "status": "Additional post-hoc diagnostic; after seeing boosted fold0 outcomes, before computing this control. Not part of initial refiner specification.",
+  "reason": "Fold0 boosted masks improve IoU but overestimate area; check a development-fitted calibration of the native refiner as well as existing Fast calibration.",
+  "fit": "Separate unweighted OLS y=intercept+slope*a1 on inner-development images only, clipped [0,1]. No tuning, no segmentation threshold changes, no refitting or re-routing.",
+  "evaluate": "Each outer test image once; both full coverage and the existing router accepted set for each refiner family. Pooled/per-fold MAE and 2000 common-parent percentile intervals; calibration minus router.",
+  "families": [
+    "frozen RF",
+    "new HGB"
+  ],
+  "seed": 20261116,
+  "bootstrap": 2000,
+  "scope": "Scalar area calibration does not improve mask IoU or create a calibrated mask."
+}

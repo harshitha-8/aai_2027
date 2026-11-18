@@ -1,0 +1,35 @@
+{
+  "selection": "Sort fold0 development images by source SHA256; select indices0, floor(n/2), n-1. No outcome-based selection.",
+  "examples": [
+    {
+      "image": "images/boll_062_031.jpg",
+      "split": "development",
+      "sha256": "094b111b11437f6becf3efc1bf15ce74b06b1012041dcfd51dca898e1da93595",
+      "RF_area": 0.007412,
+      "HGB_area": 0.259136,
+      "reference_area": 0.01712,
+      "RF_IoU": 0.30711849957374254,
+      "HGB_IoU": 0.06142898858100112
+    },
+    {
+      "image": "images/boll_165_005.jpg",
+      "split": "development",
+      "sha256": "7c2483527a3cdfb59b0ca5be3177fe7db9fa310e89cd24842641c0f095f14ec9",
+      "RF_area": 0.003184,
+      "HGB_area": 0.122028,
+      "reference_area": 0.028928,
+      "RF_IoU": 0.08208653457339264,
+      "HGB_IoU": 0.1984820095906507
+    },
+    {
+      "image": "images/boll_031_017.jpg",
+      "split": "development",
+      "sha256": "ff8309a8d339ed5c3bac4a42a4f251cc8eac341e17ddc480bda08ad561e9ef60",
+      "RF_area": 0.013468,
+      "HGB_area": 0.1103,
+      "reference_area": 0.045268,
+      "RF_IoU": 0.2641184573002755,
+      "HGB_IoU": 0.2746460409019402
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Adke et~al.(2022)Adke, Li, Rasheed, and Maier}]{adke2022}
@@ -21,6 +21,11 @@ Breiman, L. 2001.
 \newblock Random Forests.
 \newblock \emph{Machine Learning}, 45: 5--32.
 
+\bibitem[{Friedman(2001)}]{friedman2001}
+Friedman, J.~H. 2001.
+\newblock Greedy Function Approximation: A Gradient Boosting Machine.
+\newblock \emph{The Annals of Statistics}, 29(5): 1189--1232.
+
 \bibitem[{Geifman and El-Yaniv(2017)}]{geifman2017}
 Geifman, Y.; and El-Yaniv, R. 2017.
 \newblock Selective Classification for Deep Neural Networks.
@@ -39,7 +44,7 @@ Li, H.~H.; Irgau, M.; Janmohamed, N.; Rieckmann, K.~S.; and Lobell, D.~B. 2026.
 \bibitem[{Manjunatha et~al.(2026{\natexlab{a}})Manjunatha, Sundaravadivel, Borah, Tamil, Knight, Torbert, and Kumpatla}]{manjunatha2026beyondgreen}
 Manjunatha, H.; Sundaravadivel, P.; Borah, S.~S.; Tamil, L.; Knight, P.~R.; Torbert, H.~A.; and Kumpatla, S.~P. 2026{\natexlab{a}}.
 \newblock Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics.
-\newblock Poster, CVPR Workshop on Vision for Agriculture (V4A).
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops}, 9777--9786.
 
 \bibitem[{Manjunatha et~al.(2026{\natexlab{b}})Manjunatha, Sundaravadivel, Torbert, and Tamil}]{manjunatha2026agriqfs}
 Manjunatha, H.; Sundaravadivel, P.; Torbert, H.~A.; and Tamil, L.~S. 2026{\natexlab{b}}.
