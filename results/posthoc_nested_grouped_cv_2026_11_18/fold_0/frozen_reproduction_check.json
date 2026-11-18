@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "max_abs_difference": 9.71445146547012e-17,
+  "router75_mae_pp": 3.741914440104167,
+  "all_six_original_policy_actions_equal": true,
+  "column_max_abs_differences": {
+    "dev_area0": 0.0,
+    "dev_mean_R": 8.326672684688674e-17,
+    "dev_mean_G": 8.326672684688674e-17,
+    "dev_mean_B": 9.71445146547012e-17,
+    "dev_std_ExG": 9.71445146547012e-17,
+    "dev_laplacian_variance": 9.367506770274758e-17,
+    "dev_clipped_fraction": 0.0,
+    "dev_threshold_range": 0.0,
+    "dev_intensity_disagreement": 0.0,
+    "dev_a0": 0.0,
+    "dev_a1": 0.0,
+    "dev_reference": 0.0,
+    "test_area0": 0.0,
+    "test_mean_R": 8.326672684688674e-17,
+    "test_mean_G": 5.551115123125783e-17,
+    "test_mean_B": 8.326672684688674e-17,
+    "test_std_ExG": 9.71445146547012e-17,
+    "test_laplacian_variance": 9.71445146547012e-17,
+    "test_clipped_fraction": 0.0,
+    "test_threshold_range": 0.0,
+    "test_intensity_disagreement": 0.0,
+    "test_a0": 0.0,
+    "test_a1": 0.0,
+    "test_reference": 0.0
+  }
+}

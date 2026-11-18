@@ -1,0 +1,74 @@
+[
+  {
+    "scope": "pooled",
+    "seeds": 1000,
+    "median_mae_pp": 7.629051328353436,
+    "assignment_2p5_pp": 6.470044351014255,
+    "assignment_97p5_pp": 8.751645257504112,
+    "min_mae_pp": 6.029652419133773,
+    "max_mae_pp": 9.344872971491228,
+    "fixed_seed_mae_pp": 6.008585261330409,
+    "fraction_random_seed_mae_below_router": 0.0,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  },
+  {
+    "scope": "fold_0",
+    "seeds": 1000,
+    "median_mae_pp": 7.328357994791667,
+    "assignment_2p5_pp": 5.4453855976562515,
+    "assignment_97p5_pp": 9.297894063476562,
+    "min_mae_pp": 4.273598958333334,
+    "max_mae_pp": 10.123947096354165,
+    "fixed_seed_mae_pp": 4.5086845052083335,
+    "fraction_random_seed_mae_below_router": 0.0,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  },
+  {
+    "scope": "fold_1",
+    "seeds": 1000,
+    "median_mae_pp": 6.062896637834822,
+    "assignment_2p5_pp": 3.5283318989490327,
+    "assignment_97p5_pp": 8.509762838541665,
+    "min_mae_pp": 2.8382764229910715,
+    "max_mae_pp": 9.057103841145834,
+    "fixed_seed_mae_pp": 3.635243666294643,
+    "fraction_random_seed_mae_below_router": 0.006,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  },
+  {
+    "scope": "fold_2",
+    "seeds": 1000,
+    "median_mae_pp": 10.995415347450658,
+    "assignment_2p5_pp": 7.743663125770971,
+    "assignment_97p5_pp": 14.237832036646791,
+    "min_mae_pp": 5.3799742084703945,
+    "max_mae_pp": 15.451887438322366,
+    "fixed_seed_mae_pp": 8.996577014802632,
+    "fraction_random_seed_mae_below_router": 0.007,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  },
+  {
+    "scope": "fold_3",
+    "seeds": 1000,
+    "median_mae_pp": 6.715284960937501,
+    "assignment_2p5_pp": 4.5229002625,
+    "assignment_97p5_pp": 8.87374398203125,
+    "min_mae_pp": 3.7031899687500003,
+    "max_mae_pp": 9.299024062500001,
+    "fixed_seed_mae_pp": 6.946634500000001,
+    "fraction_random_seed_mae_below_router": 0.111,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  },
+  {
+    "scope": "fold_4",
+    "seeds": 1000,
+    "median_mae_pp": 6.829809136284723,
+    "assignment_2p5_pp": 4.570389616970487,
+    "assignment_97p5_pp": 9.121914699435761,
+    "min_mae_pp": 3.8066413953993057,
+    "max_mae_pp": 9.704552180989582,
+    "fixed_seed_mae_pp": 6.221986707899306,
+    "fraction_random_seed_mae_below_router": 0.0,
+    "interpretation": "Conditional assignment distribution; not a confidence interval. Each seed is reset within each outer batch; no refitting."
+  }
+]

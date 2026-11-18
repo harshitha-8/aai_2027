@@ -1,0 +1,9 @@
+{
+  "supplied_url": "https://openaccess.thecvf.com/content/CVPR2026W/V4A/html/Manjunatha_Beyond_Green_Domain-Aware_Self-Validated_Instance_Counting_for_Loropetalum_and_Non-Green_CVPRW_2026_paper.html",
+  "paper_bibliography_edited": false,
+  "retrieved": true,
+  "title": [
+    "CVPR 2026 Open Access Repository"
+  ],
+  "bibtex_export": "@InProceedings{Manjunatha_2026_CVPR,\n    author    = {Manjunatha, Harshitha and Sundaravadivel, Prabha and Borah, Shekhar Suman and Tamil, Lakshman and Knight, Patricia R. and Torbert, H. Allen and Kumpatla, Siva P.},\n    title     = {Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics},\n    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},\n    month     = {June},\n    year      = {2026},\n    pages     = {9777-9786}\n}"
+}

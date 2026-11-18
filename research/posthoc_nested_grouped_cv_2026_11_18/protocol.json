@@ -1,0 +1,173 @@
+{
+  "status": "Post-hoc, authorized before results; paper and frozen outputs preserved",
+  "timestamp_utc": "2026-11-18T12:58:55.617843+00:00",
+  "git_commit": "9473e5e69308a3cac9fec15dda6ffab0df97fb1e",
+  "code_sha256": "97ad2f76932e1f42a19811864002aa2474ab7622d96fef7d5e51cf8900dc463a",
+  "reused_core_sha256": "9b95fea583af9661f88a6b1a64f3d24136ba8dfc71f37121a01547de1b6bbbcf",
+  "input_manifest_sha256": "39ed0a75fd7703621c28a0b4d426e85f8d51d570f2d324cfc45dfc2d49358d0b",
+  "source_annotation_sha256": "cca8b730a1a99974f5ee1a99855f747cea68ce0d314fbe821a84377c265f572d",
+  "exclusion_provenance_sha256": "0715641d89220c1d26d98de5ba9ad51c7a0fce7fa94b94090d3394f8abd0e243",
+  "previous_validation_manifest_sha256": "726988bc5561f49671825bfe685da3e57725ac9032cea8a2ce3645c1c1157f08",
+  "excluded_previous_parents": [
+    "parent_003",
+    "parent_004",
+    "parent_014",
+    "parent_022",
+    "parent_023",
+    "parent_026",
+    "parent_027",
+    "parent_028",
+    "parent_029",
+    "parent_030",
+    "parent_032",
+    "parent_035",
+    "parent_040",
+    "parent_044",
+    "parent_046",
+    "parent_055",
+    "parent_057",
+    "parent_059",
+    "parent_060",
+    "parent_061",
+    "parent_063",
+    "parent_064",
+    "parent_066",
+    "parent_067",
+    "parent_070",
+    "parent_078",
+    "parent_081",
+    "parent_089",
+    "parent_090",
+    "parent_092",
+    "parent_104",
+    "parent_106",
+    "parent_116",
+    "parent_117",
+    "parent_129",
+    "parent_132",
+    "parent_141",
+    "parent_158",
+    "parent_190",
+    "parent_193",
+    "parent_222",
+    "parent_227",
+    "parent_234",
+    "parent_256"
+  ],
+  "excluded_validation_overlap": [],
+  "folds": [
+    {
+      "outer_fold": 0,
+      "train": {
+        "images": 131,
+        "parents": 78
+      },
+      "dev": {
+        "images": 56,
+        "parents": 33
+      },
+      "test": {
+        "images": 40,
+        "parents": 22
+      }
+    },
+    {
+      "outer_fold": 1,
+      "train": {
+        "images": 121,
+        "parents": 72
+      },
+      "dev": {
+        "images": 50,
+        "parents": 28
+      },
+      "test": {
+        "images": 56,
+        "parents": 33
+      }
+    },
+    {
+      "outer_fold": 2,
+      "train": {
+        "images": 144,
+        "parents": 82
+      },
+      "dev": {
+        "images": 33,
+        "parents": 23
+      },
+      "test": {
+        "images": 50,
+        "parents": 28
+      }
+    },
+    {
+      "outer_fold": 3,
+      "train": {
+        "images": 146,
+        "parents": 83
+      },
+      "dev": {
+        "images": 48,
+        "parents": 27
+      },
+      "test": {
+        "images": 33,
+        "parents": 23
+      }
+    },
+    {
+      "outer_fold": 4,
+      "train": {
+        "images": 139,
+        "parents": 84
+      },
+      "dev": {
+        "images": 40,
+        "parents": 22
+      },
+      "test": {
+        "images": 48,
+        "parents": 27
+      }
+    }
+  ],
+  "grouping": "Filename source-parent IDs, not verified physical plants/sites.",
+  "split_rule": "b=SHA256(agriai-routing-v1:+parent) modulo 100; fold f uses (b+20*f) modulo 100: train<60, dev60..79, test80..99. Fold 0 equals original split. Each parent tested once.",
+  "nesting": "Outer test parents never used in that fold training/development. One inner grouped train/dev split, 75/25 of the non-test hash range; no hyperparameter search.",
+  "rf": {
+    "n_estimators": 32,
+    "max_depth": 12,
+    "min_samples_leaf": 10,
+    "max_features": "sqrt",
+    "random_state": 20261116,
+    "n_jobs": 1,
+    "uniform_pixels_per_train_image": 1024
+  },
+  "error_models": "Two StandardScaler + Ridge(alpha=1), fitted to inner-dev absolute area errors, clipped [0,1].",
+  "priors": "Inner-dev mean/median area; OLS y~intercept+a0 fitted on inner dev only, clipped [0,1]. 75% priors reuse the router acceptance mask.",
+  "routing": "Q=ceil(coverage*n_test), K=floor(.25*n_test), per outer batch. Existing Hungarian solver and .001 fraction refinement penalty; same RNG seed, stable tie rules. Constant-R rounds e0 to 12 decimals as in frozen control.",
+  "seed": 20261116,
+  "coverages": [
+    0.75,
+    1.0
+  ],
+  "no_tuning": true,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261116,
+    "unit": "source parent",
+    "pooled": "Resample all 133 OOF parents with replacement; keep their cached predictions/actions fixed.",
+    "per_fold": "Resample outer-fold test parents with replacement.",
+    "pairing": "Common parent multiplicities for both policies; each own accepted-case denominator unless matched.",
+    "interval": "Percentile pointwise 2.5/97.5%; conditional on fitted models and routing, no refitting/rerouting; no multiplicity correction."
+  },
+  "random_distribution": "1000 seeds 0..999, reset per outer batch, fixed estimators; pooled accepted-case MAE; assignment range, not a CI.",
+  "pooling": "Sum absolute errors over all accepted OOF images / total accepted images, with per-fold Q/K. Not an unweighted fold average or a pooled re-routing.",
+  "predefined_outputs": "Per-fold/pooled policies, paired intervals vs router at matched target coverage, random distribution, area/IoU/error-prediction diagnostics, foreground deferral composition.",
+  "checks": "Fold-0 measured values, error predictions, original-policy actions and point MAEs must reproduce frozen outputs before folds1..4.",
+  "limitation": "All 227 images belong to the same previously examined public collection. Fold0 reuses the original split; this is post-hoc internal robustness, not independent external validation.",
+  "hardware": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "sklearn": "1.9.1"
+}

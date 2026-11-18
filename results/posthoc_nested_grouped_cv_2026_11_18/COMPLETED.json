@@ -1,0 +1,12 @@
+{
+  "status": "Complete; explicitly post-hoc; paper unchanged",
+  "timestamp_utc": "2026-11-18T13:00:28.626830+00:00",
+  "all_227_images_outer_test_once": true,
+  "parents": 133,
+  "excluded_validation_overlap": [],
+  "fold0_reproduces": true,
+  "existing_tracked_files_checked": 277,
+  "existing_tracked_files_changed": [],
+  "protocol_sha256": "1492411393697b605e2cd018bec8567d281fee5a429f9abb1b2c2ec685ed9bd4",
+  "code_sha256": "97ad2f76932e1f42a19811864002aa2474ab7622d96fef7d5e51cf8900dc463a"
+}

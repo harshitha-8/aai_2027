@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "46b8d3ee94cc2516dccd0ecf68b26da2d92dff917c4ef8785621cc098a4ab097",
+  "archive_bytes": 5810083,
+  "member_sha256_all_match": true,
+  "zip_crc_all_pass": true,
+  "fresh_extraction_replay_passed": true,
+  "manifest_members": 61
+}

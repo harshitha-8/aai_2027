@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.ico">
+    <title>CVPR 2026 Open Access Repository</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="/static/jquery.js"></script>
+    <link rel="stylesheet" type="text/css" href="/static/conf.css">
+<meta name="citation_title" content="Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics">
+<meta name="citation_author" content="Manjunatha, Harshitha">
+<meta name="citation_author" content="Sundaravadivel, Prabha">
+<meta name="citation_author" content="Borah, Shekhar Suman">
+<meta name="citation_author" content="Tamil, Lakshman">
+<meta name="citation_author" content="Knight, Patricia R.">
+<meta name="citation_author" content="Torbert, H. Allen">
+<meta name="citation_author" content="Kumpatla, Siva P.">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
+<meta name="citation_firstpage" content="9777">
+<meta name="citation_lastpage" content="9786">
+<meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/CVPR2026W/V4A/papers/Manjunatha_Beyond_Green_Domain-Aware_Self-Validated_Instance_Counting_for_Loropetalum_and_Non-Green_CVPRW_2026_paper.pdf">
+</head>
+<body>
+<div id="header">
+    <div id="header_left">
+        <a href="https://cvpr.thecvf.com/"><img src="/img/CVPR2026_logo.png" width="175" border="0" alt="CVPR 2026"></a>
+        <a href="https://www.thecvf.com/"><img src="/img/cropped-cvf-s.jpg" width="175" height="112" border="0" alt="CVF"></a>
+    </div>
+    <div id="header_right">
+        <div id="header_title">
+            <a href="https://cvpr.thecvf.com/">CVPR 2026</a> <a href="/menu" class="a_monochrome">open access</a>
+        </div>
+        <div id="help">
+            These CVPR 2026 workshop papers are the Open Access versions, provided by the
+<a href="https://www.thecvf.com/">Computer Vision Foundation.</a><br>
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+        </div>
+        <div id="disclaimer">
+            This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked 
+by each author's copyright.<br><br>
+            <form action="/CVPR2026_workshops" method="post">
+                <input type="text" name="query">
+                <input type="submit" value="Search">
+            </form>
+
+        </div>
+    </div>
+    <div id="header_sponsor">
+        <p style="vertical-align:center; text-align: center"> <strong>Powered by:</strong></p>
+        <img src="/img/ms-azure-logo.png" width="100" alt="Microsoft Azure">
+        <p> </p>
+        <p> </p>
+        <p style="vertical-align:center; text-align: center"> <strong>Sponsored by:</strong></p>
+        <img src="/img/amazon-logo.png" width="100" alt="Amazon">
+        <img src="/img/facebook_logo.jpg" width="100" alt="Facebook">
+        <img src="/img/Google_2015_logo.svg" width="100" alt="Google">
+    </div>
+</div>
+<div class="clear"></div>
+<div id="content">    <dl>
+    <div id="papertitle">
+        Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics
+    <dd>
+    </div>
+    <div id="authors">        <br><b><i>Harshitha Manjunatha, Prabha Sundaravadivel, Shekhar Suman Borah, Lakshman Tamil, Patricia R. Knight, H. Allen Torbert, Siva P. Kumpatla</i></b>; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops, 2026, pp. 9777-9786
+    </div>
+    <font size="5">
+    <br><b>Abstract</b>
+    </font>
+    <br><br>
+    <div id="abstract">
+    Counting and segmenting densely packed plants under real field conditions remains a challenge for UAV-based agricultural vision applications. Traditional accuracy-centric metrics often fail to reveal a model&#x27;s reliability when confronted with dense occlusion, non-standard coloration, and variable lighting. To address this, we introduce a new annotation-free evaluation framework that measures robustness without the need for ground-truth annotations. The framework comprises four complementary metrics, Radial Counting Stability (RCS), Cross-Scale Consistency (CSC), Semantic-Visual Stability (SVS), and Adaptive Repeatability Index (ARI), each quantifying a distinct form of model consistency. Unlike conventional approaches, our method operates directly on model predictions, enabling rapid and interpretable assessment of real-world robustness. RCS examines stability within concentric regions of dense canopies, CSC evaluates consistency across multi-resolution UAV imagery, SVS measures resilience to visual appearance changes such as shadow, soil texture, or atypical foliage color through controlled perturbation, and ARI captures sensitivity to sensor noise through repeated inference under varying conditions. To validate the proposed metrics, we analyzed 469 ultra-high-resolution UAV orthomosaics of Loropetalum chinense canopies (&gt;2,600 individuals per frame). Models achieving over 91% accuracy still showed low consistency (CSC &lt; 0.80), revealing stability issues hidden by conventional measures. Consistency metrics strongly predicted field performance (Spearman r = 0.87, p &lt; 0.001) and reduced validation effort by about 15x compared to manual annotation. Cross-dataset evaluation confirmed generalizability: in Mangifera indica plantations (855 images), RCS = 0.92 +- 0.04; for Euphorbia esula detection (n = 900), consistency correlation reached r = 0.71 (p &lt; 0.01). Testing 800 purple-foliaged ornamental samples from PlantNet-300K further demonstrated robustness to pigment variation. The overall framework enables practical, annotation-free assessment of model readiness for deployment in agricultural and nursery applications.
+    </div>
+    <font size="5">
+    <br><b>Related Material</b>
+    </font>
+    <br><br>    <dd>
+[<a href="/content/CVPR2026W/V4A/papers/Manjunatha_Beyond_Green_Domain-Aware_Self-Validated_Instance_Counting_for_Loropetalum_and_Non-Green_CVPRW_2026_paper.pdf">pdf</a>]
+<div class="link2">[<a class="fakelink" onclick="$(this).siblings('.bibref').slideToggle()">bibtex</a>]
+<div class="bibref pre-white-space">@InProceedings{Manjunatha_2026_CVPR,
+    author    = {Manjunatha, Harshitha and Sundaravadivel, Prabha and Borah, Shekhar Suman and Tamil, Lakshman and Knight, Patricia R. and Torbert, H. Allen and Kumpatla, Siva P.},
+    title     = {Beyond Green: Domain-Aware Self-Validated Instance Counting for Loropetalum and Non-Green Ornamental Species using Annotation-Free Robustness Metrics},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+    month     = {June},
+    year      = {2026},
+    pages     = {9777-9786}
+}</div>
+</div>        
+</dd></dl></div>
+</body>
+</html>

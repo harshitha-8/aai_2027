@@ -1,0 +1,13 @@
+{
+  "existing_tracked_files_checked": 277,
+  "existing_tracked_files_changed": [],
+  "external_overleaf_zip": {
+    "path": "/Volumes/T9/AgriAI2027_Final_Interval_Review_Overleaf.zip",
+    "exists": true,
+    "sha256": "05a8920a075f51161a5dcf130d67a4e28b8c337a25b5c4178f0a99a23dee4a20",
+    "identical_frozen_tracked_copies": [
+      "releases/AgriAI2027_Overleaf_Source.zip"
+    ]
+  },
+  "paper_bibliography_figures_unchanged": true
+}
