@@ -1,0 +1,19 @@
+{
+  "3.52": {
+    "40_matched_median_MAE_pp": 3.52496,
+    "227_matched_median_MAE_pp": 3.517761403508772
+  },
+  "6.47": {
+    "40_RF_refine_all_MAE_pp": 6.46764,
+    "40_HGB_full_router_MAE_pp": 6.466924921875
+  },
+  "7.70": {
+    "development_OOF_training_fold_mean_error_forecast_MAE_pp": 7.696389993383897,
+    "40_test_Fast_measurement_MAE_pp": 7.702079589843749
+  },
+  "6.35": {
+    "development_mean_reference_foreground_pct": 6.352621428571428,
+    "Fast_development_mean_error_forecast_VALUE_pp": 7.049624148995536,
+    "test_MAE_of_Fast_constant_error_forecast_pp": 6.35172997907366
+  }
+}

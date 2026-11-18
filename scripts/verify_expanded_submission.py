@@ -48,7 +48,19 @@ assert not changed_results,changed_results
 # Native-calibration numbers are data-derived, not estimates read from a plot.
 cal=pd.read_csv(R/'results/posthoc_refiner_calibration_2026_11_18/metrics.csv')
 a=[cal[(cal.scope=='pooled')&(cal.coverage==100)&(cal.family==f)].iloc[0].area_mae_pp for f in ['RF','HGB']]
-assert f'{a[0]:.2f}/{a[1]:.2f} pp' in tex
+assert f'calibrated RF gives {a[0]:.2f} pp' in tex and f'Calibrated HGB gives {a[1]:.2f} pp' in tex
+# Audit the writing revision against its own full cached-result snapshot and case provenance.
+review=R/'research/writing_and_fold_review_2026_11_18'
+for n,h in json.loads((review/'frozen_result_hashes.json').read_text()).items():assert hashlib.sha256((R/n).read_bytes()).hexdigest()==h,n
+cases=json.loads((review/'public_case_specification.json').read_text())
+assert cases['images_are_public_only'] and cases['no_local_UAV_images'] and cases['selection_pool']==227
+for c in cases['cases']:
+ assert c['near_black_fraction']<.05
+ if c['role']=='RF helps':assert c['rf_area_pct']>=.5 and c['fast_error_pp']>c['rf_error_pp']
+ if c['role']=='RF harms':assert c['rf_error_pp']>c['fast_error_pp']
+ assert c['effective_dpi']>=300
+assert 'comprise' not in tex and 'The targets and data roles remain distinct' not in tex and 'These findings limit the evidence for diagnostic complexity' not in tex
+assert 'available on request' in tex
 # Explicitly verify the earlier 7.70 rounding coincidence.
 v=pd.read_csv(R/'results/comparative_review/development_oof_predictions.csv');v=v[(v.target=='a0')&(v.variant=='fold_mean')]
 fold_mean_mae=float(100*np.abs(v.true_error-v.predicted_error).mean());t=pd.read_csv(R/'results/public_routing_v1/test_measurements.csv');test_fast_mae=float(100*np.abs(t.a0-t.reference).mean());assert not np.isclose(fold_mean_mae,test_fast_mae,atol=1e-8,rtol=0)
@@ -69,7 +81,7 @@ def walk(resources):
   if x.get('/Subtype')=='/Form':walk(x.get('/Resources'))
 for p in r.pages:walk(p.get('/Resources'))
 assert fonts
-spec=json.loads((R/'research/expanded_evaluation_paper_2026_11_18/figure_specification.json').read_text());assert not spec['manual_label_collisions'] and spec['minimum_text_pdf_pt']==9.2
+spec=json.loads((R/'research/writing_and_fold_review_2026_11_18/fold_figure_specification.json').read_text());assert not spec['manual_label_collisions'] and spec['minimum_text_pdf_pt']==9.2
 assert spec['minimum_text_pdf_pt']*(6.875/7)>9*(72/72.27)
 for name in ['ProfessorName','ProfessorAffiliation','ProfessorEmail']:
  assert re.search(r'\\newcommand\{\\'+name+r'\}\{[^}]+\}',tex)

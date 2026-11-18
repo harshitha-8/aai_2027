@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "5ea87e6a4d2def1dca6faae44f28abc23338a3d3",
+  "preserve": "All cached experimental results, original three measured table cells, author placeholders, architecture, and panel(a) data/styles",
+  "revision": "Writing pass; cached fold dumbbell panel; public-only qualitative re-selection under specified filters; no training or new statistical fitting",
+  "user_attachment": "71167802-50a4-4487-a3a1-6c1a400e7dc6/Pasted text.txt",
+  "statistical_caution": "Do not turn intervals including zero into equivalence, or attribute HGB bias causally to class balancing without an ablation."
+}

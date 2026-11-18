@@ -39,12 +39,12 @@
       "embedded": true
     },
     {
-      "name": "/UDQIVN+CMR10",
+      "name": "/AWKMRK+CMR10",
       "type": "/Type1",
       "embedded": true
     },
     {
-      "name": "/JXFKCD+CMSY10",
+      "name": "/FZTDKV+CMSY10",
       "type": "/Type1",
       "embedded": true
     },
@@ -174,5 +174,5 @@
     "[Professor affiliation]",
     "[Professor email]"
   ],
-  "pdf_sha256": "dd381aba74329f779eaf7d4faad6ba07128a080dbb33709bdbeb3d17e73c813e"
+  "pdf_sha256": "ea30e3c6848804e5a0b5e59ede222de192095a4fa599bf0fd87b4738391425c8"
 }

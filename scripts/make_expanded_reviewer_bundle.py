@@ -1,10 +1,10 @@
 """Cached numerical addendum; public records only; no repository publication."""
 from pathlib import Path
 import zipfile,json,hashlib,importlib.metadata
-R=Path(__file__).resolve().parents[1];out=R/'releases/AgriAI2027_Expanded_Reviewer_Reproduction.zip'
+R=Path(__file__).resolve().parents[1];out=R/'releases/AgriAI2027_Writing_Review_Reproduction.zip'
 readme='''# Expanded reviewer reproduction package
 
-Read docs/EXPANDED_EVALUATION_REVIEW.md for the results, changes in conclusions and remaining limitations.
+Read docs/WRITING_AND_FOLD_REVIEW.md for the latest presentation review and docs/EXPANDED_EVALUATION_REVIEW.md for the experimental results. The archive is available for author-controlled sharing on request; supplementary upload support has not been verified.
 
 This package contains cached public numerical evidence for the frozen 40-image experiment, five-fold RF and HGB outer evaluations on 227 eligible images, and the additional post-hoc native-area calibration control. It is not a second dataset or field validation. Repository visibility is unchanged. No private UAV images, GPS tables, credentials or Git history are included.
 
@@ -34,7 +34,7 @@ for directory in ['research/posthoc_nested_grouped_cv_2026_11_18','research/post
  for name in ['protocol.json','calibration_addendum_protocol.json']:
   p=R/directory/name
   if p.exists():entries[p.relative_to(R).as_posix()]=p.read_bytes()
-for rel in ['docs/EXPANDED_EVALUATION_REVIEW.md','experiments/posthoc_nested_grouped_cv.py','experiments/posthoc_boosted_refiner.py','experiments/replay_posthoc_grouped_cv.py','experiments/replay_boosted_refiner.py','experiments/calibrate_posthoc_native_refiners.py','scripts/reproduce_expanded_cached.py','scripts/fetch_public_routing_data.py','scripts/fetch_figshare_cotton_validation.py','results/public_cotton_stress_test/manifest.csv','research/cvf_beyond_green_2026_11_18/publisher_export.bib']:
+for rel in ['docs/WRITING_AND_FOLD_REVIEW.md','research/writing_and_fold_review_2026_11_18/rounding_audit.json','research/writing_and_fold_review_2026_11_18/selected_public_cases.csv','research/writing_and_fold_review_2026_11_18/fold_figure_specification.json','research/writing_and_fold_review_2026_11_18/public_case_specification.json','docs/EXPANDED_EVALUATION_REVIEW.md','experiments/posthoc_nested_grouped_cv.py','experiments/posthoc_boosted_refiner.py','experiments/replay_posthoc_grouped_cv.py','experiments/replay_boosted_refiner.py','experiments/calibrate_posthoc_native_refiners.py','scripts/reproduce_expanded_cached.py','scripts/fetch_public_routing_data.py','scripts/fetch_figshare_cotton_validation.py','results/public_cotton_stress_test/manifest.csv','research/cvf_beyond_green_2026_11_18/publisher_export.bib']:
  entries[rel]=(R/rel).read_bytes()
 entries['README_REVIEWER.md']=readme.encode();entries['requirements_recorded.txt']=requirements.encode()
 checks={n:hashlib.sha256(b).hexdigest() for n,b in entries.items()}

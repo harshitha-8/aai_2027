@@ -1,3 +1,5 @@
+> This records the expanded-evaluation stage. The latest prose and figure changes are in [WRITING_AND_FOLD_REVIEW.md](WRITING_AND_FOLD_REVIEW.md); its case selection and figure descriptions supersede the earlier presentation bullets below. Experimental results are unchanged.
+
 # Expanded evaluation and manuscript review — 18 November 2026
 
 The 227-image grouped evaluation and a fixed boosted-pixel-refiner check are complete. These are explicitly post-hoc internal analyses on the same public collection, not independent field evidence. No acceptance score or oral-selection prediction is supported.

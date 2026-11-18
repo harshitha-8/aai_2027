@@ -21,7 +21,7 @@ class Collector(PDFPageAggregator):
 results={}
 for name in ['verification_pipeline','public_refinement_analysis','public_test_cases']:
  if name in ['public_refinement_analysis','reference_estimate_scatter','public_test_cases']:
-  spec=json.loads((ROOT/('research/expanded_evaluation_paper_2026_11_18/figure_specification.json' if name=='public_refinement_analysis' else 'results/private_uav_strip/acquisition_strip_selection.json' if name=='uav_acquisition_strip' else 'results/completion_review/figure_specifications.json')).read_text());assert spec['text_outlined'] and spec.get('minimum_text_pdf_pt',9.2)>=(7 if name=='public_refinement_analysis' else 9)
+  spec=json.loads((ROOT/('research/writing_and_fold_review_2026_11_18/fold_figure_specification.json' if name=='public_refinement_analysis' else 'results/private_uav_strip/acquisition_strip_selection.json' if name=='uav_acquisition_strip' else 'research/writing_and_fold_review_2026_11_18/public_case_specification.json')).read_text());assert spec['text_outlined'] and spec.get('minimum_text_pdf_pt',9.2)>=(7 if name=='public_refinement_analysis' else 9)
   source_min=spec.get('minimum_text_pdf_pt',9.2);scale=text_inches*72/float(PdfReader(ROOT/'manuscript/figures'/f'{name}.pdf').pages[0].mediabox.width);assert source_min*scale>=8.94;results[name]={'text_outlined':True,'source_font':spec['font'],'minimum_source_label_pdf_pt':source_min,'minimum_final_label_pdf_pt':source_min*scale,'paper_inclusion_scale':scale,'source_font_note':spec.get('font_size_note'),'font_size_exception':None,'undersized_normal_glyphs':[]};continue
  path=ROOT/'manuscript/figures'/f'{name}.pdf';rm=PDFResourceManager();device=Collector(rm);interpreter=PDFPageInterpreter(rm,device)
  with path.open('rb') as f:

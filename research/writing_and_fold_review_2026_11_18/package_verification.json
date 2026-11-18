@@ -1,0 +1,11 @@
+{
+  "clean_zip_import_pages": 6,
+  "clean_zip_import_warnings": [],
+  "reviewer_replay_passed": true,
+  "overleaf_bytes": 11500461,
+  "overleaf_sha256": "8f15bc746e8a01e00366e892a21b2b772d12766119869ac066abe81dbab4ef86",
+  "reviewer_bytes": 9005733,
+  "reviewer_sha256": "2dc61885396d62e8a248e41c3235d4dc4ebe7d1da01332edacc5935086d5dd93",
+  "main_tex_matches_active_source": true,
+  "author_placeholders_retained": true
+}

@@ -1,2 +1,5 @@
 # Preserve RFC-style CSV line endings and original manifest checksums.
 *.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# PDF files are binary artifacts, including exports with ASCII content streams.
+*.pdf binary

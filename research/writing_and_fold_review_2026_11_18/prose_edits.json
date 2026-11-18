@@ -1,0 +1,146 @@
+[
+  {
+    "before": "\\begin{abstract}\nSelective verification can lower reported error by improving estimates or withholding difficult cases. We study this distinction for cotton-boll foreground area using public whole-boll polygon masks. A frozen 40-image experiment gives 3.74 percentage-point MAE at three-quarter coverage, versus 3.52 for a development-median prior on the same accepted images. In a post-hoc five-fold source-parent evaluation of all 227 eligible images, these values become 4.44 and 3.52; the paired median-minus-router interval is $[-1.86,-0.15]$ pp. A 200-stage boosted refiner increases mean mask IoU from 0.171 to 0.290 but gives 13.61 pp when applied to every image. Its router gives 4.09 pp, compared with 3.85 for the matched median prior. Estimator quality, area calibration and deferral composition therefore require separate evaluation. This evidence supports reporting simple area priors and which observations are withheld before attributing gains over random routing to selective refinement.\n\\end{abstract}",
+    "after": "\\begin{abstract}\nSelective measurement pipelines can lower reported error by improving estimates or withholding hard cases. We separate these effects for cotton-boll foreground area using public whole-boll polygon masks. On a frozen 40-image split, error-guided routing with a random-forest refiner reaches 3.74 percentage-point MAE at 75\\% coverage, compared with a random-routing median of 7.33. A constant development-median prior scores 3.52 on the same accepted images. In a post-hoc five-fold evaluation of all 227 images grouped by source parent, routing gives 4.44 and the prior 3.52, with a paired median-minus-router interval of $[-1.86,-0.15]$ pp. A class-balanced boosted refiner improves mask overlap, but its routing comparison with the matched prior remains uncertain. Deferred images contain about 42\\% of reference foreground while accounting for a quarter of the images. Area priors and the composition of deferred cases should accompany comparisons with random routing, so that improvements in estimates can be distinguished from changes in which cases are answered.\n\\end{abstract}"
+  },
+  {
+    "before": "These labels supply no pixel-area reference; all quantitative area and routing claims below use a separate public whole-boll benchmark. The targets and data roles remain distinct.",
+    "after": "Because the UAV labels provide no pixel-area references, we evaluate area errors and routing on a separate public benchmark with whole-boll masks."
+  },
+  {
+    "before": "Ten features comprise normalized RGB,",
+    "after": "The ten pixel features are normalized RGB,"
+  },
+  {
+    "before": "It fits up to 1,024 uniformly sampled pixels/image without reweighting.",
+    "after": "It fits up to 1,024 uniformly sampled pixels per image without reweighting."
+  },
+  {
+    "before": "Nine preview features $q(I)$ comprise $a_0$,",
+    "after": "From the preview we extract nine features $q(I)$: $a_0$,"
+  },
+  {
+    "before": "Metrics comprise accepted-case area MAE (percentage points), coverage, refinement fraction, IoU and mean batch latency.",
+    "after": "We report accepted-case area MAE (percentage points), coverage, refinement fraction, IoU and mean batch latency."
+  },
+  {
+    "before": "plants/sites",
+    "after": "plants or sites"
+  },
+  {
+    "before": "clipping/disagreement reject",
+    "after": "clipping and disagreement reject"
+  },
+  {
+    "before": "fast-error priority rejects/refines",
+    "after": "fast-error priority rejects and refines"
+  },
+  {
+    "before": "before/after-defoliation extraction",
+    "after": "boll extraction before and after defoliation"
+  },
+  {
+    "before": "\\caption{Frozen 40-image RF experiment. (a) Accepted-case risk--coverage with 95\\% bands; the random band is clipped at 12 pp. (b) Comparator-minus-router MAE and paired 95\\% parent intervals; positive favours routing, open dots include zero. Random uses its own accepted set; the median uses the router's. Dashes: unmeasured timings.}",
+    "after": "\\caption{(a) Frozen 40-image RF risk--coverage curves with 95\\% bands; the random band is clipped at 12 pp. (b) RF router and matched median prior per outer fold and pooled over 227 images, at nominal 75\\% coverage. The pooled difference uses the cached paired 95\\% source-parent interval.}"
+  },
+  {
+    "before": "\\caption{Public test examples, grouped by router action and measured refinement outcome. Reference labels show whole-boll area (\\%); Fast/RF labels show absolute area error (pp). Post-hoc selection uses median-ranked Fast error among direct-accept cases, largest refinement benefit among refined cases with under 5\\% near-black pixels, and largest refinement harm among refined cases. Native release padding remains part of each grid and its area denominator. Here RF helps by predicting almost no foreground; lower area error does not imply accurate localization. RF for the accepted case is an offline counterfactual.}",
+    "after": "\\caption{Public outer-fold cases selected from 227 images after the 40-image split fails the filters. All have $<5\\%$ near-black pixels; RF helps also has $\\ge0.5\\%$ RF foreground. Accept is median-ranked by Fast error; refined cases maximize measured benefit or harm. Labels report reference area (\\%) and absolute errors (pp).}"
+  },
+  {
+    "before": "RF helps 9/56 development images, harms 44 and ties three (mean benefit $+2.32$ pp; median $-1.08$ pp). Test Fast/RF error-forecast MAEs are 2.76/3.31 pp, versus 6.35/4.19 for development-mean constants. Figure~\\ref{fig:cases} shows test masks.",
+    "after": "RF helps nine of the 56 development images, harms 44 and ties three (mean benefit $+2.32$ pp; median $-1.08$ pp). Test error-forecast MAE is 2.76 pp for Fast and 3.31 pp for RF. The corresponding development-mean forecasts give 6.35 and 4.19 pp. Figure~\\ref{fig:cases} uses public outer-fold images and masks; RF for the accepted case is an offline counterfactual."
+  },
+  {
+    "before": "Area alone predicts fast error better than nine features; refined-error prediction barely improves over the constant. These findings limit the evidence for diagnostic complexity.",
+    "after": "Area alone predicts Fast error more accurately than all nine features. For RF error, the full model is barely more accurate than the training-fold mean."
+  },
+  {
+    "before": "Matched-selector median/calibration take 4.59/4.62 ms/input, including selection computation, over five warmed blocks. Full-coverage timings for these calibrated/prior outputs were not measured.",
+    "after": "Including selection computation, the median prior takes 4.59 ms per input and calibrated Fast takes 4.62 ms, across five warmed blocks. Their full-coverage timings were not measured."
+  },
+  {
+    "before": "Figure~\\ref{fig:benefit} uses that seed for the paired Random comparison and plots an unattainable test-label oracle over raw Fast/RF actions; it does not bound calibrated estimators.",
+    "after": "Figure~\\ref{fig:benefit}(a) plots an unattainable test-label oracle over raw Fast and RF actions; it does not bound calibrated estimators. Panel (b) shows the saved outer-fold results."
+  },
+  {
+    "before": "retaining cutoffs 60/80 for inner training/development/outer test",
+    "after": "using buckets below 60 for inner training, 60--79 for development and 80--99 for outer testing"
+  },
+  {
+    "before": "Three-quarter coverage accepts 171/227 images;",
+    "after": "Three-quarter coverage accepts 171 of the 227 images;"
+  },
+  {
+    "before": "HGB routing gives 4.09 pp and uses 22 refinements; its matched median gives 3.85.",
+    "after": "HGB routing gives 4.09 pp and uses 22 refinements; its matched median gives 3.85 pp."
+  },
+  {
+    "before": "Better localization alone therefore does not establish better area measurement.",
+    "after": "Training-only class balancing gives foreground pixels greater weight and may contribute to area overestimation. On the frozen 40-image split, however, the HGB router has lower point MAE than its matched median: 4.20 versus 4.88 pp. The ordering therefore varies with the split."
+  },
+  {
+    "before": "It gives 4.35/4.63 pp at full coverage for RF/HGB, without changing masks or routing.",
+    "after": "Without changing masks or routing, this gives 4.35 pp for RF and 4.63 pp for HGB at full coverage. On the same 227 images, the development-median prior gives 4.76 pp and the mean prior gives 5.07 pp. Calibrated refinement thus has lower point MAE than both full-coverage priors; it is a separate area-calibration result, not a routing gain."
+  },
+  {
+    "before": "Across outer folds, RF/HGB deferral withholds 41.66\\%/36.58\\% of reference foreground while withholding 56/227 images.",
+    "after": "Across outer folds, RF deferral withholds 41.66\\% of reference foreground and HGB deferral withholds 36.58\\%. Both defer 56 of the 227 images."
+  },
+  {
+    "before": "A reviewer reproduction ZIP is supplied separately;",
+    "after": "A reviewer reproduction archive is available on request;"
+  },
+  {
+    "before": "Public images/masks:",
+    "after": "Public images and masks:"
+  },
+  {
+    "before": "56 images/33 source parents",
+    "after": "56 images from 33 source parents"
+  },
+  {
+    "before": "227 images/133 source parents",
+    "after": "227 images from 133 source parents"
+  },
+  {
+    "before": "per-fold output/refinement capacities",
+    "after": "per-fold output and refinement capacities"
+  },
+  {
+    "before": "its actual Fast/RF masks",
+    "after": "its actual Fast and RF masks"
+  },
+  {
+    "before": "We evaluate action-specific measurement errors against a single unreliability score within this established decision structure. Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \\citep{manjunatha2026beyondgreen}; reference masks allow us to test measurement error rather than consistency alone. The contribution is an empirical test of area priors and deferral composition within this decision structure.",
+    "after": "Annotation-free robustness metrics assess the consistency of instance counts in ornamental crops \\citep{manjunatha2026beyondgreen}. Here, reference masks let us compare action-specific error forecasts with simpler routing rules and area priors on matched cases."
+  },
+  {
+    "before": "A further post-hoc check calibrates native area by clipped inner-development OLS. Without changing masks or routing, this gives 4.35 pp for RF and 4.63 pp for HGB at full coverage. On the same 227 images, the development-median prior gives 4.76 pp and the mean prior gives 5.07 pp. Calibrated refinement thus has lower point MAE than both full-coverage priors; it is a separate area-calibration result, not a routing gain.",
+    "after": "A further post-hoc check calibrates native area using clipped OLS fitted on inner-development data. At full coverage on the same 227 images, calibrated RF gives 4.35 pp, compared with 5.09 pp for the RF router, 4.76 pp for the development-median prior and 5.07 pp for the mean prior. Calibrated HGB gives 4.63 pp. These lower point MAEs arise from scalar area calibration, without changing masks or routing."
+  },
+  {
+    "before": "Constant-R and fast-error priority coincide at this point;",
+    "after": "Constant-R and fast-error priority coincide;"
+  },
+  {
+    "before": "The cached Fast-only-minus-router difference is 2.54 pp, paired interval",
+    "after": "Fast-only minus router is 2.54 pp, paired interval"
+  },
+  {
+    "before": "At 50\\% coverage, disagreement gives 2.73 versus routing's 2.80.",
+    "after": "At 50\\% coverage, disagreement gives 2.73 pp; routing gives 2.80 pp."
+  },
+  {
+    "before": "All have $<5\\%$ near-black pixels;",
+    "after": "All have $<5\\%$ near-black pixels (channel maximum $<5$);"
+  },
+  {
+    "before": "The corresponding development-mean forecasts give 6.35 and 4.19 pp.",
+    "after": "The corresponding development-mean forecasts have MAEs of 6.35 and 4.19 pp."
+  },
+  {
+    "before": "Deferred images contain about 42\\% of reference foreground",
+    "after": "For the random-forest router, deferred images contain about 42\\% of reference foreground"
+  }
+]

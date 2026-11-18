@@ -15,7 +15,7 @@
     "minimum_source_label_pdf_pt": 9.2,
     "minimum_final_label_pdf_pt": 9.2,
     "paper_inclusion_scale": 1.0,
-    "source_font_note": "All labels 9.2 PDF points at source width 7 inches; final inclusion at kit text width remains at least 9 TeX points.",
+    "source_font_note": null,
     "font_size_exception": null,
     "undersized_normal_glyphs": []
   },

@@ -1,10 +1,10 @@
 # Accept, Refine, or Defer: Area Priors and Deferral in Cotton-Boll Verification
 
-Current revision: 18 November 2026. The paper has six US-letter pages, three figures, four tables, one algorithm and 19 references. It follows the supplied AAAI 2027 style; author fields remain printed for manual completion.
+Current revision: 18 November 2026, writing and fold-figure review. See [the latest review response](docs/WRITING_AND_FOLD_REVIEW.md). The paper has six US-letter pages, three figures, four tables, one algorithm and 19 references. It follows the supplied AAAI 2027 style; author fields remain printed for manual completion.
 
 - [Current PDF](output/pdf/AgriAI2027_Expanded_Evaluation_Draft.pdf)
-- [Overleaf source ZIP](releases/AgriAI2027_Expanded_Evaluation_Overleaf.zip) (under 12 MB)
-- [Reviewer numerical reproduction ZIP](releases/AgriAI2027_Expanded_Reviewer_Reproduction.zip)
+- [Overleaf source ZIP](releases/AgriAI2027_Writing_Review_Overleaf.zip) (under 12 MB)
+- [Reviewer numerical reproduction ZIP](releases/AgriAI2027_Writing_Review_Reproduction.zip)
 - [Scientific review and results](docs/EXPANDED_EVALUATION_REVIEW.md)
 - [Page/font/citation validation](output/qa/expanded_submission_verification.json)
 

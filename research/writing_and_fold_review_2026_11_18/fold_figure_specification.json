@@ -1,0 +1,83 @@
+{
+  "width_inches": 7,
+  "height_inches": 2.5,
+  "minimum_text_pdf_pt": 9.2,
+  "normal_text_pdf_pt": 9.2,
+  "font": "Helvetica",
+  "text_outlined": true,
+  "manual_label_collisions": [],
+  "panel_a_data_and_encodings_unchanged": true,
+  "panel_b": "RF router and matched median cached outer-fold MAEs; filled/open circles",
+  "rows": [
+    {
+      "scope": "fold_0",
+      "label": "Fold 0 (n=40)",
+      "y": 7,
+      "test_images": 40,
+      "accepted": 30,
+      "router_mae_pp": 3.741914440104167,
+      "median_mae_pp": 3.52496
+    },
+    {
+      "scope": "fold_1",
+      "label": "Fold 1 (n=56)",
+      "y": 6,
+      "test_images": 56,
+      "accepted": 42,
+      "router_mae_pp": 3.1224119140625,
+      "median_mae_pp": 3.757047619047619
+    },
+    {
+      "scope": "fold_2",
+      "label": "Fold 2 (n=50)",
+      "y": 5,
+      "test_images": 50,
+      "accepted": 38,
+      "router_mae_pp": 7.016809786184211,
+      "median_mae_pp": 3.8783157894736857
+    },
+    {
+      "scope": "fold_3",
+      "label": "Fold 3 (n=33)",
+      "y": 4,
+      "test_images": 33,
+      "accepted": 25,
+      "router_mae_pp": 5.0836562968750005,
+      "median_mae_pp": 3.850624
+    },
+    {
+      "scope": "fold_4",
+      "label": "Fold 4 (n=48)",
+      "y": 3,
+      "test_images": 48,
+      "accepted": 36,
+      "router_mae_pp": 3.3818504557291664,
+      "median_mae_pp": 2.620855555555556
+    },
+    {
+      "scope": "pooled",
+      "label": "Pooled (227)",
+      "y": 0.6,
+      "test_images": 227,
+      "accepted": 171,
+      "router_mae_pp": 4.437868592379386,
+      "median_mae_pp": 3.517761403508772
+    }
+  ],
+  "pooled_difference_and_interval": {
+    "scope": "pooled",
+    "coverage_group": 75,
+    "comparator": "development_median_75",
+    "router": "error_router_75",
+    "comparator_minus_router_pp": -0.9201071888706144,
+    "paired_parent_bootstrap_lo_pp": -1.8592168353949656,
+    "paired_parent_bootstrap_hi_pp": -0.1453891103141098,
+    "bootstrap_valid": 2000,
+    "acceptance_match": "same router-accepted images"
+  },
+  "source_hashes": {
+    "results/dense_test_routing/dense_curves.csv": "9326b29c5f39a6e9593e60535cd3d830160d7d202ef5d983262126b5a8bc2372",
+    "results/posthoc_nested_grouped_cv_2026_11_18/policy_metrics_pooled_and_per_fold.csv": "12e3f8929adf184328a3dd06c74420189346597a1b6ce8d0da5e2e73a1387b6e",
+    "results/posthoc_nested_grouped_cv_2026_11_18/paired_comparisons_pooled_and_per_fold.csv": "c53b5900354c12c08e038b1b3eade40583264f117056ce471dd8e4c58c5ffdfd"
+  }
+}

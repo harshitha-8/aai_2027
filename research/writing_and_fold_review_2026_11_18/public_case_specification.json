@@ -1,0 +1,66 @@
+{
+  "font": "Helvetica",
+  "minimum_text_pdf_pt": 9.2,
+  "text_outlined": true,
+  "images_are_public_only": true,
+  "no_local_UAV_images": true,
+  "selection_pool": 227,
+  "fallback_reason": "Frozen40 split has zero qualifying RF-help and RF-harm cases. Use the 227 RF OOF pool uniformly for all three roles.",
+  "selection_rule": "All roles require fraction(maxRGB<5)<0.05 over native500x500 grid. Accept: upper median-ranked absolute Fast error among T actions, tie image name. RF helps: greatest positive(e0-e1) among R actions with RF area >=0.005. RF harms: greatest negative(e0-e1) among R actions. Tie image name. RF for Accept is an offline counterfactual.",
+  "cases": [
+    {
+      "role": "Accept",
+      "image": "images/boll_112_004.jpg",
+      "outer_fold": 2,
+      "reference_area_pct": 5.2604,
+      "fast_error_pp": 3.887108984375,
+      "rf_error_pp": 3.56,
+      "rf_area_pct": 1.7004,
+      "near_black_fraction": 0.013796,
+      "model_sha256": "061265cfa1bf9c90c842c53fe73287c5049677d2d67138f00b64b91ad27ac085",
+      "image_sha256": "650e7f05d6e306357820b9f28f7a2e9d27c36884811ff47b7199c8a60e4c7061",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "effective_dpi": 1020.408163265306
+    },
+    {
+      "role": "RF helps",
+      "image": "images/boll_080_008.jpg",
+      "outer_fold": 2,
+      "reference_area_pct": 6.516,
+      "fast_error_pp": 85.714224609375,
+      "rf_error_pp": 5.152399999999999,
+      "rf_area_pct": 1.3636000000000001,
+      "near_black_fraction": 5.2e-05,
+      "model_sha256": "061265cfa1bf9c90c842c53fe73287c5049677d2d67138f00b64b91ad27ac085",
+      "image_sha256": "c17e60caa4ae9b796d03fc23c662d252d062dc5080c096e91f9fe25a6b033f70",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "effective_dpi": 1020.408163265306
+    },
+    {
+      "role": "RF harms",
+      "image": "images/boll_045_025.jpg",
+      "outer_fold": 1,
+      "reference_area_pct": 7.746,
+      "fast_error_pp": 1.929349609375,
+      "rf_error_pp": 5.7364,
+      "rf_area_pct": 2.0096,
+      "near_black_fraction": 0.003376,
+      "model_sha256": "5298785383729793e6be6b9e031a986b87047fe64d5afc66e166247c105648f2",
+      "image_sha256": "c228d2d1b290531be89b2a94c290764ae24360047a7282617e7b4e1b483b5585",
+      "native_pixels": [
+        500,
+        500
+      ],
+      "effective_dpi": 1020.408163265306
+    }
+  ],
+  "strip_width_inches": 7,
+  "strip_height_inches": 1.4,
+  "minimum_embedded_tile_dpi": 1020.408163265306
+}
