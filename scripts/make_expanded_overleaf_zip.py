@@ -1,6 +1,7 @@
 """Small active Overleaf project plus the current reviewer reproduction package."""
 from pathlib import Path
 import re,zipfile
+from archive_inputs import reviewer_archive_bytes
 R=Path(__file__).resolve().parents[1];S=R/'manuscript';out=R/'releases/AgriAI2027_Writing_Review_Overleaf.zip'
 tex=(S/'main.tex').read_text()
 readme='''Import this archive as a NEW Overleaf project. Main document: main.tex. Compiler: pdfLaTeX. The clean compiled PDF has six US-letter pages, three figures, four tables, one algorithm and 19 references. The AAAI 2027 .sty and .bst are byte-identical to the supplied AuthorKit27.zip.
@@ -11,13 +12,15 @@ Author-requested printed placeholders remain in main.tex: ProfessorName, Profess
 
 REVIEWER_REPRODUCTION.zip contains cached numerical evidence and a cached replay command for reviewer sharing. The repository remains private; the ZIP has not been submitted automatically. WRITING_AND_FOLD_REVIEW.md records the latest prose, figure, publisher and rounding checks. The reproduction archive is available on request; no supplementary-upload route is assumed. EXPANDED_EVALUATION_REVIEW.md records the fitting/evaluation stage.
 '''
+# Read before opening `out`: the fallback is embedded in that same archive.
+reviewer_bytes = reviewer_archive_bytes(R, 'AgriAI2027_Writing_Review_Reproduction.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for name in ['main.tex','references.bib','aaai2027.sty','aaai2027.bst']:z.write(S/name,name)
  for name in re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',tex):z.write(S/name,name)
  z.writestr('README_OVERLEAF.txt',readme)
  z.write(R/'docs/EXPANDED_EVALUATION_REVIEW.md','EXPANDED_EVALUATION_REVIEW.md')
  z.write(R/'docs/WRITING_AND_FOLD_REVIEW.md','WRITING_AND_FOLD_REVIEW.md')
- z.write(R/'releases/AgriAI2027_Writing_Review_Reproduction.zip','REVIEWER_REPRODUCTION.zip')
+ z.writestr('REVIEWER_REPRODUCTION.zip',reviewer_bytes)
  # Optional editable public RF architecture. main.tex uses the ready PDF.
  arch=(R/'figures_src/verification_architecture_paper.tex').read_text().replace('../manuscript/figures/assets','../figures/assets')
  z.writestr('figures_src/verification_architecture_paper.tex',arch)

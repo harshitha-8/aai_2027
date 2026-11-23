@@ -1,6 +1,7 @@
 """Cached numerical addendum; public records only; no repository publication."""
 from pathlib import Path
-import zipfile,json,hashlib,importlib.metadata
+import io,zipfile,json,hashlib
+from archive_inputs import reviewer_archive_bytes
 R=Path(__file__).resolve().parents[1];out=R/'releases/AgriAI2027_Writing_Review_Reproduction.zip'
 readme='''# Expanded reviewer reproduction package
 
@@ -20,12 +21,13 @@ The new studies are explicitly post-hoc. Native-area OLS calibration was specifi
 
 The author must share this ZIP through a permitted reviewer route; it has not been uploaded to a conference automatically. Professor placeholders remain in the paper at the author's request and must be completed manually. No oral-selection or acceptance claim is made.
 '''
-requirements='\n'.join(x+'=='+importlib.metadata.version(x) for x in ['numpy','pandas','scikit-learn','scipy','Pillow','joblib','threadpoolctl'])+'\n'
+# Package the fitted study's recorded environment, not this packaging machine.
+requirements=(R/'research/posthoc_nested_grouped_cv_2026_11_18/requirements_recorded.txt').read_text()
 entries={}
-# The frozen bundle was already checked to exclude private UAV inputs.
-with zipfile.ZipFile(R/'releases/AgriAI2027_Reviewer_Reproduction.zip') as z:
+# The retained package embeds all frozen inputs, so older ZIPs may be retired.
+with zipfile.ZipFile(io.BytesIO(reviewer_archive_bytes(R, 'AgriAI2027_Reviewer_Reproduction.zip'))) as z:
  for name in z.namelist():
-  if name in ['README_REVIEWER.md','requirements_recorded.txt']:continue
+  if name in ['README_REVIEWER.md','requirements_recorded.txt','PACKAGE_SHA256.json']:continue
   entries[name]=z.read(name)
 for directory in ['results/posthoc_nested_grouped_cv_2026_11_18','results/posthoc_boosted_refiner_2026_11_18','results/posthoc_refiner_calibration_2026_11_18']:
  for p in (R/directory).rglob('*'):

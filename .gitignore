@@ -18,9 +18,8 @@ output/full_benchmark/acquisition_probe_inputs.csv
 *.pth
 *.safetensors
 *.zip
-!releases/AgriAI2027_Overleaf_Source.zip
-
-!releases/AgriAI2027_Redesigned_Figures.zip
+# Retain one complete source package, with the reviewer ZIP embedded inside.
+!releases/AgriAI2027_Writing_Review_Overleaf.zip
 
 # Download caches and third-party dataset payloads remain local.
 research/public_dataset_audit/
