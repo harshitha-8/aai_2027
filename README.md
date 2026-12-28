@@ -1,6 +1,6 @@
 # Accept, Refine, or Defer: Rethinking Accuracy and Coverage in AI-Based Cotton Phenotyping
 
-**Accepted for poster presentation** · [Second International Workshop on AI in Agriculture (AgriAI 2027)](https://agriai-workshop.github.io/aaai2027/) · AAAI 2027
+**Accepted work · AAAI 2027**
 
 Harshitha Manjunatha · Prabha Sundaravadivel · Prajwal Mahesha Sethurani · Lakshman Tamil · H. Allen Torbert
 
