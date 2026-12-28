@@ -1,3 +1,5 @@
+> **Historical draft notes.** For the accepted poster, see the [current diagram and build instructions](../poster/README.md) and [numerical checks](../README.md#reproduce-the-numbers). Revision labels below refer to earlier manuscripts.
+
 > Current active architecture: the three-panel public-data drawing in `figures_src/verification_architecture_paper.tex`, with one real 500×500 public test image, Return a0 in A, native RF output in R, and text-only abstention in D. Preview tiles are displayed at 342 dpi or higher. See INTERVAL_AND_SCOPE_REVIEW.md; earlier drawing descriptions below are historical.
 
 > **Current final completion:** Six pages, four figures, four tables, Algorithm 1 and 20 references. See COMPLETION_REVIEW_RESPONSE.md. Added reference-backed scatter/cases, prior/calibration curves, deferral composition and reviewer reproduction bundle; earlier five-page/two-figure descriptions below are historical.
